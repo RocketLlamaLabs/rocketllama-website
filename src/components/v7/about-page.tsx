@@ -31,9 +31,11 @@ export function AboutPage() {
             </div>
             <div className="right">
               {BLOCKS.map(([h, ps], i) => (
-                <details className="pt" key={h} open={i === 0}><summary>{h}</summary>{ps.map((p) => <p key={p}>{p}</p>)}</details>
+                <details className="pt" key={h} open={i === 0} suppressHydrationWarning><summary>{h}</summary>{ps.map((p) => <p key={p}>{p}</p>)}</details>
               ))}
             </div>
+            {/* Phones: every question starts closed ("Who we serve" stays open on wider screens). Runs before paint. */}
+            <script dangerouslySetInnerHTML={{ __html: "if(matchMedia('(max-width:700px)').matches)document.querySelectorAll('.about-live .am-split details.pt[open]').forEach(function(d){d.removeAttribute('open')})" }} />
           </div>
         </div></section>
         <TeamSection tone="white" />
