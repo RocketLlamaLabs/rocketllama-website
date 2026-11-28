@@ -1613,3 +1613,11 @@
   .v7 .flowlist li.end b{color:#fff}
   .v7 .flowlist li.end span{color:#c9d7ee}
 }
+/* About on phones: the three leadership cards become one swipe row, like the other card rows. */
+@media(max-width:700px){
+  .v7 main #team .team{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;gap:12px!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:19.5px;margin-inline:-19.5px;padding:4px 19.5px 10px;scrollbar-width:none}
+  .v7 main #team .team::-webkit-scrollbar{display:none}
+  .v7 main #team .team > .card{flex:0 0 84%;min-width:0;scroll-snap-align:start;margin:0!important}
+  .v7.v7 main #team{padding-top:36px;padding-bottom:36px}
+  .v7.v7 main #team .card .headshot{width:104px;height:104px;margin-bottom:14px}
+}
