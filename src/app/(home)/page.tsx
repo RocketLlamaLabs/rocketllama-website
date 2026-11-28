@@ -24,7 +24,7 @@ export default function Page() {
     <summary aria-label="Menu"><span></span></summary>
     <div className="panel">
       <a href="/services">Services</a>
-      <details className="sub"><summary>Industries</summary><div className="sublinks"><a href="/hvac">HVAC</a><a href="/plumbing">Plumbing</a><a href="/electrical">Electrical</a><a href="/roofing">Roofing</a><a href="/garage-door">Garage door</a><a href="/pest-control">Pest control</a><a href="/landscaping">Landscaping</a><a href="/painting">Painting</a><a href="/window-and-pressure-washing">Window and pressure washing</a><a href="/handyman">Handyman</a><a href="/mobile-mechanic">Mobile mechanic</a><a href="/windows-and-doors">Windows and doors</a><a href="/solar">Solar</a><a href="/flooring">Flooring</a><a href="/remodeling">Remodeling</a><a className="all" href="/industries">All industries</a></div></details>
+      <a href="/industries">Industries</a><a href="/about">About</a>
     </div>
   </details>
 </div></nav>
@@ -67,6 +67,7 @@ export default function Page() {
 <section id="problem"><div className="wrap">
   <p className="kicker">Three ways good companies lose jobs</p>
   <h2>You buy your leads, answer them late, and can&rsquo;t be found where people look now.</h2>
+  <button type="button" className="more-t" aria-expanded="false">More</button>
   <p className="sub">Most home services marketing sells one tactic at a time: a lead generation list, an SEO package, an ad budget. HVAC, plumbing, electrical and roofing companies lose jobs in the gaps between them.</p>
   <div className="grid c3">
     <div className="card"><div className="n">1 <span className="sm">in</span> 5</div><h3>your odds on a shared lead</h3><p>A Yelp or Angi lead is sold to four other contractors, and you pay whether you win it or not. Ours come from your own site and your own ads: exclusive, and about a third of the cost per booked job.</p><span className="src">Top Three Web Design, 2026 · owner&rsquo;s field results</span></div>

@@ -280,11 +280,27 @@ function Tall() {
   );
 }
 
+// Phones get the same system as five stacked steps instead of a drawing (v7.css shows one or the other).
+function Steps() {
+  return (
+    <ol className="flowlist">
+      <li><b>Where customers come from</b><span className="chips">{SOURCES.map((s) => (<i key={s.one}>{s.one}</i>))}</span></li>
+      <li><b>Your website and phones</b><span>Hosted free, with schema for Google and AI search, and funnels that book. An AI receptionist answers every call.</span></li>
+      <li><b>Reviews per service</b><span>Existing reviews cross-referenced with your jobs, new ones collected automatically after every job.</span></li>
+      <li><b>Your CRM</b><span>Every lead answered in under 60 seconds. Pipelines, booking, call tracking, and a return on ad spend dashboard.</span></li>
+      <li className="end"><b>Booked jobs and revenue</b><span>Goal: at least $2 back per $1 spent. You own all of it.</span></li>
+    </ol>
+  );
+}
+
 export function SystemFlow() {
   return (
-    <div className="flowwrap">
-      <Wide />
-      <Tall />
-    </div>
+    <>
+      <div className="flowwrap">
+        <Wide />
+        <Tall />
+      </div>
+      <Steps />
+    </>
   );
 }

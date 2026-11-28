@@ -1585,3 +1585,31 @@
 @media(max-width:700px){.v7 .team .role .role-full{display:none}.v7 .team .role .role-short{display:inline}}
 @media(min-width:1000px){.v7.v7 .about-live > header.pagehead .motto{margin-bottom:33px}}
 .v7.v7 .about-live .am-split details.pt summary::after{color:#7fb2ff}
+/* Condensed phone layout: Home and Services. Sections that repeat what is already said are hidden on phones,
+   section padding is tighter, long intros sit behind a "More" button, and the Services diagram becomes five steps. */
+.v7 .more-t,.v7 .flowlist{display:none}
+@media(max-width:700px){
+  .v7 main #summary,.v7 main #evolve{display:none}
+  .v7.v7 main :is(#quiz,#problem,#fullsystem,#how,#video,#what,#map,#faq){padding-top:36px;padding-bottom:36px}
+  .v7.v7 main #tradeband .wrap.in{padding-top:40px;padding-bottom:40px;min-height:0}
+  .v7 main :is(#problem,#fullsystem) .more-t{display:inline-flex;align-items:center;gap:4px;margin:0 0 16px;padding:6px 0;background:none;border:0;font:700 15px/1 var(--sans);color:var(--accent-ink);cursor:pointer}
+  .v7 main :is(#problem,#fullsystem) .more-t::after{content:"\203A";font-size:18px;line-height:1;transition:transform .2s}
+  .v7 main :is(#problem,#fullsystem).open .more-t::after{transform:rotate(90deg)}
+  .v7 main :is(#quiz,#problem,#fullsystem):not(.open) p.sub{display:none}
+  .v7 main :is(#problem,#fullsystem) h2{margin-bottom:6px}
+  .v7 main #problem:not(.open) .card p,.v7 main #fullsystem:not(.open) .sysgroup ul{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .v7 main #fullsystem:not(.open) .sysgroup ul{-webkit-line-clamp:4}
+  .v7 main #video .wrap.in > div > p:not(.kicker),.v7 main #video .ctas{display:none}
+  .v7 main #map p.sub,.v7 main #map .flowwrap{display:none}
+  .v7 .flowlist{display:grid;list-style:none;margin:18px 0 0;padding:0}
+  .v7 .flowlist li{position:relative;padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:14px}
+  .v7 .flowlist li + li{margin-top:22px}
+  .v7 .flowlist li + li::before{content:"";position:absolute;left:50%;top:-21px;width:2px;height:20px;background:var(--accent);transform:translateX(-50%)}
+  .v7 .flowlist b{display:block;font:800 16px/1.25 var(--sans);color:var(--ink)}
+  .v7 .flowlist span{display:block;margin-top:4px;font:500 14.5px/1.45 var(--sans);color:var(--muted)}
+  .v7 .flowlist .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .v7 .flowlist .chips i{font:600 13px/1 var(--sans);font-style:normal;padding:7px 10px;border-radius:99px;background:#eaf2fd;color:var(--ink)}
+  .v7 .flowlist li.end{background:var(--deep);border-color:transparent}
+  .v7 .flowlist li.end b{color:#fff}
+  .v7 .flowlist li.end span{color:#c9d7ee}
+}
