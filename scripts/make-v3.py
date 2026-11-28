@@ -809,14 +809,13 @@ NAV_PLAIN = '<a href="/services">Services</a><a href="/industries">Industries</a
 
 def v7_industry_nav(t):
     """Industries in the navigation opens a list of every industry page: a dropdown on wide screens,
-    a fold-out list under Industries inside the hamburger menu on narrow ones. The hand-written navs
+    plain Services / Industries / About links inside the hamburger menu on narrow ones (the Industries page links every trade). The hand-written navs
     (src/components/v7/nav.tsx and about-mockups.tsx) carry the same markup."""
     if NAV_PLAIN not in t:
         return t
     wide = ('<a href="/services">Services</a><div className="dd"><a href="/industries" aria-haspopup="true">Industries</a>'
             '<div className="ddmenu">' + industry_links() + '<a className="all" href="/industries">All industries</a></div></div><a href="/about">About</a>')
-    narrow = ('<a href="/services">Services</a><details className="sub"><summary>Industries</summary>'
-              '<div className="sublinks">' + industry_links() + '<a className="all" href="/industries">All industries</a></div></details>')
+    narrow = '<a href="/services">Services</a><a href="/industries">Industries</a><a href="/about">About</a>'
     return t.replace(NAV_PLAIN, wide, 1).replace(NAV_PLAIN, narrow, 1)  # the booking pages have no hamburger menu, so only the first applies
 
 

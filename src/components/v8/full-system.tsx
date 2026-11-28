@@ -35,6 +35,7 @@ export function FullSystem({ base, id = "system", photo, detailed, badge, noDrea
 <section id={id} className="feature"><div className="wrap">
   <p className="kicker">The full system</p>
   <h2>Most agencies sell you one tactic.<br />We run the whole thing.</h2>
+  <button type="button" className="more-t" aria-expanded="false">More</button>
   <p className="sub">{detailed ? "A website, local SEO and AI search, Google Ads, reviews, call tracking, the CRM, and the AI receptionist that answers for you. Built as one system and run by one marketing and technology team for home service contractors." : "Phones, website, search, ads, reviews, the CRM and the AI that answers for you, built as one system and run by one team. Pick the pieces you need; most owners want all of it."}</p>
   <div className="sysgrid">
     {groups.map(([name, blurb, items]) => (
