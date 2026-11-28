@@ -1621,3 +1621,30 @@
   .v7.v7 main #team{padding-top:36px;padding-bottom:36px}
   .v7.v7 main #team .card .headshot{width:104px;height:104px;margin-bottom:14px}
 }
+/* Footer, every page: brand and one line on the left, Company and Contact columns, then a bottom row with
+   the copyright and the policies. Phones: brand on top, the two columns side by side, bottom row stacked. */
+.v7 footer:has(.ft){padding:48px 0 22px}
+.v7 footer .ft-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:32px 96px;align-items:start}
+.v7 footer .ft-brand .wm{display:inline-block}
+.v7 footer .ft-brand p{margin:14px 0 0;max-width:34ch;font-family:var(--sans);font-size:15px;line-height:1.5;color:var(--muted)}
+.v7 footer .ft-col{display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-family:var(--sans);font-size:15px}
+.v7 footer .ft-col .ft-h{margin:0 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+.v7 footer .ft-col a{color:var(--deep);text-decoration:none}
+.v7 footer .ft-col a:hover{color:var(--accent);text-decoration:underline}
+.v7 footer .ft-social{display:flex;gap:12px;margin-top:2px}
+.v7 footer .ft-social a.social{display:inline-flex;color:var(--accent)}
+.v7 footer .ft-social svg{width:24px;height:24px}
+.v7 footer .ft-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--sans);font-size:13.5px;color:var(--muted)}
+.v7 footer .ft-legal{display:flex;flex-wrap:wrap;gap:6px 20px}
+.v7 footer .ft-legal a{color:var(--muted);text-decoration:none}
+.v7 footer .ft-legal a:hover{color:var(--ink);text-decoration:underline}
+@media(max-width:700px){
+  .v7 footer:has(.ft){padding:32px 0 20px}
+  .v7 footer .ft-top{grid-template-columns:1fr 1fr;gap:24px 16px}
+  .v7 footer .ft-brand{grid-column:1/-1}
+  .v7 footer .ft-brand .wm img{height:36px}
+  .v7 footer .ft-brand p{margin-top:10px;font-size:14.5px}
+  .v7 footer .ft-col{gap:7px;font-size:14.5px}
+  .v7 footer .ft-bottom{flex-direction:column;align-items:flex-start;margin-top:26px;padding-top:16px;gap:8px}
+  .v7 footer .ft-legal{gap:4px 16px}
+}
