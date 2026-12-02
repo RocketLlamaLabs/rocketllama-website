@@ -1641,3 +1641,16 @@
   .v7 footer .ft-legal{display:flex;flex-wrap:wrap;gap:2px 14px}
   .v7 footer .ft-legal a{color:var(--muted);text-decoration:none;padding:3px 0}
 }
+/* Phones, Dec 2: (1) Services "How it connects" shows the desktop diagram, scaled to the screen, instead of the
+   five-step list. (2) Card rows that used to swipe sideways stack vertically. (3) About leadership cards stack,
+   all the same height, with the full titles. */
+@media(max-width:700px){
+  .v7 main #map .flowwrap{display:block;margin-top:16px;padding:6px;border-radius:14px}
+  .v7 .flow.wide{display:block;width:100%;height:auto}
+  .v7 .flow.tall,.v7 .flowlist{display:none}
+  .v7 main :is(#problem .grid.c3,#fullsystem .sysgrid,#how .steps4,#how .isteps,.svc,#team .team){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;overflow:visible;scroll-snap-type:none;margin-inline:0;padding:0}
+  .v7 main :is(#problem .grid.c3,#fullsystem .sysgrid,#how .steps4,#how .isteps,.svc,#team .team)>*{flex:none;width:auto}
+  .v7 main #team .team{grid-auto-rows:1fr}
+  .v7 .team .role .role-full{display:inline}
+  .v7 .team .role .role-short{display:none}
+}
