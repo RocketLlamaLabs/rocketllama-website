@@ -1677,3 +1677,5 @@
   .v7 main #team .team>.card h3{font-size:1.08rem;line-height:1.2}
   .v7 main #team .team>.card .role{font-size:.84rem}
 }
+/* About team tiles on phones: a plus sign instead of the arrow, in the title blue. */
+@media(max-width:700px){.v7 main #team .team>.card .more::before{content:"+";font-size:30px;font-weight:500}}
