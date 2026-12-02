@@ -1654,3 +1654,5 @@
   .v7 .team .role .role-full{display:inline}
   .v7 .team .role .role-short{display:none}
 }
+/* Home hero on phones: shorter photo (about two thirds of the screen at most) instead of the full first screen. */
+@media(max-width:700px){.v7.v7 .hero{min-height:min(66svh,460px)}}
