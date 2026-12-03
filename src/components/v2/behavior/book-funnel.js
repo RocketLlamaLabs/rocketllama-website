@@ -18,7 +18,7 @@ export function mountBookFunnel() {
   function live(){var g=goal();return steps.filter(function(s){return !s.classList.contains('skip')&&(!s.dataset.path||s.dataset.path===g)})}
   function isQ(s){return !!s.dataset.q&&['goal','slot','who','confirm'].indexOf(s.dataset.q)<0}
   function isLast(){var l=live();return l[l.length-1]===steps[i]}
-  function move(dir){var l=live(), k=l.indexOf(steps[i])+dir; if(k<0||k>=l.length) return false; if(dir<0&&(l[k].dataset.q==='confirm'||steps[i].dataset.q==='confirm')) return false; i=steps.indexOf(l[k]); return true}
+  function move(dir){var l=live(), k=l.indexOf(steps[i])+dir; if(k<0||k>=l.length) return false; if(dir<0&&(l[k].dataset.q==='confirm'||steps[i].dataset.q==='confirm')) return false; if(dir>0&&isQ(steps[i])) sendAnswers(); i=steps.indexOf(l[k]); return true}
   function clearBad(){root.querySelectorAll('.bad').forEach(function(e){e.classList.remove('bad')}); err.style.display='none'}
   // The booking calendar is live: free times come from the Llama Labs CRM calendar below, and
   // "Book it" creates the appointment there. The CRM sends the confirmation and reminders and
@@ -177,7 +177,34 @@ export function mountBookFunnel() {
     $('cf_k').textContent=b?'You are booked':'Your scan is on its way';
     $('cf_h').textContent=b?when()+'. See you then.':'It lands in your inbox within one business day.';
     $('cf_p').textContent=b?sent().what+' and a reminder are on their way.':'While you are here: '+n+' quick questions, one tap each, so the scan is about your business, not a generic checklist.' }
+  // The questions after the booking. They used to be asked and then dropped: finish() only showed the last
+  // screen, so nothing reached the CRM. Each answered step is now read the way the visitor saw it (the
+  // question, the text of the options picked, any follow-up field that is showing) and posted to the CRM,
+  // which keeps it on the appointment. It goes after every question, each time with everything answered so
+  // far, so a visitor who stops halfway still leaves what they gave; the CRM replaces the earlier copy.
+  // Best effort: a failed send never holds up the form. The manage token from /create proves the booking.
+  function own(el){ var t=''; [].forEach.call(el.childNodes,function(n){ if(n.nodeType===3) t+=n.textContent }); return t.replace(/\s+/g,' ').trim() }
+  function answers(){
+    var out=[];
+    live().filter(isQ).forEach(function(s){
+      var h=s.querySelector('h3'), q=h?h.textContent.trim():'';
+      var picks=[].map.call(s.querySelectorAll('.opt input:checked'),function(r){ return own(r.closest('.opt')) }).filter(Boolean);
+      if(q&&picks.length) out.push({q:q,a:picks.join(', ')});
+      [].forEach.call(s.querySelectorAll('input[type=text],textarea,select'),function(f){
+        var v=f.value.trim(); if(!v||f.closest('[hidden]')) return;
+        var lab=f.closest('label.f')||(f.id?s.querySelector('label[for="'+f.id+'"]'):null);
+        out.push({q:(lab&&own(lab))||q,a:v});
+      });
+    });
+    return out;
+  }
+  function sendAnswers(){
+    if(!bookedAppt||!bookedAppt.manage_token||!bookedAppt.appointment_id) return;
+    var a=answers(); if(!a.length) return;
+    try{ fetch(CRM+'/answers',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({appointment_id:bookedAppt.appointment_id,manage_token:bookedAppt.manage_token,answers:a})}).catch(function(){}) }catch{}
+  }
   function finish(){
+    sendAnswers();
     steps.forEach(function(s){s.classList.remove('on')}); nav.style.display='none'; bar.style.width='100%'; cnt.textContent='Done'; title.textContent='';
     var b=goal()==='book'; $('r_done').classList.add('on');
     $('done_h').textContent=b?'See you '+when()+'.':'Your scan is on its way.';
