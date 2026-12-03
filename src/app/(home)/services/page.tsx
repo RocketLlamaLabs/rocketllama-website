@@ -7,6 +7,7 @@ import { pageMeta, ServicesStructuredData } from "@/components/v7/page-seo";
 import { V7Footer } from "@/components/v7/footer";
 import { ServicesHero, ServicesFaq } from "@/components/v7/services-extra";
 import { SystemFlow } from "@/components/v7/system-flow";
+import { LlamaBand } from "@/components/v7/llama-band";
 
 export const metadata: Metadata = pageMeta("/services", "Home Service Marketing Services", "Websites, local SEO and AI search, Google Business Profile, ads, reviews, phones with an AI receptionist and CRM for home service companies, run as one system.");
 
@@ -16,7 +17,7 @@ export default function Page() {
     <>
 <nav className="nav" aria-label="Main"><div className="wrap in">
   <a className="wm" href="/" aria-label="Rocket Llama Labs home"><img src="/brand/logo-nav.svg" alt="Rocket Llama Labs" /></a>
-  <div className="links"><a href="/services">Services</a><div className="dd"><a href="/industries" aria-haspopup="true">Industries</a><div className="ddmenu"><a href="/hvac">HVAC</a><a href="/plumbing">Plumbing</a><a href="/electrical">Electrical</a><a href="/roofing">Roofing</a><a href="/garage-door">Garage door</a><a href="/pest-control">Pest control</a><a href="/landscaping">Landscaping</a><a href="/painting">Painting</a><a href="/window-and-pressure-washing">Window and pressure washing</a><a href="/handyman">Handyman</a><a href="/mobile-mechanic">Mobile mechanic</a><a href="/windows-and-doors">Windows and doors</a><a href="/solar">Solar</a><a href="/flooring">Flooring</a><a href="/remodeling">Remodeling</a><a className="all" href="/industries">All industries</a></div></div><a href="/about">About</a></div>
+  <div className="links"><a href="/services">Services</a><div className="dd"><a href="/industries" aria-haspopup="true">Industries</a><div className="ddmenu"><a href="/hvac">HVAC</a><a href="/plumbing">Plumbing</a><a href="/electrical">Electrical</a><a href="/roofing">Roofing</a><a href="/garage-door">Garage door</a><a href="/pest-control">Pest control</a><a href="/landscaping">Landscaping</a><a href="/painting">Painting</a><a href="/window-and-pressure-washing">Window and pressure washing</a><a href="/handyman">Handyman</a><a href="/mobile-mechanic">Mobile mechanic</a><a href="/windows-and-doors">Windows and doors</a><a href="/solar">Solar</a><a href="/flooring">Flooring</a><a href="/remodeling">Remodeling</a><a href="/book">Other Home Services</a><a href="/book">Other Industry</a><a className="all" href="/industries">All industries</a></div></div><a href="/about">About</a></div>
   <div className="navbtns"><a className="btn sm" href="/book">Schedule a call</a></div>
   <details className="menu">
     <summary aria-label="Menu"><span></span></summary>
@@ -57,6 +58,8 @@ export default function Page() {
     <div className="card" style={{background:"var(--accent-soft)",borderColor:"#BFD8FF"} as CSSProperties}><span className="k">Your leads</span><h3>Exclusive, never shared</h3><p>Every lead comes from your own website and your own ads, so it is yours alone. A marketplace sells the same homeowner to four contractors. We never do.</p><p style={{marginTop:"14px"} as CSSProperties}><a className="btn sm" href="/book">Schedule a call</a></p></div>
   </div>
 </div></section>
+
+<LlamaBand />
 
 <section id="map" className="feature"><div className="wrap">
   <p className="kicker">How it connects</p>

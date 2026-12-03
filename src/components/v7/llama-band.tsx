@@ -1,0 +1,28 @@
+// The llama photo bands: full-width strips with the man and the llama on the
+// right and the headline on the left over the empty wall. "desk" (the two at
+// the computer) is on the services page; "call" (the llama on a sales call) is
+// on the industries page. Each picture and its crop per screen width are set by
+// `.band.llama` in v7.css.
+const SCENES = {
+  desk: {
+    id: "team-at-work",
+    h2: "Your marketing team, hard at work.",
+    p: "The llama handles morale. We handle your leads.",
+  },
+  call: {
+    id: "llama-on-call",
+    h2: "Yes, the llama takes calls.",
+    p: "Every new lead gets an answer in under 60 seconds. Sunglasses optional.",
+  },
+} as const;
+
+export function LlamaBand({ scene = "desk" }: { scene?: keyof typeof SCENES }) {
+  const s = SCENES[scene];
+  return (
+<div className={`band llama ${scene}`} id={s.id}><div className="wrap in">
+  <h2>{s.h2}</h2>
+  <p>{s.p}</p>
+  <div className="ctas"><a className="btn" href="/book">Schedule a call</a></div>
+</div></div>
+  );
+}

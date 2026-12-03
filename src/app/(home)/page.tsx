@@ -18,7 +18,7 @@ export default function Page() {
     <>
 <nav className="nav" aria-label="Main"><div className="wrap in">
   <a className="wm" href="/" aria-label="Rocket Llama Labs home"><img src="/brand/logo-nav.svg" alt="Rocket Llama Labs" /></a>
-  <div className="links"><a href="/services">Services</a><div className="dd"><a href="/industries" aria-haspopup="true">Industries</a><div className="ddmenu"><a href="/hvac">HVAC</a><a href="/plumbing">Plumbing</a><a href="/electrical">Electrical</a><a href="/roofing">Roofing</a><a href="/garage-door">Garage door</a><a href="/pest-control">Pest control</a><a href="/landscaping">Landscaping</a><a href="/painting">Painting</a><a href="/window-and-pressure-washing">Window and pressure washing</a><a href="/handyman">Handyman</a><a href="/mobile-mechanic">Mobile mechanic</a><a href="/windows-and-doors">Windows and doors</a><a href="/solar">Solar</a><a href="/flooring">Flooring</a><a href="/remodeling">Remodeling</a><a className="all" href="/industries">All industries</a></div></div><a href="/about">About</a></div>
+  <div className="links"><a href="/services">Services</a><div className="dd"><a href="/industries" aria-haspopup="true">Industries</a><div className="ddmenu"><a href="/hvac">HVAC</a><a href="/plumbing">Plumbing</a><a href="/electrical">Electrical</a><a href="/roofing">Roofing</a><a href="/garage-door">Garage door</a><a href="/pest-control">Pest control</a><a href="/landscaping">Landscaping</a><a href="/painting">Painting</a><a href="/window-and-pressure-washing">Window and pressure washing</a><a href="/handyman">Handyman</a><a href="/mobile-mechanic">Mobile mechanic</a><a href="/windows-and-doors">Windows and doors</a><a href="/solar">Solar</a><a href="/flooring">Flooring</a><a href="/remodeling">Remodeling</a><a href="/book">Other Home Services</a><a href="/book">Other Industry</a><a className="all" href="/industries">All industries</a></div></div><a href="/about">About</a></div>
   <div className="navbtns"><a className="btn sm" href="/book">Schedule a call</a></div>
   <details className="menu">
     <summary aria-label="Menu"><span></span></summary>
@@ -78,7 +78,7 @@ export default function Page() {
 
 <Valley base="" />
 
-<FullSystem base="" id="fullsystem" photo={{ src: "/v7/img/band-van-1280.webp", alt: "A service van on a Phoenix street" }} detailed band />
+<FullSystem base="" id="fullsystem" photo={{ src: "/v7/img/evolve-llama-1280.webp", alt: "A man and a llama, both in sunglasses, sketching a rocket on a whiteboard" }} detailed band />
 <HowItWorks base="" />
 </main>
       <V7Footer note='Version 7 · built from the BBM Local mockup C' />
