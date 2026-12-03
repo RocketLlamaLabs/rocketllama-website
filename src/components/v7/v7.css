@@ -1679,3 +1679,21 @@
 }
 /* About team tiles on phones: a plus sign instead of the arrow, in the title blue. */
 @media(max-width:700px){.v7 main #team .team>.card .more::before{content:"+";font-size:30px;font-weight:500}}
+/* The llama photo bands (services: at the desk; industries: on a sales call). The
+   subjects are on the right of each picture, so the crop is anchored there; on
+   phones the words move to the bottom under a top-to-bottom fade so both faces
+   stay clear. */
+.v7 .band.llama{--img:url(/v7/img/band-llama-1920.webp);background-position:right 22%}
+.v7 .band.llama.call{--img:url(/v7/img/band-llama-call-1920.webp)}
+.v7 .band.llama .ctas{margin-top:28px}
+.v7 .band.llama h2,.v7 .band.llama p{max-width:min(100%,460px)}
+@media(max-width:1280px){
+  .v7 .band.llama{--img:url(/v7/img/band-llama-1280.webp)}
+  .v7 .band.llama.call{--img:url(/v7/img/band-llama-call-1280.webp)}
+}
+@media(max-width:700px){
+  .v7 .band.llama{--img:url(/v7/img/band-llama-800.webp);background-position:88% top;min-height:560px;align-items:end}
+  .v7 .band.llama.call{--img:url(/v7/img/band-llama-call-800.webp);background-position:81% top}
+  .v7 .band.llama::before{background:linear-gradient(180deg,rgba(4,23,58,0) 38%,rgba(4,23,58,.9) 72%)}
+  .v7 .band.llama .in{padding-block:0 40px}
+}
