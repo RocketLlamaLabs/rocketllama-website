@@ -33,8 +33,6 @@ export default function Page() {
 
 <ServicesHero />
 
-<LlamaBand />
-
 <section className="watch" id="video"><div className="wrap in">
   <div>
     <p className="kicker">Under 90 seconds</p>
@@ -60,6 +58,8 @@ export default function Page() {
     <div className="card" style={{background:"var(--accent-soft)",borderColor:"#BFD8FF"} as CSSProperties}><span className="k">Your leads</span><h3>Exclusive, never shared</h3><p>Every lead comes from your own website and your own ads, so it is yours alone. A marketplace sells the same homeowner to four contractors. We never do.</p><p style={{marginTop:"14px"} as CSSProperties}><a className="btn sm" href="/book">Schedule a call</a></p></div>
   </div>
 </div></section>
+
+<LlamaBand />
 
 <section id="map" className="feature"><div className="wrap">
   <p className="kicker">How it connects</p>
