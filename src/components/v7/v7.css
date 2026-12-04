@@ -1734,3 +1734,5 @@
 }
 /* Wider than phones: the "Never standing still" band was padded twice (section and inner wrap); keep only the section padding. */
 @media(min-width:701px){.v7 .evolve-band{min-height:0}.v7 .evolve-band .in{padding-block:0}}
+/* Pages that end on a white section get the light-blue footer, like Services and About: home (ends on the FAQ) and the sample report. */
+.v7:has(#fullsystem) footer,.v7:has(main > #proof:last-child) footer{background:#eaf2fd;border-top:0}
