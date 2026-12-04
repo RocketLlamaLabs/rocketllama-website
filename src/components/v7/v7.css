@@ -1706,3 +1706,10 @@
   .v7 main :is(#problem,#fullsystem) .more-t::after{content:"+";font-size:20px;font-weight:600;transform:none;transition:none}
   .v7 main :is(#problem,#fullsystem).open .more-t::after{content:"\2212";transform:none}
 }
+/* Llama photo bands on phones: shorter tile (was 560px tall). */
+@media(max-width:700px){
+  .v7 .band.llama{min-height:430px}
+  .v7 .band.llama::before{background:linear-gradient(180deg,rgba(4,23,58,0) 22%,rgba(4,23,58,.9) 62%)}
+  .v7 .band.llama .in{padding-block:0 32px}
+  .v7 .band.llama .ctas{margin-top:20px}
+}
