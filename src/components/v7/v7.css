@@ -1713,3 +1713,11 @@
   .v7 .band.llama .in{padding-block:0 32px}
   .v7 .band.llama .ctas{margin-top:20px}
 }
+/* Llama photo bands on phones, shorter again: 350px with tighter text spacing. */
+@media(max-width:700px){
+  .v7 .band.llama{min-height:350px}
+  .v7 .band.llama::before{background:linear-gradient(180deg,rgba(4,23,58,0) 12%,rgba(4,23,58,.9) 55%)}
+  .v7 .band.llama .in{padding-block:0 26px}
+  .v7 .band.llama p{margin-top:8px}
+  .v7 .band.llama .ctas{margin-top:16px}
+}
