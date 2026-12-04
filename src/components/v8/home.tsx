@@ -107,7 +107,7 @@ export function V8Home({ base }: { base: string }) {
     <details><summary>What does it cost?</summary><p>Every company is quoted on its own. On the walkthrough we write a marketing plan for your company with a number on it. You see the plan before you pay for anything, and you keep it either way.</p></details>
     <details><summary>I already have a website and ad accounts. Can you use them?</summary><p>Yes. We audit what you have on the first call, keep what is working and fix what is not. We never start over for the sake of it.</p></details>
     <details><summary>What if I want to leave?</summary><p>You leave with everything: the website code, the data, the phone numbers, the ad accounts. We will help the next provider get set up. Month to month, cancel any time.</p></details>
-    <details><summary>Do you work outside Phoenix?</summary><p>Yes. Everything is remote-capable, and we expand city by city. Phoenix owners get Brian in person for the proposal.</p></details>
+    <details><summary>Do you work outside Arizona?</summary><p>Yes. Everything is remote-capable, and we expand city by city. Phoenix owners get Brian in person for the proposal.</p></details>
   </div>
 </div></section>
 </main>
