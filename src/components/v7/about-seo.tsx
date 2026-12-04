@@ -95,7 +95,7 @@ export const PEOPLE = [
 export const ABOUT_FAQ: [string, string][] = [
   ["Who is Rocket Llama Labs?", "Rocket Llama Labs is a marketing and technology company in Phoenix, Arizona, run by Branson Cobb (CEO), Brian Greenberg (Chief Strategy Officer) and Madison Schantz (Chief Marketing Officer). We build and run the whole marketing system for home service companies."],
   ["Where is Rocket Llama Labs based?", "Phoenix, Arizona. We serve home service companies across the Valley, including Scottsdale, Mesa, Chandler, Gilbert, Glendale, Tempe and Peoria, and work with companies in other markets remotely."],
-  ["What trades does Rocket Llama Labs work with?", "HVAC, plumbing, electrical, roofing, garage door, pest control, landscaping, painting and every other trade that goes to a customer's home."],
+  ["What trades does Rocket Llama Labs work with?", "We specialize in the industries that keep homes running. From HVAC, plumbing, electrical, and roofing to garage doors, pest control, landscaping, painting, and virtually every trade that serves homeowners.\n\nWe can help businesses in other industries too. Home service companies are our focus, but the same system works for other businesses that depend on local customers and phone calls: a website you own, Google and AI search, ads, call tracking, the AI receptionist and the CRM. Schedule a call and we will look at how your business shows up online today and how we can help it grow."],
   ["What does Rocket Llama Labs do?", "One system, built and run by us: a website you own, Google and AI search, your Google Business Profile, ads in your name, review management, tracked phone numbers, an AI receptionist and a CRM. Every lead is answered in under a minute and every dollar is tracked to a paid job."],
   ["Who owns the website, data and ad accounts?", "You do. The website, the data, the phone numbers and the ad accounts are all in your name, month to month, with no contracts."],
 ];
@@ -117,7 +117,7 @@ export function AboutStructuredData() {
       {
         "@type": "FAQPage",
         "@id": `${SITE}/about#faq`,
-        mainEntity: ABOUT_FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+        mainEntity: ABOUT_FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/\n\n/g, " ") } })),
       },
     ],
   };

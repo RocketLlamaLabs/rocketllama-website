@@ -41,7 +41,7 @@ export function AboutPage() {
           <p className="kicker">Questions</p>
           <h2>About Rocket Llama Labs, in short</h2>
           <div className="faq">
-            {ABOUT_FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+            {ABOUT_FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary>{a.split("\n\n").map((para) => <p key={para}>{para}</p>)}</details>)}
           </div>
         </div></section>
       </main>
