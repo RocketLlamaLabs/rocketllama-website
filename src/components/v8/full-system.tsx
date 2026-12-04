@@ -9,7 +9,7 @@ const SYSTEM: [string, string, string[]][] = [
     "Ranking in Google search", "AI search (ChatGPT, Gemini, Perplexity)", "Google Business Profile management", "Website design", "Free website hosting", "Landing page and funnel optimization", "Link building", "Content creation",
   ]],
   ["Get the call", "Ads that run in your name, on your card.", [
-    "Google Ads", "Google Local Services Ads", "Facebook Ads", "Instagram Ads", "Video ads on YouTube and social media", "Email campaigns", "Voicemail drop",
+    "Google Ads", "Google Local Services Ads", "Facebook Ads", "Instagram Ads", "Targeted local content", "Email campaigns", "Voicemail drop",
   ]],
   ["Answer and book", "Every lead answered, every job on the calendar.", [
     "Phone system and call tracking", "AI receptionist", "AI calendar booking", "CRM with AI built in",
