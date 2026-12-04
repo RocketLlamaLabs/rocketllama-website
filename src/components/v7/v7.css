@@ -1721,3 +1721,9 @@
   .v7 .band.llama p{margin-top:8px}
   .v7 .band.llama .ctas{margin-top:16px}
 }
+/* Phones: the "More" clamp only applies where a More button exists (Home). Trade pages share the #problem id but have no
+   button, so their cards and intro show in full. */
+@media(max-width:700px){
+  .v7 main #problem:not(:has(.more-t)) p.sub{display:block}
+  .v7 main #problem:not(:has(.more-t)) .card p{display:block;-webkit-line-clamp:unset;overflow:visible}
+}
