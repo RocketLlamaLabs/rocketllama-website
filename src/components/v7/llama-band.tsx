@@ -11,8 +11,8 @@ const SCENES = {
   },
   call: {
     id: "llama-on-call",
-    h2: "Yes, the llama takes calls.",
-    p: "Every new lead gets an answer in under 60 seconds. Sunglasses optional.",
+    h2: "Never miss another lead.",
+    p: "Every call, form and text gets an answer in under 60 seconds. Llama not included.",
   },
 } as const;
 
