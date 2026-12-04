@@ -87,7 +87,7 @@ export function mountBookFunnel() {
     var body={
       first_name:nm[0], last_name:nm.slice(1).join(' '), email:$('q_email').value.trim(), phone:$('q_mobile').value,
       comments:'Company: '+$('q_company').value.trim()+(url?'. Website: '+url:''),
-      slot:iso, timezone:TZ, lead_source:'Rocket Llama Labs website', sms_consent:$('q_consent').checked };
+      slot:iso, timezone:TZ, lead_source:root.dataset.source||'Rocket Llama Labs website', sms_consent:$('q_consent').checked };
     var chk=checkResult(); if(chk){ body.comments+='\n\n'+chk.lines.join('\n'); body.quiz_answers=chk.fields }
     fetch(CRM+'/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
     }).then(function(r){ return r.json().catch(function(){return {}}).then(function(d){return {status:r.status,d:d||{}}}) }).then(function(res){
@@ -219,6 +219,10 @@ export function mountBookFunnel() {
     if(pt){var hit=[].filter.call(root.querySelectorAll('input[name="q_trade"]'),function(r){return r.value.toLowerCase()===pt.toLowerCase()})[0]||root.querySelector('input[name="q_trade"][value="other"]')||root.querySelector('input[name="q_trade"][value="Other home service"]'), unlisted=hit&&hit.value.toLowerCase()!==pt.toLowerCase();
       hit.checked=true; hit.closest('.opt').classList.add('sel'); if(hit.value==='other'){$('c_other').hidden=false} else {hit.closest('.step').classList.add('skip')}
       var note=document.getElementById('qzstart'); if(note){note.hidden=false; note.querySelector('b').textContent=(hit.value==='other'||unlisted)?pt:hit.value}}
+    // A link from a follow-up email or text can carry who it is for, so the contact step arrives filled in.
+    var pn=((qs.get('first_name')||'')+' '+(qs.get('last_name')||'')).trim().slice(0,120);
+    [['q_name',pn],['q_company',qs.get('company')],['q_email',qs.get('email')],['q_mobile',qs.get('phone')]].forEach(function(f){
+      var el=$(f[0]), v=(f[1]||'').trim().slice(0,160); if(el&&v&&!el.value) el.value=v });
   }catch{}
   // The free scan: exit intent (pointer leaves the top of the page, or the first screen idles for 45 s), or the quiet link. Once per visit, never after a booking.
   var wrap=$('scanwrap'), scanShown=false, seen=false; try{ seen=sessionStorage.getItem('rll_scan_seen')==='1' }catch{}
