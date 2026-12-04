@@ -1732,18 +1732,3 @@
   .v7 footer .ft-contact{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:6px}
   .v7 footer .ft-contact .ft-mail{margin-top:0}
 }
-/* Phones: "Schedule a call" sits in the top bar next to the menu icon; the logo shrinks to make room. */
-@media(max-width:700px){
-  .v7 .nav .in{gap:10px}
-  .v7 .nav .wm{flex:1 1 auto;min-width:0;display:flex;align-items:center}
-  .v7 .nav .wm img{height:auto;width:100%;max-width:240px;max-height:46px;object-fit:contain;object-position:left center}
-  .v7 .nav .navbtns{display:flex;flex:none;margin-left:auto}
-  .v7 .nav .navbtns .btn{min-width:0;padding:9px 14px;font-size:.86rem;line-height:1.1;white-space:nowrap}
-  .v7 .nav .menu{flex:none;margin-left:0}
-  .v7 .nav .menu summary{width:40px}
-}
-@media(max-width:359px){
-  .v7 .nav .in{gap:6px}
-  .v7 .nav .navbtns .btn{padding:8px 11px;font-size:.8rem}
-  .v7 .nav .menu summary{width:36px}
-}
