@@ -8,7 +8,7 @@ import Link from "next/link";
 // the booking pages (they are the form). Hidden on wider screens by CSS (v7.css .mbar).
 // Phone "More" buttons: open or close the section they sit in (v7.css shortens closed sections on phones).
 const MORE_SCRIPT = "(function(){if(window.__more)return;window.__more=1;document.addEventListener('click',function(e){var b=e.target.closest('.v7 .more-t');if(!b)return;var s=b.closest('section');var o=!s.classList.contains('open');s.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');b.textContent=o?'Less':'More'})})()";
-const MBAR_SCRIPT = "(function(){if(window.__mbar)return;window.__mbar=1;function u(){var b=document.querySelector('.mbar');if(!b)return;var show=scrollY>innerHeight*0.6&&!/^\\/(book|qualify|audit)(\\/|$)/.test(location.pathname);var f=document.querySelector('footer');if(show&&f&&f.getBoundingClientRect().top<innerHeight)show=false;b.classList.toggle('on',show)}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);setInterval(u,800);u()})()";
+const MBAR_SCRIPT = "(function(){if(window.__mbar)return;window.__mbar=1;function u(){var b=document.querySelector('.mbar');if(!b)return;var show=scrollY>innerHeight*0.6&&!/^\\/(book|qualify|audit|free-audit)(\\/|$)/.test(location.pathname);var f=document.querySelector('footer');if(show&&f&&f.getBoundingClientRect().top<innerHeight)show=false;b.classList.toggle('on',show)}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);setInterval(u,800);u()})()";
 
 export function V7Footer({ note: _note }: { note: string }) {
   return (

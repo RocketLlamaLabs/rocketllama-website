@@ -6,13 +6,14 @@ import { mountBookFunnel } from "./behavior/book-funnel";
 
 // BookFunnel: markup from the mockup's _book.html, behaviour mounted on the client.
 // `short` keeps only four optional questions after the booking (trade, where you work, pain points, website) and drops the optional website field from the contact step.
-export function BookFunnel({ tz = "Phoenix time", short = false }: { tz?: string; short?: boolean }) {
+// `source` is the lead source the CRM records for the booking; pages reached from an ad set their own.
+export function BookFunnel({ tz = "Phoenix time", short = false, source }: { tz?: string; short?: boolean; source?: string }) {
   useEffect(mountBookFunnel, []);
   return (
     <>
 
 
-<div className="qz" id="qz">
+<div className="qz" id="qz" data-source={source}>
   <div className="bar"><i id="qzbar"></i></div>
   <div className="body">
     <div className="prog"><span id="qzcnt">Step 1 of 2</span><span id="qztitle"></span></div>
