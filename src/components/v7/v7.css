@@ -1589,7 +1589,7 @@
    section padding is tighter, long intros sit behind a "More" button, and the Services diagram becomes five steps. */
 .v7 .more-t,.v7 .flowlist{display:none}
 @media(max-width:700px){
-  .v7 main #summary,.v7 main #evolve{display:none}
+  .v7 main #summary{display:none}
   .v7.v7 main :is(#quiz,#problem,#fullsystem,#how,#video,#what,#map,#faq){padding-top:36px;padding-bottom:36px}
   .v7.v7 main #tradeband .wrap.in{padding-top:40px;padding-bottom:40px;min-height:0}
   .v7 main :is(#problem,#fullsystem) .more-t{display:inline-flex;align-items:center;gap:4px;margin:0 0 16px;padding:6px 0;background:none;border:0;font:700 15px/1 var(--sans);color:var(--accent-ink);cursor:pointer}
@@ -1687,6 +1687,10 @@
 .v7 .band.llama.call{--img:url(/v7/img/band-llama-call-1920.webp)}
 .v7 .band.llama .ctas{margin-top:28px}
 .v7 .band.llama h2,.v7 .band.llama p{max-width:min(100%,460px)}
+/* Text block spans the page column so the words start at the left edge, clear of the man. */
+.v7 .band.llama .in{width:100%;max-width:1180px;margin-inline:auto}
+/* Between phone and desktop the man's head sits near the middle: keep the words in the left 40%. */
+@media(min-width:701px){.v7 .band.llama h2,.v7 .band.llama p{max-width:min(100%,460px,40vw)}}
 @media(max-width:1280px){
   .v7 .band.llama{--img:url(/v7/img/band-llama-1280.webp)}
   .v7 .band.llama.call{--img:url(/v7/img/band-llama-call-1280.webp)}
