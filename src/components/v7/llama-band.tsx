@@ -7,12 +7,12 @@ const SCENES = {
   desk: {
     id: "team-at-work",
     h2: "Your marketing team, hard at work.",
-    p: "The llama handles morale. We handle your leads.",
+    p: "We handle the marketing, so you can handle the jobs.",
   },
   call: {
     id: "llama-on-call",
     h2: "Never miss another lead.",
-    p: "Every call, form and text gets an answer in under 60 seconds. Llama not included.",
+    p: "Every call, form and text gets an answer in under 60 seconds.",
   },
 } as const;
 
