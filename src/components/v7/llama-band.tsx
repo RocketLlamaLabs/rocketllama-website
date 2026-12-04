@@ -7,7 +7,7 @@ const SCENES = {
   desk: {
     id: "team-at-work",
     h2: "Your marketing team, hard at work.",
-    p: "We handle the marketing, so you can handle the jobs.",
+    p: "We handle the marketing and technology, so you can handle the jobs.",
   },
   call: {
     id: "llama-on-call",
