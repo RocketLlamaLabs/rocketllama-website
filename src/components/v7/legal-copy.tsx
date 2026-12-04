@@ -153,7 +153,7 @@ export const AI: Section[] = [
   ]},
   { h: "Where we use AI", p: [
     [
-      "Answering: an AI voice attendant can answer a client's tracked phone number when the owner cannot pick up. It identifies itself as an automated assistant, takes the caller's details, qualifies the request and books an appointment or takes a message. The call is transferred to a person whenever one is available or the caller asks.",
+      "Answering: an AI receptionist can answer a client's tracked phone number when the owner cannot pick up. It identifies itself as an automated assistant, takes the caller's details, qualifies the request and books an appointment or takes a message. The call is transferred to a person whenever one is available or the caller asks.",
       "Replying: when a new lead comes in by form, text or missed call, an automated reply goes back by text and email in the client's voice. The client approves the wording before it goes live.",
       "Writing: first drafts of website pages, service descriptions, ad copy, review responses and emails. A person edits every draft before it is published.",
       "Research and analysis: keyword and search research, competitor review, reading call transcripts and CRM data for patterns, and the 60-second check on our site.",

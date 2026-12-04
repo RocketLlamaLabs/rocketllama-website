@@ -9,10 +9,10 @@ const SYSTEM: [string, string, string[]][] = [
     "Ranking in Google search", "AI search (ChatGPT, Gemini, Perplexity)", "Google Business Profile management", "Website design", "Free website hosting", "Landing page and funnel optimization", "Link building", "Content creation",
   ]],
   ["Get the call", "Ads that run in your name, on your card.", [
-    "Google Ads", "Google Local Services Ads", "Facebook Ads", "Instagram", "Targeted local commercials", "Email campaigns", "Voicemail drop",
+    "Google Ads", "Google Local Services Ads", "Facebook Ads", "Instagram Ads", "Targeted local commercials", "Email campaigns", "Voicemail drop",
   ]],
   ["Answer and book", "Every lead answered, every job on the calendar.", [
-    "Phone system and call tracking", "AI voice attendant", "AI calendar booking", "CRM with AI built in", "Review management",
+    "Phone system and call tracking", "AI receptionist", "AI calendar booking", "CRM with AI built in",
   ]],
   ["Keep it running", "A team on the other end of the line.", [
     "Ongoing technical support", "Custom projects upon request",
@@ -62,7 +62,7 @@ export function FullSystem({ base, id = "system", photo, detailed, badge, noDrea
       <div className="evolve-text">
         <p className="kicker">Never standing still</p>
         <h2>If you can dream it, we can build it.</h2>
-        <p className="bsub">Our system never stands still. As marketing, technology, and consumer behavior evolve, we keep improving it to keep your business ahead. Our mission is simple: take marketing off your plate and keep bringing new customers through your door.</p>
+        <p className="bsub">As marketing, technology, and consumer behavior evolve, we keep improving the system to keep your business ahead. Our mission is simple: take marketing off your plate and keep bringing new customers through your door.</p>
         <div className="ctas"><a className="btn" href={`${base}/book`}>Schedule a call</a></div>
       </div>
       <img className="evolve-photo" src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
@@ -79,8 +79,8 @@ export function HowItWorks({ base }: { base: string }) {
   <h2>Getting started is simple. Keeping your phone ringing and your calendar full is our job.</h2>
   <div className="steps4">
     <div className="step"><span className="num">1</span><h3>Schedule a call</h3><p>It takes about a minute to book. On the call we will discuss an audit of how you show up online.</p></div>
-    <div className="step"><span className="num">2</span><h3>We quote your plan</h3><p>We take your vision and what you currently have, add our suggestions, our expertise and our technology, and provide you a quote.</p></div>
-    <div className="step"><span className="num">3</span><h3>We build and run everything</h3><p>Your website, phones, your CRM, the ads, and your reviews are all in your name. Every lead is answered in under a minute.</p></div>
+    <div className="step"><span className="num">2</span><h3>We quote your plan</h3><p>We look at what you have today and where you want to go, then send you a plan and a price.</p></div>
+    <div className="step"><span className="num">3</span><h3>We build and run everything</h3><p>Your website, phones, CRM, ads and reviews are all in your name. Every lead is answered in under a minute.</p></div>
     <div className="step"><span className="num">4</span><h3>Your phone starts ringing</h3><p>On the first of every month you get the report: booked jobs by source, what they were worth, and what we changed.</p></div>
   </div>
 </div></section>

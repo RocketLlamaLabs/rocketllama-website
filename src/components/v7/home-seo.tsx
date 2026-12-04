@@ -7,7 +7,7 @@ import { ORG, SITE } from "@/components/v7/about-seo";
 // profiles, reviews) are left out rather than guessed. The street address and
 // ZIP stay off the site on purpose.
 
-const TITLE = "Home Services Marketing and Technology | Rocket Llama Labs";
+const TITLE = "Home Service Marketing Agency in Phoenix | Rocket Llama Labs";
 const DESCRIPTION =
   "Phoenix marketing and technology for HVAC, plumbing, electrical, roofing and other home service companies. Every lead answered in under a minute.";
 
@@ -49,7 +49,7 @@ const SERVICES: [string, string][] = [
   ["Google Ads and Local Services Ads", "Search and Local Services ads run in your name, on your own accounts, with the budget turned up in busy months and down in slow ones."],
   ["Facebook and Instagram ads", "Lead-form ads on Meta, on your own accounts."],
   ["Review management", "Review requests after every job, every review answered, and reviews cross-referenced with your jobs."],
-  ["Phone system with call tracking and AI receptionist", "Tracked phone numbers per source, an AI voice attendant that answers, transfers to you, and books or takes a message when you cannot pick up."],
+  ["Phone system with call tracking and AI receptionist", "Tracked phone numbers per source, an AI receptionist that answers, transfers to you, and books or takes a message when you cannot pick up."],
   ["CRM with AI follow-up", "Every lead gets a text and an email in under a minute, pipelines, booking, closed-job value and a return-on-spend dashboard."],
 ];
 

@@ -1,5 +1,5 @@
 import { V7Footer } from "@/components/v7/footer";
-import { AboutStructuredData } from "@/components/v7/about-seo";
+import { ABOUT_FAQ, AboutStructuredData } from "@/components/v7/about-seo";
 import { TeamSection } from "@/components/v7/about-team";
 import { Nav, Stats, GOAL, LEDE, PULL_1, PULL_2, BLOCKS } from "@/components/v7/about-mockups";
 
@@ -37,6 +37,13 @@ export function AboutPage() {
           </div>
         </div></section>
         <TeamSection tone="white" />
+        <section id="faq"><div className="wrap">
+          <p className="kicker">Questions</p>
+          <h2>About Rocket Llama Labs, in short</h2>
+          <div className="faq">
+            {ABOUT_FAQ.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+          </div>
+        </div></section>
       </main>
       <V7Footer note="Version 7, about us" />
     </>

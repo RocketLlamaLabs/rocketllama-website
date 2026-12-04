@@ -1727,3 +1727,8 @@
   .v7 main #problem:not(:has(.more-t)) p.sub{display:block}
   .v7 main #problem:not(:has(.more-t)) .card p{display:block;-webkit-line-clamp:unset;overflow:visible}
 }
+/* Phone footer: phone number and email side by side. */
+@media(max-width:700px){
+  .v7 footer .ft-contact{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:6px}
+  .v7 footer .ft-contact .ft-mail{margin-top:0}
+}
