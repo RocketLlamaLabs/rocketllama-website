@@ -39,6 +39,10 @@ export const SERVICES_FAQ: [string, string][] = [
     "Is there a contract? Who owns the website, ads, and phone numbers?",
     "There is no contract. Rocket Llama Labs works month to month. The website, the Google Business Profile, the ad accounts, and the tracked phone numbers are in your company’s name. The ads run on your card. If you leave, you can export your data, port your numbers, take the code, and we help the next provider get set up.",
   ],
+  [
+    "Do you work with industries other than home services?",
+    "Yes. Home service companies are our focus, but the same system works for other businesses that depend on local customers and phone calls: a website you own, Google and AI search, ads, call tracking, the AI receptionist and the CRM. Schedule a call and we will look at how your business shows up online today and how we can help it grow.",
+  ],
 ];
 
 // Desktop: the facts list spans the headline and the paragraph (v7.css). This lines the

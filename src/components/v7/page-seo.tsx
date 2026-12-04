@@ -140,6 +140,10 @@ export const INDUSTRIES_FAQ: [string, string][] = [
     "Most likely. The list covers the trades we see most, not every one we work with. If you send a truck to a house, the website, search, ads, phones, and CRM work the same way for you. It also works for businesses outside home services. Schedule a call and we will look at how your company shows up online today and how we can help you grow your business.",
   ],
   [
+    "Do you work with industries other than home services?",
+    "Yes. Home service companies are our focus, but the same system works for other businesses that depend on local customers and phone calls: a website you own, Google and AI search, ads, call tracking, the AI receptionist and the CRM. Schedule a call and we will look at how your business shows up online today and how we can help it grow.",
+  ],
+  [
     "Who owns the leads?",
     "You do. Every lead comes from your own website and your own ads, so it is yours alone. A lead marketplace sells the same homeowner to four contractors. We never do. The website, the ad accounts, the phone numbers, and the customer list are all in your company’s name and paid by you. We just direct the spend.",
   ],
