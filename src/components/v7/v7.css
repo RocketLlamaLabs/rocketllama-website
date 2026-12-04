@@ -1732,3 +1732,5 @@
   .v7 footer .ft-contact{display:flex;flex-wrap:wrap;gap:2px 18px;margin-top:6px}
   .v7 footer .ft-contact .ft-mail{margin-top:0}
 }
+/* Wider than phones: the "Never standing still" band was padded twice (section and inner wrap); keep only the section padding. */
+@media(min-width:701px){.v7 .evolve-band{min-height:0}.v7 .evolve-band .in{padding-block:0}}
