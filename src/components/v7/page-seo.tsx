@@ -137,7 +137,7 @@ export const INDUSTRIES_FAQ: [string, string][] = [
   ],
   [
     "My trade isn’t listed. Can you still help?",
-    "Most likely. The list covers the trades we see most, not every one we work with. If you send a truck to a house, the website, search, ads, phones, and CRM work the same way for you. Our system also works for other industries other than home services. Schedule a call and we will look at how your company shows up online today and how we can help you grow your business.",
+    "Most likely. The list covers the trades we see most, not every one we work with. If you send a truck to a house, the website, search, ads, phones, and CRM work the same way for you. It also works for businesses outside home services. Schedule a call and we will look at how your company shows up online today and how we can help you grow your business.",
   ],
   [
     "Who owns the leads?",

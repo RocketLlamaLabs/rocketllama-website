@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { HOME_META, HomeStructuredData } from "@/components/v7/home-seo";
+import { HOME_META, HomeFaq, HomeStructuredData } from "@/components/v7/home-seo";
 import { V7Footer } from "@/components/v7/footer";
 import { FullSystem, HowItWorks } from "@/components/v8/full-system";
 import { SixtySecondCheck } from "@/components/v2/sixty-second-check";
@@ -18,7 +18,7 @@ export default function Page() {
     <>
 <nav className="nav" aria-label="Main"><div className="wrap in">
   <a className="wm" href="/" aria-label="Rocket Llama Labs home"><img src="/brand/logo-nav.svg" alt="Rocket Llama Labs" /></a>
-  <div className="links"><a href="/services">Services</a><div className="dd"><a href="/industries" aria-haspopup="true">Industries</a><div className="ddmenu"><a href="/hvac">HVAC</a><a href="/plumbing">Plumbing</a><a href="/electrical">Electrical</a><a href="/roofing">Roofing</a><a href="/garage-door">Garage door</a><a href="/pest-control">Pest control</a><a href="/landscaping">Landscaping</a><a href="/painting">Painting</a><a href="/window-and-pressure-washing">Window and pressure washing</a><a href="/handyman">Handyman</a><a href="/mobile-mechanic">Mobile mechanic</a><a href="/windows-and-doors">Windows and doors</a><a href="/solar">Solar</a><a href="/flooring">Flooring</a><a href="/remodeling">Remodeling</a><a href="/book">Other Home Services</a><a href="/book">Other Industry</a><a className="all" href="/industries">All industries</a></div></div><a href="/about">About</a></div>
+  <div className="links"><a href="/services">Services</a><div className="dd"><a href="/industries" aria-haspopup="true">Industries</a><div className="ddmenu"><a href="/hvac">HVAC</a><a href="/plumbing">Plumbing</a><a href="/electrical">Electrical</a><a href="/roofing">Roofing</a><a href="/garage-door">Garage door</a><a href="/pest-control">Pest control</a><a href="/landscaping">Landscaping</a><a href="/painting">Painting</a><a href="/window-and-pressure-washing">Window and pressure washing</a><a href="/handyman">Handyman</a><a href="/mobile-mechanic">Mobile mechanic</a><a href="/windows-and-doors">Windows and doors</a><a href="/solar">Solar</a><a href="/flooring">Flooring</a><a href="/remodeling">Remodeling</a><a href="/book">Other home services</a><a href="/book">Other industries</a><a className="all" href="/industries">All industries</a></div></div><a href="/about">About</a></div>
   <div className="navbtns"><a className="btn sm" href="/book">Schedule a call</a></div>
   <details className="menu">
     <summary aria-label="Menu"><span></span></summary>
@@ -43,8 +43,8 @@ export default function Page() {
    <div>
     <h1 className="tagline">Marketing and technology for home services</h1>
     <div className="rot">
-      <div className="rslide"><h2>Your calendar should be <em>full.</em></h2><p className="lede">Built for HVAC companies, plumbers, electricians, roofers, and every home service trade. Every call, form submission, and estimate request gets a response in under 60 seconds and is booked directly onto your calendar. Track every marketing dollar all the way to a completed, paid job. You own the leads, the data, and the results.</p></div>
-      <div className="rslide"><h2>Never miss a <em>call</em> again.</h2><p className="lede">When a new lead comes in, they get a text and email in under 60 seconds, written in your voice&mdash;even while at a job site. The system calls you first. If you can&rsquo;t answer, AI steps in to capture the customer&rsquo;s details, qualify the lead, and book the appointment directly on your calendar.</p></div>
+      <div className="rslide"><h2>Your calendar should be <em>full.</em></h2><p className="lede">Built for HVAC companies, plumbers, electricians, roofers, and every home service trade. Every call, form submission, and estimate request gets a response in under 60 seconds and can be booked straight onto your calendar. Track every marketing dollar all the way to a completed, paid job. You own the leads, the data, and the results.</p></div>
+      <div className="rslide"><h2>Never miss a <em>call</em> again.</h2><p className="lede">When a new lead comes in, they get a text and email in under 60 seconds, written in your voice&mdash;even while you&rsquo;re on a job site. The system calls you first. If you can&rsquo;t answer, AI steps in to capture the customer&rsquo;s details, qualify the lead, and book the appointment directly on your calendar.</p></div>
       <div className="rslide"><h2>Show up where homeowners look <em>first.</em></h2><p className="lede">When they search Google, check Google Maps, or ask ChatGPT who to call, your business shows up. With a website you own that&rsquo;s built for search engines and AI, an optimized Google Business Profile, and ads running under your name, you&rsquo;re positioned to be the go-to home service company.</p></div>
       <div className="rslide"><h2>Know what every <em>dollar</em> brings in.</h2><p className="lede">No chasing clicks or digging through dashboards. Every call and form submission is tracked in a CRM you own, showing where each lead came from and how much revenue it generated. Real results, not guesswork, drive your marketing budget.</p></div>
     </div>
@@ -80,6 +80,7 @@ export default function Page() {
 
 <FullSystem base="" id="fullsystem" photo={{ src: "/v7/img/evolve-llama-1280.webp", alt: "A man and a llama, both in sunglasses, sketching a rocket on a whiteboard" }} detailed band />
 <HowItWorks base="" />
+<HomeFaq />
 </main>
       <V7Footer note='Version 7 · built from the BBM Local mockup C' />
     </>

@@ -14,7 +14,7 @@ export function Nav() {
     <>
       <nav className="nav" aria-label="Main"><div className="wrap in">
         <a className="wm" href="/" aria-label="Rocket Llama Labs home"><img src="/brand/logo-nav.svg" alt="Rocket Llama Labs" /></a>
-        <div className="links"><a href="/services">Services</a><div className="dd"><a href="/industries" aria-haspopup="true">Industries</a><div className="ddmenu"><a href="/hvac">HVAC</a><a href="/plumbing">Plumbing</a><a href="/electrical">Electrical</a><a href="/roofing">Roofing</a><a href="/garage-door">Garage door</a><a href="/pest-control">Pest control</a><a href="/landscaping">Landscaping</a><a href="/painting">Painting</a><a href="/window-and-pressure-washing">Window and pressure washing</a><a href="/handyman">Handyman</a><a href="/mobile-mechanic">Mobile mechanic</a><a href="/windows-and-doors">Windows and doors</a><a href="/solar">Solar</a><a href="/flooring">Flooring</a><a href="/remodeling">Remodeling</a><a href="/book">Other Home Services</a><a href="/book">Other Industry</a><a className="all" href="/industries">All industries</a></div></div><a href="/about">About</a></div>
+        <div className="links"><a href="/services">Services</a><div className="dd"><a href="/industries" aria-haspopup="true">Industries</a><div className="ddmenu"><a href="/hvac">HVAC</a><a href="/plumbing">Plumbing</a><a href="/electrical">Electrical</a><a href="/roofing">Roofing</a><a href="/garage-door">Garage door</a><a href="/pest-control">Pest control</a><a href="/landscaping">Landscaping</a><a href="/painting">Painting</a><a href="/window-and-pressure-washing">Window and pressure washing</a><a href="/handyman">Handyman</a><a href="/mobile-mechanic">Mobile mechanic</a><a href="/windows-and-doors">Windows and doors</a><a href="/solar">Solar</a><a href="/flooring">Flooring</a><a href="/remodeling">Remodeling</a><a href="/book">Other home services</a><a href="/book">Other industries</a><a className="all" href="/industries">All industries</a></div></div><a href="/about">About</a></div>
         <div className="navbtns"><a className="btn sm" href="/book">Schedule a call</a></div>
         <details className="menu">
           <summary aria-label="Menu"><span></span></summary>
@@ -31,14 +31,14 @@ export function Nav() {
 
 export const TITLE = "Built for the Trades. Powered by Experience. Driven by Results.";
 export const GOAL = "Our goal is simple – more customers for your business. Every system we build exists to make your phone ring and your calendar full.";
-export const LEDE = "Rocket Llama Labs is a Phoenix, Arizona based marketing and technology company dedicated to helping home service businesses build stronger operations, attract more customers, and achieve sustainable growth.";
+export const LEDE = "Rocket Llama Labs is a Phoenix, Arizona-based marketing and technology company dedicated to helping home service businesses build stronger operations, attract more customers, and achieve sustainable growth.";
 export const PULL_1 = "We are more than a marketing agency. We are a complete growth and technology partner.";
 export const PULL_2 = "We don’t just build marketing. We build the systems behind better businesses.";
 
 export const BLOCKS: [string, string[]][] = [
-  ["Who we serve", ["We specialize in the industries that keep homes running. From HVAC, plumbing, electrical, and roofing to garage doors, pest control, landscaping, painting, and virtually every trade that serves homeowners. We also can help businesses in other industries as well."]],
+  ["Who we serve", ["We specialize in the industries that keep homes running. From HVAC, plumbing, electrical, and roofing to garage doors, pest control, landscaping, painting, and virtually every trade that serves homeowners. We can help businesses in other industries too."]],
   ["Our approach", ["Our approach is built around a simple principle: successful businesses need more than individual marketing campaigns, disconnected software, or strategies that look good on paper. They need integrated systems that work together to generate opportunities, improve efficiency, strengthen customer relationships, and support long-term growth.", "That’s where Rocket Llama Labs comes in."]],
-  ["How we get you customers", ["We don’t simply make recommendations and leave businesses to figure out the execution. We design, build, implement, manage, and continuously improve the systems that help home service companies operate and grow."]],
+  ["How we get you customers", ["We build and run the whole system ourselves: a website you own, Google and AI search, your Google Business Profile, ads in your name, review requests, tracked phone numbers, an AI receptionist and a CRM. Every lead gets a reply in under a minute, and every booked job is traced back to the marketing that produced it."]],
   ["What sets us apart", ["What truly sets us apart is our foundation in real-world experience. The solutions we deliver are rooted in work we’ve already done, challenges we’ve already addressed, and systems we’ve already implemented. We believe in applying practical experience rather than asking our clients to gamble on unproven ideas."]],
   ["Why it matters", ["We understand that home service companies have unique demands. Every missed call can mean a lost opportunity. Every inefficient process can affect profitability. And every customer interaction can determine whether a business earns a one-time job or a relationship that lasts for years."]],
   ["Our mission", ["Our mission is to bring marketing, technology, and business execution together into one coordinated approach—giving home service companies the tools, systems, and support they need to compete with confidence."]],
@@ -46,9 +46,9 @@ export const BLOCKS: [string, string[]][] = [
 ];
 
 const STATS: [string, string][] = [
-  ["20+", "years of building online businesses and helping owners get found"],
-  ["$50M+", "generated through inbound marketing"],
-  ["23+", "years leading sales and client strategy"],
+  ["20+", "years Brian Greenberg has spent building businesses that get found online"],
+  ["$50M+", "generated through inbound marketing at Brian’s digital insurance agency"],
+  ["23+", "years Branson Cobb spent leading sales and client strategy"],
 ];
 
 export function Stats() {

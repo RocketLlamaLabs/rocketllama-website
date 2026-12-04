@@ -368,7 +368,7 @@ V7_PROOF_BAND = '''<div className="band" id="proof" style={{"--img":"url(/v2/img
   <h3 className="bsub">We report booked jobs and what they were worth.</h3>
   <div className="bstats">
     <div><div className="b">$2 : $1</div><div className="l">Our goal: two dollars back for every dollar spent</div></div>
-    <div><div className="b">&lt;60s</div><div className="l">Every new lead gets a text/email in your voice</div></div>
+    <div><div className="b">&lt;60s</div><div className="l">Every new lead gets a text and email in your voice</div></div>
     <div><div className="b">1 per source</div><div className="l">Tracked phone numbers, so we know which ad made it ring</div></div>
     <div><div className="b">100%</div><div className="l">You own: the site, the data, the numbers, and the ad accounts</div></div>
   </div>
@@ -407,7 +407,7 @@ def v7_extras(s, f, is_home, base):
             b1 = s.index('</div></div>\n', b0) + len('</div></div>\n'); s = s[:b0] + s[b1:].lstrip('\n')
         a = '<header className="hero small" id="top">\n  <div className="slides" aria-hidden="true" style={{backgroundImage:"url(/v2/img/hero-roofing.jpg)"} as CSSProperties}></div>\n  <div className="wrap in">\n    <p className="kicker">Services</p>\n    <h1>Everything a local home services company needs to <em>get the call.</em></h1>\n    <p className="lede">The website, the phones, the CRM, the reviews and the ads, built as one system and run by one team. You own every piece.</p>\n  </div>\n</header>'
         assert a in s, 'services banner'
-        s = s.replace(a, '<header className="pagehead with-badge" id="top">\n  <div className="wrap in">\n    <div className="copy">\n    <p className="kicker">Our services</p>\n    <h1>Marketing Services that get you the call.</h1>\n    <p className="lede">The website, the phones, the CRM, the reviews and the ads, built as one system, and run by one team. Here is every piece we run for you and how they fit together.</p>\n    <DreamBadge tone="blue" />\n    </div>\n  </div>\n</header>', 1)
+        s = s.replace(a, '<header className="pagehead with-badge" id="top">\n  <div className="wrap in">\n    <div className="copy">\n    <p className="kicker">Our services</p>\n    <h1>Marketing services that get you the call.</h1>\n    <p className="lede">The website, the phones, the CRM, the reviews and the ads, built as one system, and run by one team. Here is every piece we run for you and how they fit together.</p>\n    <DreamBadge tone="blue" />\n    </div>\n  </div>\n</header>', 1)
         a = '<section id="map" className="feature">'
         if a in s:
             s = s.replace(a, V7_PROOF_BAND + '\n\n' + a, 1)
@@ -497,8 +497,8 @@ ABOUT_META = """export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "About Rocket Llama Labs", description: "The Phoenix marketing and technology team for home service companies.", images: ["https://rocketllamalabs.com/v7/og.png"] },
 };"""
 V7_ROT = '''    <div className="rot">
-      <div className="rslide"><h2>Your calendar should be <em>full.</em></h2><p className="lede">Built for HVAC companies, plumbers, electricians, roofers, and every home service trade. Every call, form submission, and estimate request gets a response in under 60 seconds and is booked directly onto your calendar. Track every marketing dollar all the way to a completed, paid job. You own the leads, the data, and the results.</p></div>
-      <div className="rslide"><h2>Never miss a <em>call</em> again.</h2><p className="lede">When a new lead comes in, they get a text and email in under 60 seconds, written in your voice&mdash;even while at a job site. The system calls you first. If you can&rsquo;t answer, AI steps in to capture the customer&rsquo;s details, qualify the lead, and book the appointment directly on your calendar.</p></div>
+      <div className="rslide"><h2>Your calendar should be <em>full.</em></h2><p className="lede">Built for HVAC companies, plumbers, electricians, roofers, and every home service trade. Every call, form submission, and estimate request gets a response in under 60 seconds and can be booked straight onto your calendar. Track every marketing dollar all the way to a completed, paid job. You own the leads, the data, and the results.</p></div>
+      <div className="rslide"><h2>Never miss a <em>call</em> again.</h2><p className="lede">When a new lead comes in, they get a text and email in under 60 seconds, written in your voice&mdash;even while you&rsquo;re on a job site. The system calls you first. If you can&rsquo;t answer, AI steps in to capture the customer&rsquo;s details, qualify the lead, and book the appointment directly on your calendar.</p></div>
       <div className="rslide"><h2>Show up where homeowners look <em>first.</em></h2><p className="lede">When they search Google, check Google Maps, or ask ChatGPT who to call, your business shows up. With a website you own that&rsquo;s built for search engines and AI, an optimized Google Business Profile, and ads running under your name, you&rsquo;re positioned to be the go-to home service company.</p></div>
       <div className="rslide"><h2>Know what every <em>dollar</em> brings in.</h2><p className="lede">No chasing clicks or digging through dashboards. Every call and form submission is tracked in a CRM you own, showing where each lead came from and how much revenue it generated. Real results, not guesswork, drive your marketing budget.</p></div>
     </div>
@@ -598,10 +598,10 @@ def write_v7_about():
         '    <p className="kicker">About us</p>\n'
         '    <h1>Built for the Trades. Powered by Experience. Driven by Results.</h1>\n'
         '    <p className="goal">Our goal is simple &ndash; more customers for your business. Every system we build exists to make your phone ring and your calendar full.</p>\n'
-        '    <p className="lede">Rocket Llama Labs is a Phoenix, Arizona based marketing and technology company dedicated to helping home service businesses build stronger operations, attract more customers, and achieve sustainable growth.</p>\n'
+        '    <p className="lede">Rocket Llama Labs is a Phoenix, Arizona-based marketing and technology company dedicated to helping home service businesses build stronger operations, attract more customers, and achieve sustainable growth.</p>\n'
         '    <p className="pull">We are more than a marketing agency. We are a complete growth and technology partner.</p>\n'
         '    <div className="ablks">\n'
-        '    <div className="ablk"><h2>Who we serve</h2><p>We specialize in the industries that keep homes running. From HVAC, plumbing, electrical, and roofing to garage doors, pest control, landscaping, painting, and virtually every trade that serves homeowners. We also can help businesses in other industries as well.</p></div>\n'
+        '    <div className="ablk"><h2>Who we serve</h2><p>We specialize in the industries that keep homes running. From HVAC, plumbing, electrical, and roofing to garage doors, pest control, landscaping, painting, and virtually every trade that serves homeowners. We can help businesses in other industries too.</p></div>\n'
         '    <div className="ablk"><h2>Our approach</h2><p>Our approach is built around a simple principle: successful businesses need more than individual marketing campaigns, disconnected software, or strategies that look good on paper. They need integrated systems that work together to generate opportunities, improve efficiency, strengthen customer relationships, and support long-term growth.</p><p>That&rsquo;s where Rocket Llama Labs comes in.</p></div>\n'
         '    <div className="ablk"><h2>How we get you customers</h2><p>We don&rsquo;t simply make recommendations and leave businesses to figure out the execution. We design, build, implement, manage, and continuously improve the systems that help home service companies operate and grow.</p></div>\n'
         '    <div className="ablk"><h2>What sets us apart</h2><p>What truly sets us apart is our foundation in real-world experience. The solutions we deliver are rooted in work we&rsquo;ve already done, challenges we&rsquo;ve already addressed, and systems we&rsquo;ve already implemented. We believe in applying practical experience rather than asking our clients to gamble on unproven ideas.</p></div>\n'

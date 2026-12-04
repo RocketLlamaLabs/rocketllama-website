@@ -1,5 +1,5 @@
 // Structured data for the About page: the organization, the three people, and a
-// short FAQ. Search engines and AI assistants read this, visitors never see it.
+// short FAQ. The FAQ is also shown on the About page (about-page.tsx); keep the two in step.
 // Facts here must stay in step with the copy on the page. Fields we do not have
 // yet (street address, Google Business Profile, LinkedIn and other profiles) are
 // left out rather than guessed. The street address and ZIP stay off the site on
@@ -13,7 +13,7 @@ export const ORG = {
   name: "Rocket Llama Labs",
   legalName: "Rocket Llama Labs LLC",
   url: SITE,
-  logo: `${SITE}/brand/logo-nav.svg`,
+  logo: `${SITE}/brand/logo-nav.png`,
   email: "info@rocketllamalabs.com",
   telephone: "+1-480-885-5700",
   description:
@@ -28,7 +28,7 @@ export const ORG = {
   ],
   knowsAbout: [
     "Local SEO", "AI search optimization", "Google Business Profile", "Google Ads", "Google Local Services Ads",
-    "Review management", "Call tracking", "AI voice attendant", "CRM for home services", "Website design for contractors",
+    "Review management", "Call tracking", "AI receptionist", "CRM for home services", "Website design for contractors",
     "HVAC marketing", "Plumbing marketing", "Electrician marketing", "Roofing marketing", "Garage door marketing",
     "Pest control marketing", "Landscaping marketing", "Painting marketing",
   ],

@@ -36,7 +36,7 @@ export const SERVICES_FAQ: [string, string][] = [
     "There is no price list. Rocket Llama Labs prices each company after a review. The cost depends on your trade, your service area, how many trucks you run, which services you need, and how you show up online today. Schedule a call and we'll review an audit of your company and discuss a strategy. You will see the strategy and the cost before you pay for anything.",
   ],
   [
-    "Is there a contract? Who owns the website, ads, and contact accounts?",
+    "Is there a contract? Who owns the website, ads, and phone numbers?",
     "There is no contract. Rocket Llama Labs works month to month. The website, the Google Business Profile, the ad accounts, and the tracked phone numbers are in your company’s name. The ads run on your card. If you leave, you can export your data, port your numbers, take the code, and we help the next provider get set up.",
   ],
 ];
@@ -52,7 +52,7 @@ export function ServicesHero() {
   return (
     <header className="pagehead svchero" id="top"><div className="wrap in">
       <p className="kicker">Our services</p>
-      <h1>Marketing Services that get you the call.</h1>
+      <h1>Marketing services that get you the call.</h1>
       <div id="summary" className="svchero-grid">
         <div>
           <p className="answer">{SERVICES_SUMMARY}</p>
