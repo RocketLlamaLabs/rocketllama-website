@@ -7,7 +7,7 @@ import { useEffect } from "react";
 // (src/components/v2/behavior/book-funnel.js), so Meta can tell which ad led
 // to a booking. The pixel ID is public: it is visible in the page source of
 // any site that uses one. Leave it empty to switch the pixel off.
-export const META_PIXEL_ID = "";
+export const META_PIXEL_ID = "2131244044162202";
 
 type Fbq = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
