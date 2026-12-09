@@ -1758,3 +1758,28 @@
   /* the calendar column is narrower here, so the day and time tiles go three across instead of five */
   .v7 .funnel.lander.has-video .qz .opts.five{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+/* More ad landing layouts. Video first: the video shares the banner with the headline (under it on phones). */
+.v7 .fhero.lhero-video .in{display:grid;gap:28px;align-items:center}
+.v7 .fhero.lhero-video .lvid{width:100%;max-width:560px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+@media(min-width:1000px){.v7 .fhero.lhero-video .in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px}.v7 .fhero.lhero-video .lvid{max-width:none}}
+/* Call first: Pick a time and Call side by side in the banner. */
+.v7 .lhero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.v7 .lhero-ctas .btn[data-lander-call]{background:#fff;color:var(--accent);border-color:#fff}
+.v7 .funnel.lander{scroll-margin-top:80px}
+/* Services map: the diagram from the Services page under the calendar, always the wide drawing scaled to the screen. */
+.v7 .lmap{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
+.v7 .lmap .k,.v7 .lteam .k{font-family:var(--sans);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);font-weight:700;margin:0 0 10px}
+.v7 .lmap h2{font-size:clamp(1.3rem,2.6vw,2rem);max-width:30ch;margin:0}
+.v7 .lmap .flowwrap{display:block;margin-top:20px}
+.v7 .lmap .flow.wide{display:block}
+.v7 .lmap .flow.tall,.v7 .lmap .flowlist{display:none}
+@media(max-width:700px){.v7 .lmap .flowwrap{padding:6px;border-radius:14px}}
+/* Team: the three people behind the audit. */
+.v7 .lteam{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.v7 .lteam ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:16px}
+@media(min-width:760px){.v7 .lteam ul{grid-template-columns:repeat(3,1fr)}}
+.v7 .lteam li{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center}
+.v7 .lteam img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:top}
+.v7 .lteam span{font-size:.95rem;line-height:1.35;color:var(--muted)}
+.v7 .lteam b{display:block;font-family:var(--sans);font-weight:800;color:var(--ink)}
+.v7 .funnel.lander .lteam,.v7 .funnel.lander .lmap{grid-column:1/-1}

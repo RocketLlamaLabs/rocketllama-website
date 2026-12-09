@@ -7,6 +7,8 @@ import { V7Footer } from "@/components/v7/footer";
 import { BookFunnel } from "@/components/v2/book-funnel";
 import { LanderCall } from "@/components/v7/lander-call";
 import { LanderVideo } from "@/components/v7/lander-video";
+import { SystemFlow } from "@/components/v7/system-flow";
+import { TEAM } from "@/components/v7/team-data";
 
 // The pages our Facebook ads send people to: /free-audit and its variations.
 // All of them are kept out of search and the sitemap and have no site menu, so
@@ -27,8 +29,17 @@ export type LanderVariant = {
   kicker: string;
   headline: string;
   intro: string;
-  /** Show the 62 second overview video beside the calendar (under it on phones). */
-  video: boolean;
+  /** What sits with the calendar: the 62 second overview video, the services diagram, or nothing. */
+  media: "video" | "services" | "none";
+  /**
+   * standard: calendar first, media beside or under it.
+   * video-first: the video sits in the banner, above the calendar.
+   * call-first: the banner offers Call and Pick a time side by side.
+   * short: headline, calendar and Call only, no boxes underneath.
+   */
+  layout?: "standard" | "video-first" | "call-first" | "short";
+  /** Show the three people behind the audit under the boxes. */
+  team?: boolean;
 };
 
 const GENERIC = {
@@ -40,12 +51,12 @@ const GENERIC = {
 // One entry per page. The three angle pages repeat the headline of the ad that
 // links to them, so the visitor lands on the question they just tapped.
 export const LANDERS = {
-  main: { path: "/free-audit", source: "Facebook ad", video: true, ...GENERIC },
-  noVideo: { path: "/free-audit/no-video", source: "Facebook ad (no video)", video: false, ...GENERIC },
+  main: { path: "/free-audit", source: "Facebook ad", media: "video", ...GENERIC },
+  noVideo: { path: "/free-audit/no-video", source: "Facebook ad (no video)", media: "none", ...GENERIC },
   missedCalls: {
     path: "/free-audit/missed-calls",
     source: "Facebook ad (missed calls)",
-    video: true,
+    media: "video",
     kicker: "For Phoenix plumbing company owners",
     headline: "How many calls did you miss this week?",
     intro: "A caller who gets voicemail usually tries the next plumber. Pick a time below and we will show you how fast a new call or form reaches a person at your company today, and what to fix first.",
@@ -53,7 +64,7 @@ export const LANDERS = {
   googleMaps: {
     path: "/free-audit/google-maps",
     source: "Facebook ad (Google Maps)",
-    video: true,
+    media: "video",
     kicker: "For Phoenix plumbing company owners",
     headline: "Are you in the top 3 on Google Maps?",
     intro: "The three companies Google shows first get the first look. Pick a time below and we will show you where you rank on the map, who is ahead of you, and what it takes to move up.",
@@ -61,11 +72,16 @@ export const LANDERS = {
   unevenCalendar: {
     path: "/free-audit/uneven-calendar",
     source: "Facebook ad (uneven calendar)",
-    video: true,
+    media: "video",
     kicker: "For Phoenix plumbing company owners",
     headline: "Good plumber. Uneven calendar?",
     intro: "Slammed one week and slow the next usually means the leads arrive unevenly, not that the work is bad. Pick a time below and we will show you where your jobs come from online, where the gaps are, and what to fix first.",
   },
+  servicesMap: { path: "/free-audit/services-map", source: "Facebook ad (services map)", media: "services", ...GENERIC },
+  videoFirst: { path: "/free-audit/video-first", source: "Facebook ad (video first)", media: "video", layout: "video-first", ...GENERIC },
+  callFirst: { path: "/free-audit/call-first", source: "Facebook ad (call first)", media: "none", layout: "call-first", ...GENERIC },
+  short: { path: "/free-audit/short", source: "Facebook ad (short)", media: "none", layout: "short", ...GENERIC },
+  team: { path: "/free-audit/team", source: "Facebook ad (team)", media: "video", team: true, ...GENERIC },
 } satisfies Record<string, LanderVariant>;
 
 export function landerMeta(v: LanderVariant): Metadata {
@@ -81,7 +97,23 @@ function CallBox() {
   );
 }
 
+function TeamRow() {
+  return (
+    <div className="lteam">
+      <p className="k">Who you will talk to</p>
+      <ul>
+        {TEAM.map((p) => (
+          <li key={p.slug}><img src={p.photo} alt={p.alt} width={72} height={72} loading="lazy" /><span><b>{p.name}</b>{p.role}</span></li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function FreeAuditLander({ variant: v }: { variant: LanderVariant }) {
+  const layout = v.layout ?? "standard";
+  const sideVideo = v.media === "video" && layout === "standard";
+  const heroVideo = v.media === "video" && layout === "video-first";
   return (
     <>
 <nav className="nav" aria-label="Main"><div className="wrap in">
@@ -90,19 +122,25 @@ export function FreeAuditLander({ variant: v }: { variant: LanderVariant }) {
 <main>
 <PageStructuredData path={v.path} name="Book your free audit" description={DESCRIPTION} />
 
-<header className="fhero" id="top"><div className="wrap in">
-  <p className="kicker">{v.kicker}</p>
-  <h1>{v.headline}</h1>
-  <p>{v.intro}</p>
-  <div className="meta"><span><b>30 minutes</b> on Google Meet</span><span><b>Free</b></span><span><b>No obligation</b></span></div>
+<header className={heroVideo ? "fhero lhero-video" : "fhero"} id="top"><div className="wrap in">
+  <div className="lhero-copy">
+    <p className="kicker">{v.kicker}</p>
+    <h1>{v.headline}</h1>
+    <p>{v.intro}</p>
+    {layout === "call-first" ? (
+      <div className="lhero-ctas"><a className="btn" href="#book">Pick a time</a><LanderCall href={LANDER_PHONE.href} label={LANDER_PHONE.label} /></div>
+    ) : null}
+    <div className="meta"><span><b>30 minutes</b> on Google Meet</span><span><b>Free</b></span><span><b>No obligation</b></span></div>
+  </div>
+  {heroVideo ? <LanderVideo /> : null}
 </div></header>
 
-<section className={v.video ? "funnel lander has-video" : "funnel lander"}><div className="wrap in">
+<section className={sideVideo ? "funnel lander has-video" : "funnel lander"} id="book"><div className="wrap in">
   <div className="qzcol">
     <BookFunnel tz="Arizona time" short source={v.source} />
   </div>
   <div className="lside">
-    {v.video ? (
+    {sideVideo ? (
       <div className="lwatch">
         <p className="k">See how it works in 62 seconds</p>
         <LanderVideo />
@@ -110,6 +148,14 @@ export function FreeAuditLander({ variant: v }: { variant: LanderVariant }) {
     ) : null}
     <CallBox />
   </div>
+  {v.media === "services" ? (
+    <div className="lmap">
+      <p className="k">What we look at, and how it connects</p>
+      <h2>Everything points to a website you own. Everything lands in a CRM you own.</h2>
+      <SystemFlow />
+    </div>
+  ) : null}
+  {layout === "short" ? null : (
   <aside className="aside">
     <div className="abox">
       <p className="k">What we review</p>
@@ -141,6 +187,8 @@ export function FreeAuditLander({ variant: v }: { variant: LanderVariant }) {
       <p><b>The audit is yours either way.</b> You keep the fix list whether or not we ever work together.</p>
     </div>
   </aside>
+  )}
+  {v.team ? <TeamRow /> : null}
 </div></section>
 </main>
       <V7Footer note='Version 7, free audit landing' />
