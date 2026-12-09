@@ -137,7 +137,7 @@ export function FreeAuditLander({ variant: v }: { variant: LanderVariant }) {
 
 <section className={sideVideo ? "funnel lander has-video" : "funnel lander"} id="book"><div className="wrap in">
   <div className="qzcol">
-    <BookFunnel tz="Arizona time" short source={v.source} />
+    <BookFunnel tz="Arizona time" short source={v.source} known />
   </div>
   <div className="lside">
     {sideVideo ? (
