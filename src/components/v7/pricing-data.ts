@@ -57,7 +57,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
       ["Search engine optimization", "Service and city pages built to be found by Google and by AI assistants.", "/services/local-seo-and-ai-search"],
       ["Monthly blogs", "Two blog posts written and published each month."],
       ["Google Business Profile management", "Your profile managed for you, with 5 questions and answers and 5 posts.", "/services/google-business-profile"],
-      ["Competitive analysis", "A look at how the companies you compete with show up, and where you can pass them."],
+      ["Competitor tracking", "We track how the companies you compete with show up, and where you can pass them."],
     ],
   },
   {
