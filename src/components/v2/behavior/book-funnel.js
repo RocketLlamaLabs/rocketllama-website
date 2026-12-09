@@ -11,7 +11,7 @@ export function mountBookFunnel() {
   var bar=document.getElementById('qzbar'), cnt=document.getElementById('qzcnt'), title=document.getElementById('qztitle'), err=document.getElementById('qzerr');
   var back=document.getElementById('qzback'), next=document.getElementById('qznext'), nav=document.getElementById('qznav');
   function $(id){return document.getElementById(id)}
-  var booked=false, idle=null;
+  var booked=false, idle=null, known=root.dataset.known==='1';
   function val(name){var el=root.querySelector('input[name="'+name+'"]:checked');return el?el.value:''}
   function vals(name){return [].map.call(root.querySelectorAll('input[name="'+name+'"]:checked'),function(e){return e.value})}
   function goal(){return 'book'}
@@ -83,12 +83,13 @@ export function mountBookFunnel() {
     if(busy) return;
     var iso=slotIso[val('q_slot')]; if(!iso){ toSlotStep('Pick a time.'); return }
     busy=true; next.disabled=true; back.disabled=true; next.textContent='Booking...';
-    var nm=$('q_name').value.trim().split(/\s+/), url=$('q_url')?$('q_url').value.trim():'';
+    var nm=$('q_name').value.trim().split(/\s+/), url=$('q_url')?$('q_url').value.trim():'', co=$('q_company').value.trim();
+    // On a `known` page the name and company can be empty: the CRM matches the booking to the ad lead by email and keeps that lead's name.
     var body={
       first_name:nm[0], last_name:nm.slice(1).join(' '), email:$('q_email').value.trim(), phone:$('q_mobile').value,
-      comments:'Company: '+$('q_company').value.trim()+(url?'. Website: '+url:''),
+      comments:[co?'Company: '+co:'',url?'Website: '+url:''].filter(Boolean).join('. '),
       slot:iso, timezone:TZ, lead_source:root.dataset.source||'Rocket Llama Labs website', sms_consent:$('q_consent').checked };
-    var chk=checkResult(); if(chk){ body.comments+='\n\n'+chk.lines.join('\n'); body.quiz_answers=chk.fields }
+    var chk=checkResult(); if(chk){ body.comments+=(body.comments?'\n\n':'')+chk.lines.join('\n'); body.quiz_answers=chk.fields }
     fetch(CRM+'/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
     }).then(function(r){ return r.json().catch(function(){return {}}).then(function(d){return {status:r.status,d:d||{}}}) }).then(function(res){
       busy=false; next.disabled=false;
@@ -154,7 +155,7 @@ export function mountBookFunnel() {
     var p=null;
     switch(steps[i].dataset.q){
       case 'slot': p=need(val('q_day'),grpOf('q_day'),'Pick a day.')||need(val('q_slot'),grpOf('q_slot'),'Pick a time.'); break;
-      case 'who': p=need($('q_company').value.trim(),$('q_company'),'Add your company name.')||need($('q_name').value.trim(),$('q_name'),'Add your name.')||need(emailOk($('q_email').value),$('q_email'),'Add a working email address, like name@company.com.')||need((goal()==='scan'&&!$('q_mobile').value.trim())||phoneOk($('q_mobile').value),$('q_mobile'),phoneMsg($('q_mobile').value)); break;
+      case 'who': p=(known?null:need($('q_company').value.trim(),$('q_company'),'Add your company name.')||need($('q_name').value.trim(),$('q_name'),'Add your name.'))||need(emailOk($('q_email').value),$('q_email'),'Add a working email address, like name@company.com.')||need((goal()==='scan'&&!$('q_mobile').value.trim())||phoneOk($('q_mobile').value),$('q_mobile'),phoneMsg($('q_mobile').value)); break;
       case 'confirm': break;
       case 'years': p=need(val('q_years'),grpOf('q_years'),'Pick how long you have been in business.'); break;
       case 'trade': p=need(val('q_trade'),grpOf('q_trade'),'Pick your trade.')||need(val('q_trade')!=='other'||$('q_other').value.trim(),$('q_other'),'Tell us what kind of business it is.'); break;

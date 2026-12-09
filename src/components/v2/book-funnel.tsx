@@ -7,13 +7,15 @@ import { mountBookFunnel } from "./behavior/book-funnel";
 // BookFunnel: markup from the mockup's _book.html, behaviour mounted on the client.
 // `short` keeps only four optional questions after the booking (trade, where you work, pain points, website) and drops the optional website field from the contact step.
 // `source` is the lead source the CRM records for the booking; pages reached from an ad set their own.
-export function BookFunnel({ tz = "Phoenix time", short = false, source }: { tz?: string; short?: boolean; source?: string }) {
+// `known` is for pages reached from an ad's own lead form: the visitor already gave their name and company there,
+// so the contact step asks only for email and mobile and the CRM matches the booking to that lead by email.
+export function BookFunnel({ tz = "Phoenix time", short = false, source, known = false }: { tz?: string; short?: boolean; source?: string; known?: boolean }) {
   useEffect(mountBookFunnel, []);
   return (
     <>
 
 
-<div className="qz" id="qz" data-source={source}>
+<div className="qz" id="qz" data-source={source} data-known={known ? "1" : undefined}>
   <div className="bar"><i id="qzbar"></i></div>
   <div className="body">
     <div className="prog"><span id="qzcnt">Step 1 of 2</span><span id="qztitle"></span></div>
@@ -27,13 +29,13 @@ export function BookFunnel({ tz = "Phoenix time", short = false, source }: { tz?
     </div>
 
     <div className="step" data-q="who">
-      <h3 id="who_h">Where do we send the confirmation?</h3>
-      <p className="why" id="who_p">The Google Meet link and a reminder the day before. Nothing goes to a sales list.</p>
-      <div className="fields two">
+      <h3 id="who_h">{known ? "Confirm your email and mobile." : "Where do we send the confirmation?"}</h3>
+      <p className="why" id="who_p">{known ? "Use the email you just gave us, so your booking lands with your request. The confirmation and a reminder go there." : "The Google Meet link and a reminder the day before. Nothing goes to a sales list."}</p>
+      <div className="fields two" hidden={known}>
         <label className="f">Company name<input type="text" id="q_company" placeholder="Company name" autoComplete="organization" /></label>
         <label className="f">Your name<input type="text" id="q_name" placeholder="First and last name" autoComplete="name" /></label>
       </div>
-      <div className="fields two" style={{marginTop:"16px"} as CSSProperties}>
+      <div className="fields two" style={{marginTop: known ? "0" : "16px"} as CSSProperties}>
         <label className="f">Email<input type="email" id="q_email" placeholder="name@company.com" autoComplete="email" inputMode="email" autoCapitalize="none" autoCorrect="off" spellCheck="false" /></label>
         <label className="f"><span id="mob_l">Mobile</span><input type="tel" id="q_mobile" placeholder="(555) 555-5555" autoComplete="tel" inputMode="tel" maxLength={18} pattern="[0-9()+.\- ]*" /></label>
       </div>
