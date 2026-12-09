@@ -137,7 +137,7 @@ export function FreeAuditLander({ variant: v }: { variant: LanderVariant }) {
 
 <section className={sideVideo ? "funnel lander has-video" : "funnel lander"} id="book"><div className="wrap in">
   <div className="qzcol">
-    <BookFunnel tz="Arizona time" short source={v.source} known />
+    <BookFunnel tz="Arizona time" short source={v.source} known more />
   </div>
   <div className="lside">
     {sideVideo ? (
@@ -178,7 +178,7 @@ export function FreeAuditLander({ variant: v }: { variant: LanderVariant }) {
       <p className="k">How it works</p>
       <ol className="steps">
         <li><span><b>Pick a time.</b>Two taps, then where to send the confirmation.</span></li>
-        <li><span><b>Answer four quick questions.</b>Optional, and they make the audit sharper.</span></li>
+        <li><span><b>Answer a few quick questions.</b>One tap each. Optional, and they make the audit sharper.</span></li>
         <li><span><b>Meet on Google Meet.</b>We share the screen and walk through what we found.</span></li>
       </ol>
     </div>

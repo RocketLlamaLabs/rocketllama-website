@@ -9,7 +9,9 @@ import { mountBookFunnel } from "./behavior/book-funnel";
 // `source` is the lead source the CRM records for the booking; pages reached from an ad set their own.
 // `known` is for pages reached from an ad's own lead form: the visitor already gave their name and company there,
 // so the contact step asks only for email and mobile and the CRM matches the booking to that lead by email.
-export function BookFunnel({ tz = "Phoenix time", short = false, source, known = false }: { tz?: string; short?: boolean; source?: string; known?: boolean }) {
+// `more` adds six audit questions back to the short set: crew size, average job, where jobs come from, Google reviews, marketing spend and role.
+export function BookFunnel({ tz = "Phoenix time", short = false, source, known = false, more = false }: { tz?: string; short?: boolean; source?: string; known?: boolean; more?: boolean }) {
+  const lean = short && !more;
   useEffect(mountBookFunnel, []);
   return (
     <>
@@ -50,7 +52,7 @@ export function BookFunnel({ tz = "Phoenix time", short = false, source, known =
       <p className="k" id="cf_k">You are booked</p>
       <h3 id="cf_h"></h3>
       <p className="why" id="cf_p"></p>
-      <p className="why" hidden={short}>In a hurry? <a className="skip" id="qzskip">Skip the questions</a>.</p>
+      <p className="why" hidden={lean}>In a hurry? <a className="skip" id="qzskip">Skip the questions</a>.</p>
     </div>
 
     {short ? null : (
@@ -100,14 +102,14 @@ export function BookFunnel({ tz = "Phoenix time", short = false, source, known =
     </div>
     )}
 
-    {short ? null : (
+    {lean ? null : (
     <div className="step" data-q="crew" data-auto="1">
       <h3>How many people are on the crew, including you?</h3>
       <div className="opts four" data-single="q_crew"><label className="opt"><input type="radio" name="q_crew" value="1" />Just me</label><label className="opt"><input type="radio" name="q_crew" value="2-4" />2 to 4</label><label className="opt"><input type="radio" name="q_crew" value="5-9" />5 to 9</label><label className="opt"><input type="radio" name="q_crew" value="10+" />10 or more</label></div>
     </div>
     )}
 
-    {short ? null : (
+    {lean ? null : (
     <div className="step" data-q="ticket" data-auto="1">
       <h3>What is an average job worth?</h3>
       <div className="opts four" data-single="q_ticket"><label className="opt"><input type="radio" name="q_ticket" value="Under $300" />Under $300</label><label className="opt"><input type="radio" name="q_ticket" value="$300 to $1,000" />$300 to $1,000</label><label className="opt"><input type="radio" name="q_ticket" value="$1,000 to $5,000" />$1,000 to $5,000</label><label className="opt"><input type="radio" name="q_ticket" value="Over $5,000" />Over $5,000</label></div>
@@ -120,7 +122,7 @@ export function BookFunnel({ tz = "Phoenix time", short = false, source, known =
       <div className="opts two" data-multi="q_pain"><label className="opt"><input type="checkbox" name="q_pain" value="leads" />Not enough leads</label><label className="opt"><input type="checkbox" name="q_pain" value="cost" />Leads cost too much</label><label className="opt"><input type="checkbox" name="q_pain" value="calls" />We miss calls</label><label className="opt"><input type="checkbox" name="q_pain" value="web" />Nobody finds us online</label><label className="opt"><input type="checkbox" name="q_pain" value="reviews" />Reviews and reputation</label><label className="opt"><input type="checkbox" name="q_pain" value="all" />All of it, and nobody owns it</label></div>
     </div>
 
-    {short ? null : (
+    {lean ? null : (
     <div className="step" data-q="src">
       <h3>Where do your jobs come from right now?</h3>
       <p className="why">Pick everything that applies.</p>
@@ -154,7 +156,7 @@ export function BookFunnel({ tz = "Phoenix time", short = false, source, known =
       </div>
     </div>
 
-    {short ? null : (
+    {lean ? null : (
     <div className="step" data-q="reviews" data-auto="1">
       <h3>How many Google reviews do you have, roughly?</h3>
       <p className="why">We will look it up anyway. A rough number is fine.</p>
@@ -162,7 +164,7 @@ export function BookFunnel({ tz = "Phoenix time", short = false, source, known =
     </div>
     )}
 
-    {short ? null : (
+    {lean ? null : (
     <div className="step" data-q="spend" data-auto="1">
       <h3>What do you spend on marketing today, per month, all in?</h3>
       <div className="opts three" data-single="q_spend"><label className="opt"><input type="radio" name="q_spend" value="0" />Nothing</label><label className="opt"><input type="radio" name="q_spend" value="lt1k" />Under $1,000</label><label className="opt"><input type="radio" name="q_spend" value="1-2.5k" />$1,000 to $2,500</label><label className="opt"><input type="radio" name="q_spend" value="2.5-5k" />$2,500 to $5,000</label><label className="opt"><input type="radio" name="q_spend" value="5k+" />Over $5,000</label></div>
@@ -177,7 +179,7 @@ export function BookFunnel({ tz = "Phoenix time", short = false, source, known =
     </div>
     )}
 
-    {short ? null : (
+    {lean ? null : (
     <div className="step" data-q="dm" data-auto="1">
       <h3>What is your role?</h3>
       <div className="opts three" data-single="q_dm"><label className="opt"><input type="radio" name="q_dm" value="owner" />I own the business</label><label className="opt"><input type="radio" name="q_dm" value="partner" />Partner or general manager</label><label className="opt"><input type="radio" name="q_dm" value="staff" />I work here, someone else decides</label></div>
