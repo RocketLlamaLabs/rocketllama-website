@@ -5,16 +5,17 @@ import Link from "next/link";
 import { pageMeta, PageStructuredData } from "@/components/v7/page-seo";
 import { V7Footer } from "@/components/v7/footer";
 import { BookFunnel } from "@/components/v2/book-funnel";
+import { LanderCall } from "@/components/v7/lander-call";
 import { LanderVideo } from "@/components/v7/lander-video";
 
 // The pages our Facebook ads send people to: /free-audit and its variations.
 // All of them are kept out of search and the sitemap and have no site menu, so
 // the only things to do are book the call or phone us.
 //
-// The number on the Call button. To count calls from the ads separately, put
-// the Facebook tracking number from the CRM (Settings, Phone) here: both
+// The number on the Call button: the "Facebook ads" line in the CRM (Settings,
+// Phone), used nowhere else, so a call to it is a call from these pages. Both
 // values change together.
-export const LANDER_PHONE = { href: "tel:+14808855700", label: "(480) 885-5700" };
+export const LANDER_PHONE = { href: "tel:+16028448373", label: "(602) 844-8373" };
 
 const DESCRIPTION = "Pick a time for your free audit call with Rocket Llama Labs. We review your website, your Google profile and how fast your leads get an answer, and you leave with a prioritized fix list.";
 
@@ -75,7 +76,7 @@ function CallBox() {
   return (
     <div className="lcall">
       <p><b>Rather talk now?</b> Call us and we will set up your audit over the phone.</p>
-      <a className="btn" href={LANDER_PHONE.href} data-lander-call>Call {LANDER_PHONE.label}</a>
+      <LanderCall href={LANDER_PHONE.href} label={LANDER_PHONE.label} />
     </div>
   );
 }
