@@ -92,7 +92,7 @@ export function mountBookFunnel() {
     fetch(CRM+'/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
     }).then(function(r){ return r.json().catch(function(){return {}}).then(function(d){return {status:r.status,d:d||{}}}) }).then(function(res){
       busy=false; next.disabled=false;
-      if(res.status===200&&res.d.appointment_id){ bookedAppt=res.d; confirmScreen(); booked=true; clearTimeout(idle); move(1); show(true); return }
+      if(res.status===200&&res.d.appointment_id){ bookedAppt=res.d; confirmScreen(); booked=true; try{ if(window.fbq) window.fbq('track','Schedule') }catch{} clearTimeout(idle); move(1); show(true); return }
       if(res.status===409){ loadSlots().then(function(){ toSlotStep('That time was just taken. Pick another.') }); return }
       show(false); fail(res.status===422&&res.d.error?res.d.error:'The booking did not go through. Try again in a moment.');
     }).catch(function(){ busy=false; next.disabled=false; show(false); fail('The booking did not go through. Check your connection and try again.') });
