@@ -36,10 +36,10 @@ export const SERVICE_PUBLISHED = "2026-11-18";
 export const SERVICE_UPDATED = "2026-11-18";
 export const SERVICE_UPDATED_LABEL = "November 18, 2026";
 
-// The pricing question every service page answers: no price list, priced after a review.
+// The pricing question every service page answers: the plan range, with the pricing page for the detail.
 const cost = (what: string, extra = ""): [string, string] => [
   `What does ${what} cost?`,
-  `There is no price list. Rocket Llama Labs prices each company after a review.${extra} Schedule a call: we review your company and how it shows up online, then write a marketing plan with a number on it. You see the plan before you pay for anything, and you keep it either way.`,
+  `It is not priced on its own. Every plan covers the whole system for one monthly fee. Plans run from $980 to $2,980 a month, set by your annual revenue, plus a one-time setup fee of $2,000 to $4,000. There is no contract, and the pricing page lists each plan.${extra} Schedule a call: we review your company and how it shows up online, then write a marketing plan with a number on it. You see the plan before you pay for anything, and you keep it either way.`,
 ];
 
 export const SERVICE_PAGES: ServiceDetail[] = [

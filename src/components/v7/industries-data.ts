@@ -44,10 +44,10 @@ export const INDUSTRY_UPDATED = "2026-11-18";
 export const INDUSTRY_UPDATED_LABEL = "November 18, 2026";
 
 
-// Two questions every trade asks. The answer says pricing comes after a review (no price list), names what the price depends on for that trade, and what the company keeps.
-const cost = (audience: string, basis: string): [string, string] => [
+// Two questions every trade asks. The cost answer gives the plan range from the pricing page (pricing-data.ts); the trade-specific basis is kept for when it is needed again.
+const cost = (audience: string, _basis: string): [string, string] => [
   `What does marketing cost for ${audience}?`,
-  `There is no price list. Rocket Llama Labs prices each company after a review, and for ${audience} the number depends on ${basis}. Schedule a call: we review your company and how it shows up online, then write a marketing plan with that number on it. You see the plan before you pay for anything, and you keep it either way.`,
+  `Plans run from $980 to $2,980 a month, set by your annual revenue, plus a one-time setup fee of $2,000 to $4,000. There is no contract, and the pricing page lists each plan. Schedule a call: we review your company and how it shows up online, then write a marketing plan with your number on it. You see the plan before you pay for anything, and you keep it either way.`,
 ];
 const ownership = (audience: string, assets: string): [string, string] => [
   `Is there a contract, and who owns the website and ad accounts?`,

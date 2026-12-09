@@ -3,6 +3,7 @@ import { ORG, PEOPLE, SITE } from "@/components/v7/about-seo";
 import { type Industry, INDUSTRY_AUTHOR, INDUSTRY_PUBLISHED, INDUSTRY_UPDATED } from "@/components/v7/industries-data";
 import { SERVICES_FAQ, SERVICES_SUMMARY } from "@/components/v7/services-extra";
 import { type ServiceDetail, SERVICE_PUBLISHED, SERVICE_UPDATED } from "@/components/v7/services-data";
+import { PRICING_FAQ } from "@/components/v7/pricing-data";
 
 // Metadata and structured data for the version 7 subpages. Search engines and
 // AI assistants read this; visitors never see it. Facts here also appear in
@@ -187,6 +188,27 @@ export function IndustriesStructuredData() {
 
 export function PageStructuredData({ path, name, description }: { path: string; name: string; description: string }) {
   return <Script graph={[breadcrumbs(path, name), webPage(path, `${name} | Rocket Llama Labs`, description)]} />;
+}
+
+// Structured data for the pricing page: where it sits, and its questions and
+// answers, which are the same ones shown on the page.
+export function PricingStructuredData({ description }: { description: string }) {
+  const path = "/pricing";
+  return (
+    <Script
+      graph={[
+        breadcrumbs(path, "Pricing"),
+        webPage(path, "Pricing for Home Service Marketing | Rocket Llama Labs", description, {
+          speakable: { "@type": "SpeakableSpecification", cssSelector: ["#summary .answer"] },
+        }),
+        {
+          "@type": "FAQPage",
+          "@id": `${SITE}${path}#faq`,
+          mainEntity: PRICING_FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+        },
+      ]}
+    />
+  );
 }
 
 // Metadata for an industry page (/hvac, /plumbing, ...): its own title tag,
