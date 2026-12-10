@@ -22,7 +22,7 @@ export function LlamaBand({ scene = "desk" }: { scene?: keyof typeof SCENES }) {
 <div className={`band llama ${scene}`} id={s.id}><div className="wrap in">
   <h2>{s.h2}</h2>
   <p>{s.p}</p>
-  <div className="ctas"><a className="btn" href="/book">Schedule a call</a><a className="btn ghost" href="/free-audit/start">Get a free audit</a></div>
+  <div className="ctas"><a className="btn" href="/book">Schedule a call</a></div>
 </div></div>
   );
 }

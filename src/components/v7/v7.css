@@ -1783,3 +1783,7 @@
 .v7 .lteam span{font-size:.95rem;line-height:1.35;color:var(--muted)}
 .v7 .lteam b{display:block;font-family:var(--sans);font-weight:800;color:var(--ink)}
 .v7 .funnel.lander .lteam,.v7 .funnel.lander .lmap{grid-column:1/-1}
+
+/* The second call to action, under the questions: one quiet line, on its own, away from "Schedule a call". */
+.v7 .faq-audit{margin:28px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;font-family:var(--sans);font-weight:600;color:var(--ink)}
+.v7 .faq-audit .btn.ghost{border-color:var(--accent)}

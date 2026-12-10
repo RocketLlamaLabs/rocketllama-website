@@ -75,6 +75,7 @@ export function HomeFaq() {
       <div className="faq">
         {HOME_FAQ.map(([q, a]) => (<details key={q}><summary>{q}</summary><p>{a}</p></details>))}
       </div>
+      <p className="faq-audit">Not ready for a call yet? <a className="btn ghost" href="/free-audit/start">Get a free audit</a></p>
     </div></section>
   );
 }

@@ -22,7 +22,7 @@ export function ServicePage({ svc }: { svc: ServiceDetail }) {
           </nav>
           <h1>{svc.h1}</h1>
           <p className="lede">{svc.lede}</p>
-          <div className="ctas"><a className="btn" href="/book">Schedule a call</a><a className="btn ghost" href="/free-audit/start">Get a free audit</a></div>
+          <div className="ctas"><a className="btn" href="/book">Schedule a call</a></div>
         </div></header>
 
         <section id="summary" className="isum"><div className="wrap">
@@ -72,12 +72,13 @@ export function ServicePage({ svc }: { svc: ServiceDetail }) {
           <div className="faq">
             {svc.faq.map(([q, a]) => <details key={q}><summary><h3>{q}</h3></summary><p>{a}</p></details>)}
           </div>
+          <p className="faq-audit">Not ready for a call yet? <a className="btn ghost" href="/free-audit/start">Get a free audit</a></p>
         </div></section>
 
         <section id="next" className="inext"><div className="wrap">
           <h2>{svc.cta[0]}</h2>
           <p className="sub">{svc.cta[1]}</p>
-          <div className="ctas"><a className="btn" href="/book">Schedule a call</a><a className="btn ghost" href="/free-audit/start">Get a free audit</a></div>
+          <div className="ctas"><a className="btn" href="/book">Schedule a call</a></div>
           <p className="rel">Related services: {svc.related.map((s, i) => <span key={s}>{i > 0 ? ", " : ""}<Link href={`/services/${s}`}>{SERVICE_BY_SLUG[s].name}</Link></span>)}, or <Link href="/industries">the trades we work with</Link>.</p>
         </div></section>
       </main>
