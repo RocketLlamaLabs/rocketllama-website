@@ -82,7 +82,7 @@ export function mountQualifyQuiz() {
   }
   function qualifies(){
     var rev=val('q_rev'), crew=val('q_crew'), cap=val('q_cap'), dm=val('q_dm'), trade=val('q_trade');
-    var sizeOk = (rev!=='lt250' && rev!=='unsure') || crew==='5-9' || crew==='10+';
+    var sizeOk = (rev!=='lte300' && rev!=='unsure') || crew==='5-9' || crew==='10+';
     if(rev==='unsure' && (crew==='2-4')) sizeOk=true;
     var decides = dm==='owner'||dm==='partner';
     var canTake = cap!=='no';
