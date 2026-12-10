@@ -12,6 +12,7 @@ import { type Industry, INDUSTRY_AUTHOR, INDUSTRY_BY_SLUG, INDUSTRY_UPDATED, IND
 export function IndustryPage({ ind }: { ind: Industry }) {
   const img = `/v7/img/${ind.image.stem}`;
   const book = `/book?trade=${encodeURIComponent(ind.name)}`;
+  const audit = `/free-audit/start?trade=${encodeURIComponent(ind.name)}`;
   return (
     <>
       <V7Nav />
@@ -37,7 +38,7 @@ export function IndustryPage({ ind }: { ind: Industry }) {
             </nav>
             <h1>{ind.h1}</h1>
             <p className="lede">{ind.lede}</p>
-            <div className="ctas"><a className="btn" href={book}>Schedule a call</a><span className="hero-proof">We get you customers.</span></div>
+            <div className="ctas"><a className="btn" href={book}>Schedule a call</a><a className="btn ghost" href={audit}>Get a free audit</a><span className="hero-proof">We get you customers.</span></div>
           </div>
         </header>
 
@@ -100,7 +101,7 @@ export function IndustryPage({ ind }: { ind: Industry }) {
         <section id="next" className="inext"><div className="wrap">
           <h2>{ind.cta[0]}</h2>
           <p className="sub">{ind.cta[1]}</p>
-          <div className="ctas"><a className="btn" href={book}>Schedule a call</a></div>
+          <div className="ctas"><a className="btn" href={book}>Schedule a call</a><a className="btn ghost" href={audit}>Get a free audit</a></div>
           <p className="rel">Related industries: {ind.related.map((s, i) => <span key={s}>{i > 0 ? ", " : ""}<Link href={`/${s}`}>{INDUSTRY_BY_SLUG[s].name} marketing</Link></span>)}, or <Link href="/industries">every trade we work with</Link>.</p>
         </div></section>
       </main>

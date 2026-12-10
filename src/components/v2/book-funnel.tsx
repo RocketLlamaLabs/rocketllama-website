@@ -5,7 +5,8 @@ import { useEffect } from "react";
 import { mountBookFunnel } from "./behavior/book-funnel";
 
 // BookFunnel: markup from the mockup's _book.html, behaviour mounted on the client.
-// `short` keeps only four optional questions after the booking (trade, where you work, pain points, website) and drops the optional website field from the contact step.
+// The website question comes first after the booking, because the audit starts from it.
+// `short` keeps only four optional questions after the booking (website, trade, where you work, pain points) and drops the optional website field from the contact step.
 // `source` is the lead source the CRM records for the booking; pages reached from an ad set their own.
 // `known` is for pages reached from an ad's own lead form: the visitor already gave their name and company there,
 // so the contact step asks only for email and mobile and the CRM matches the booking to that lead by email.
@@ -53,6 +54,20 @@ export function BookFunnel({ tz = "Phoenix time", short = false, source, known =
       <h3 id="cf_h"></h3>
       <p className="why" id="cf_p"></p>
       <p className="why" hidden={lean}>In a hurry? <a className="skip" id="qzskip">Skip the questions</a>.</p>
+    </div>
+
+    <div className="step" data-q="site">
+      <h3>Do you have a website today?</h3>
+      <p className="why">We start the audit from your website and your Google listing, so this one matters most.</p>
+      <div className="opts two" data-single="q_site"><label className="opt"><input type="radio" name="q_site" value="none" />No website yet</label><label className="opt"><input type="radio" name="q_site" value="diy" />Yes, I built it <small>Wix, GoDaddy, Squarespace</small></label><label className="opt"><input type="radio" name="q_site" value="agency" />Yes, an agency built it and hosts it</label><label className="opt"><input type="radio" name="q_site" value="unsure" />Yes, but not sure who runs it</label></div>
+      <div className="cond" id="c_site" hidden>
+        <p className="note">So we can perform a more detailed audit.</p>
+        <div className="fields two">
+          <label className="f">Website address<input type="text" id="q_url" placeholder="yourcompany.com" autoComplete="url" inputMode="url" autoCapitalize="none" /></label>
+          <label className="f">What do you pay a month for it?<select id="q_sitefee"><option value="">Choose one</option><option>Nothing</option><option>Under $50</option><option>$50 to $200</option><option>Over $200</option><option>Not sure</option></select></label>
+        </div>
+      </div>
+      <div className="grp"><label className="f" htmlFor="q_gname">Business name on Google <span className="hint">optional, if it differs from your company name</span></label><input type="text" id="q_gname" placeholder="The name on your Google listing" autoComplete="off" style={{marginTop:"8px"} as CSSProperties} /></div>
     </div>
 
     {short ? null : (
@@ -143,18 +158,6 @@ export function BookFunnel({ tz = "Phoenix time", short = false, source, known =
       </div>
     </div>
     )}
-
-    <div className="step" data-q="site" data-auto="1">
-      <h3>Do you have a website today?</h3>
-      <div className="opts two" data-single="q_site"><label className="opt"><input type="radio" name="q_site" value="none" />No website yet</label><label className="opt"><input type="radio" name="q_site" value="diy" />Yes, I built it <small>Wix, GoDaddy, Squarespace</small></label><label className="opt"><input type="radio" name="q_site" value="agency" />Yes, an agency built it and hosts it</label><label className="opt"><input type="radio" name="q_site" value="unsure" />Yes, but not sure who runs it</label></div>
-      <div className="cond" id="c_site" hidden>
-        <p className="note">So we can perform a more detailed audit.</p>
-        <div className="fields two">
-          <label className="f">Website address<input type="text" id="q_url" placeholder="yourcompany.com" autoComplete="url" inputMode="url" autoCapitalize="none" /></label>
-          <label className="f">What do you pay a month for it?<select id="q_sitefee"><option value="">Choose one</option><option>Nothing</option><option>Under $50</option><option>$50 to $200</option><option>Over $200</option><option>Not sure</option></select></label>
-        </div>
-      </div>
-    </div>
 
     {lean ? null : (
     <div className="step" data-q="reviews" data-auto="1">

@@ -60,7 +60,7 @@ export function ServicesHero() {
       <div id="summary" className="svchero-grid">
         <div>
           <p className="answer">{SERVICES_SUMMARY}</p>
-          <div className="ctas"><a className="btn" href="/book">Schedule a call</a></div>
+          <div className="ctas"><a className="btn" href="/book">Schedule a call</a><a className="btn ghost" href="/free-audit/start">Get a free audit</a></div>
         </div>
         <ul className="facts">{SERVICES_FACTS.map((f) => <li key={f}>{f}</li>)}</ul>
       </div>
