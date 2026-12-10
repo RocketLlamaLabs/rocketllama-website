@@ -56,7 +56,7 @@ export function QualifyQuiz() {
     <div className="step" data-q="rev" data-auto="1">
       <h3>What was revenue last year, roughly?</h3>
       <p className="why">We size the budget to the business, so this matters more than anything else you tell us.</p>
-      <div className="opts three" data-single="q_rev"><label className="opt"><input type="radio" name="q_rev" value="lt250" />Under $250K</label><label className="opt"><input type="radio" name="q_rev" value="250-500" />$250K to $500K</label><label className="opt"><input type="radio" name="q_rev" value="500-1m" />$500K to $1M</label><label className="opt"><input type="radio" name="q_rev" value="1-2m" />$1M to $2M</label><label className="opt"><input type="radio" name="q_rev" value="2m+" />Over $2M</label><label className="opt"><input type="radio" name="q_rev" value="unsure" />Not sure</label></div>
+      <div className="opts three" data-single="q_rev"><label className="opt"><input type="radio" name="q_rev" value="lte300" />$300K or less</label><label className="opt"><input type="radio" name="q_rev" value="300-600" />$300K to $600K</label><label className="opt"><input type="radio" name="q_rev" value="600-1.5m" />$600K to $1.5M</label><label className="opt"><input type="radio" name="q_rev" value="1.5m+" />$1.5M or more</label><label className="opt"><input type="radio" name="q_rev" value="unsure" />Not sure</label></div>
     </div>
 
     <div className="step" data-q="crew" data-auto="1">
