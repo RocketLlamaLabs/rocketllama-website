@@ -38,6 +38,8 @@ export type LanderVariant = {
    * short: headline, calendar and Call only, no boxes underneath.
    */
   layout?: "standard" | "video-first" | "call-first" | "short";
+  /** Also show the services diagram under the calendar, on a page whose media is the video. */
+  map?: boolean;
   /** Show the three people behind the audit under the boxes. */
   team?: boolean;
 };
@@ -65,6 +67,7 @@ export const LANDERS = {
     path: "/free-audit/google-maps",
     source: "Facebook ad (Google Maps)",
     media: "video",
+    map: true,
     kicker: "For Phoenix plumbing company owners",
     headline: "Are you in the top 3 on Google Maps?",
     intro: "The three companies Google shows first get the first look. Pick a time below and we will show you where you rank on the map, who is ahead of you, and what it takes to move up.",
@@ -73,6 +76,7 @@ export const LANDERS = {
     path: "/free-audit/uneven-calendar",
     source: "Facebook ad (uneven calendar)",
     media: "video",
+    map: true,
     kicker: "For Phoenix plumbing company owners",
     headline: "Good plumber. Uneven calendar?",
     intro: "Slammed one week and slow the next usually means the leads arrive unevenly, not that the work is bad. Pick a time below and we will show you where your jobs come from online, where the gaps are, and what to fix first.",
@@ -148,7 +152,7 @@ export function FreeAuditLander({ variant: v }: { variant: LanderVariant }) {
     ) : null}
     <CallBox />
   </div>
-  {v.media === "services" ? (
+  {v.media === "services" || v.map ? (
     <div className="lmap">
       <p className="k">What we look at, and how it connects</p>
       <h2>Everything points to a website you own. Everything lands in a CRM you own.</h2>
