@@ -66,6 +66,7 @@ export function ServicePage({ svc }: { svc: ServiceDetail }) {
           <div className="faq">
             {svc.faq.map(([q, a]) => <details key={q}><summary><h3>{q}</h3></summary><p>{a}</p></details>)}
           </div>
+          <p className="faq-audit">Not ready for a call yet? <a className="btn ghost" href="/free-audit/start">Get a free audit</a></p>
         </div></section>
 
         <section id="next" className="inext"><div className="wrap">

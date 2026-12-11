@@ -12,6 +12,7 @@ import { type Industry, INDUSTRY_BY_SLUG } from "@/components/v7/industries-data
 export function IndustryPage({ ind }: { ind: Industry }) {
   const img = `/v7/img/${ind.image.stem}`;
   const book = `/book?trade=${encodeURIComponent(ind.name)}`;
+  const audit = `/free-audit/start?trade=${encodeURIComponent(ind.name)}`;
   return (
     <>
       <V7Nav />
@@ -90,6 +91,7 @@ export function IndustryPage({ ind }: { ind: Industry }) {
           <div className="faq">
             {ind.faq.map(([q, a]) => <details key={q}><summary><h3>{q}</h3></summary><p>{a}</p></details>)}
           </div>
+          <p className="faq-audit">Not ready for a call yet? <a className="btn ghost" href={audit}>Get a free audit</a></p>
         </div></section>
 
         <section id="next" className="inext"><div className="wrap">

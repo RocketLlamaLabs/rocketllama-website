@@ -76,7 +76,7 @@ export default function WebsitePage() {
         <h2 className="text-xl font-semibold">How versions work here</h2>
         <p className="mt-2 text-muted">
           Version 7 is the live site at <code className="font-mono text-sm">/</code>{" "}
-          (with /services, /industries, /about, /book, /qualify, /report
+          (with /services, /industries, /about, /book, /free-audit, /report
           and the three policy pages). Its old{" "}
           <code className="font-mono text-sm">/v7</code> links redirect to the
           root. The earlier versions (1 to 6 and 8) and the mockups were taken

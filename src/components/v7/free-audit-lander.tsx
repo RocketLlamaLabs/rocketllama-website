@@ -42,6 +42,8 @@ export type LanderVariant = {
   map?: boolean;
   /** Show the three people behind the audit under the boxes. */
   team?: boolean;
+  /** False on the page the website's own buttons open: the visitor has not filled in an ad form, so the contact step asks for name and company too. */
+  known?: boolean;
 };
 
 const GENERIC = {
@@ -85,6 +87,8 @@ export const LANDERS = {
   videoFirst: { path: "/free-audit/video-first", source: "Facebook ad (video first)", media: "video", layout: "video-first", ...GENERIC },
   callFirst: { path: "/free-audit/call-first", source: "Facebook ad (call first)", media: "none", layout: "call-first", ...GENERIC },
   short: { path: "/free-audit/short", source: "Facebook ad (short)", media: "none", layout: "short", ...GENERIC },
+  // The page the "Get a free audit" buttons on the website open. Not an ad page: nobody arrives with a lead form filled in.
+  website: { path: "/free-audit/start", source: "Rocket Llama Labs website (free audit)", media: "video", known: false, ...GENERIC, kicker: "Free audit" },
   team: { path: "/free-audit/team", source: "Facebook ad (team)", media: "video", team: true, ...GENERIC },
 } satisfies Record<string, LanderVariant>;
 
@@ -141,7 +145,7 @@ export function FreeAuditLander({ variant: v }: { variant: LanderVariant }) {
 
 <section className={sideVideo ? "funnel lander has-video" : "funnel lander"} id="book"><div className="wrap in">
   <div className="qzcol">
-    <BookFunnel tz="Arizona time" short source={v.source} known more />
+    <BookFunnel tz="Arizona time" short source={v.source} known={v.known ?? true} more />
   </div>
   <div className="lside">
     {sideVideo ? (
