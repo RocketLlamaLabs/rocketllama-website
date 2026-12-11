@@ -19,11 +19,10 @@ export class PhoneError extends Error {
   }
 }
 
-export const json = (body, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { "content-type": "application/json", "cache-control": "no-store" },
-  });
+const JSON_HEADERS = { "content-type": "application/json", "cache-control": "no-store" };
+export function json(payload, code = 200) {
+  return new Response(JSON.stringify(payload), { status: code, headers: new Headers(JSON_HEADERS) });
+}
 
 export function getEnv(name) {
   const v = globalThis.Netlify?.env?.get(name) ?? process.env[name];
@@ -78,17 +77,14 @@ export async function telnyx(key, path, { method = "GET", body, query, raw = fal
 
 /** Accepts common US/Canada formats and returns +1XXXXXXXXXX, or null. */
 export function toE164(input) {
-  const digits = String(input || "").replace(/\D/g, "");
-  let d = digits;
-  if (d.length === 11 && d.startsWith("1")) d = d.slice(1);
-  if (d.length !== 10) return null;
-  // Area code and exchange can't start with 0 or 1 under the North American plan.
-  if (/^[01]/.test(d) || /^[01]/.test(d.slice(3))) return null;
-  return "+1" + d;
+  // Optional leading 1, then a 10-digit North American number whose area code
+  // and exchange don't start with 0 or 1.
+  const m = String(input || "").replace(/\D/g, "").match(/^1?([2-9]\d\d[2-9]\d{6})$/);
+  return m ? `+1${m[1]}` : null;
 }
 
 /*
- * The company lines this CRM may use, as listed on the live CRM's phone page.
+ * The company lines this workspace may use (Rocket Llama Labs' own numbers).
  * Any other number on the Telnyx account (for example the Facebook ads line)
  * is left alone. TELNYX_ALLOWED_NUMBERS (comma-separated, E.164) replaces
  * the list without a code change.

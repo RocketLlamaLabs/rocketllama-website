@@ -1,4 +1,4 @@
-# Llama Labs CRM admin site on Netlify.
+# Rocket Llama Labs admin workspace on Netlify.
 # public/ is served as-is; netlify/functions/ holds the server-side phone functions
 # (texting and calling through Telnyx). No build step.
 [build]

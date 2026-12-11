@@ -1,13 +1,13 @@
-# Llama Labs CRM: Netlify preview builds
+# Rocket Llama Labs workspace: Netlify sites
 
 Two standalone sites. The client site is one `index.html`; the admin site is a page plus a few Netlify Functions for texting and calling:
 
 | Folder | What it is | Who it's for |
 | --- | --- | --- |
-| `admin/` | Llama Labs CRM, admin workspace: dashboard, leads, contacts, conversations, calendar, tasks, pipeline, client accounts (with client-portal access), reporting, automations, compliance, team, settings | Rocket Llama Labs staff |
-| `client/` | Llama Labs client portal: overview, leads, pipeline, appointments, tasks, messages, reports, files, billing, account | One client business |
+| `admin/` | Rocket Llama Labs admin workspace: dashboard, leads, contacts, conversations, calendar, tasks, pipeline, client accounts (with client-portal access), reporting, automations, compliance, team, settings | Rocket Llama Labs staff |
+| `client/` | Rocket Llama Labs client portal: overview, leads, pipeline, appointments, tasks, messages, reports, files, billing, account | One client business |
 
-Both follow the CRM's design rules (`design_guidelines.json` in `rocket-llama-crm`): navy sidebar, emerald accent, Cabinet Grotesk and Inter, light and dark mode, and phone layout.
+Both use this project's own design: a paper-and-ink palette with violet and coral accents, Manrope and DM Sans type, a top header with pill tabs, its own filled two-tone icon set, light and dark mode, and phone layout. The llama logo is Rocket Llama Labs' own brand mark. All code here was written for this project; the only third-party code is Telnyx's MIT-licensed WebRTC library in `admin/public/vendor/`, kept with its license notice.
 
 ## Put them on Netlify
 
@@ -31,14 +31,15 @@ Each site has a `_headers` file that keeps search engines from indexing the site
 
 ## Texting and calling (admin site)
 
-Outbound only, from Rocket Llama's own Telnyx numbers. Nothing about the live CRM changes: its webhooks are untouched, so **text replies and incoming calls keep arriving in the live CRM** at crm.rocketllamalabs.com.
+Outbound only, from Rocket Llama's own Telnyx numbers. This workspace doesn't change any existing phone routing: **text replies and incoming calls keep arriving wherever they arrive today.**
 
 To turn it on, in Netlify open the admin site → **Site configuration → Environment variables** and add:
 
 | Key | Value | Notes |
 | --- | --- | --- |
 | `TELNYX_API_KEY` | A Telnyx API key (Telnyx portal → Account settings → Keys) | Mark it secret; scope: Functions. Paste it yourself; never commit it. |
-| `TELNYX_CREDENTIAL_CONNECTION_ID` | Optional | Defaults to the connection named "Rocket Llama Labs CRM softphone". |
+| `TELNYX_CREDENTIAL_CONNECTION_ID` | Optional | Defaults to the connection named "Rocket Llama Labs admin workspace". |
+| `TELNYX_ALLOWED_NUMBERS` | Optional | Comma-separated numbers to offer. Defaults to the five company lines. |
 
 Then redeploy. Settings → Phone shows "Live" and lists your numbers.
 
@@ -46,5 +47,5 @@ How it works (all code in this folder was written for this project):
 
 - `netlify/functions/` has four endpoints under `/api/phone/`: `status` (lists your numbers), `sms` (sends one text), `sms-status` (delivery status), `call-token` (a short-lived calling login).
 - Every endpoint refuses anyone not signed in through the site's Netlify team login, refuses cross-site requests, and keeps the API key on the server.
-- Each teammate gets their own Telnyx calling credential tagged `netlify-crm`, separate from the live CRM's credentials, so incoming calls don't ring here.
+- Calls use this workspace's own Telnyx connection, "Rocket Llama Labs admin workspace", with its own outbound voice profile (US and Canada, no call recording). Each teammate gets their own credential on it, tagged `netlify-crm`.
 - Calls run in the browser using Telnyx's MIT-licensed WebRTC library, kept as a copy in `public/vendor/` with its license notice. Each teammate's default line is set on the Team page.

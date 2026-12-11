@@ -1,13 +1,13 @@
 // POST /api/phone/call-token: a short-lived login for calling from the browser.
 //
-// Each signed-in teammate gets their own Telnyx telephony credential, tagged
-// "netlify-crm", on the account's existing credential connection. These are
-// separate from the live CRM's credentials, so incoming calls keep ringing
-// there and nothing about the live CRM changes.
+// This workspace has its own Telnyx credential connection ("Rocket Llama Labs
+// admin workspace") and its own outbound voice profile. Each signed-in
+// teammate gets their own telephony credential on it, tagged "netlify-crm".
+// Nothing here is shared with any other phone system on the account.
 import { getEnv, guard, json, telnyx, wrap, PhoneError } from "../lib/phone.mjs";
 
 const TAG = "netlify-crm";
-const DEFAULT_CONNECTION_NAME = "Rocket Llama Labs CRM softphone";
+const DEFAULT_CONNECTION_NAME = "Rocket Llama Labs admin workspace";
 
 let connectionCache = null;
 
@@ -27,7 +27,7 @@ async function connectionId(key) {
 export default wrap(async (req, context) => {
   const { key, user } = guard(req, context, { method: "POST" });
   const conn = await connectionId(key);
-  const name = `llama labs netlify crm ${user.id}`.slice(0, 64);
+  const name = `rll admin workspace ${user.id}`.slice(0, 64);
 
   const found = await telnyx(key, "/telephony_credentials", {
     query: { "filter[tag]": TAG, "filter[name]": name, "page[size]": 25 },
