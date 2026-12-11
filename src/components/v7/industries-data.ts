@@ -37,7 +37,7 @@ export type Industry = {
   related: string[];
 };
 
-/** Author and date shown in the byline and repeated in the structured data. */
+/** Author and date used in the structured data (no visible byline). */
 export const INDUSTRY_AUTHOR = { name: "Brian Greenberg", role: "Chief Strategy Officer, Rocket Llama Labs", id: "brian-greenberg" };
 export const INDUSTRY_PUBLISHED = "2026-11-11";
 export const INDUSTRY_UPDATED = "2026-11-18";
