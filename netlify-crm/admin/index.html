@@ -359,8 +359,8 @@ function seed() {
   ];
   const team = [
     { id: "u1", name: "Brian", email: "", role: "Owner" },
-    { id: "u2", name: "Madi", email: "", role: "Admin" },
-    { id: "u3", name: "Branson", email: "", role: "Admin" },
+    { id: "u2", name: "Madi", email: "", role: "Owner" },
+    { id: "u3", name: "Branson", email: "", role: "Owner" },
   ];
   const people = [
     ["Maya", "Thompson", "acc_sum", "Website", "customer", "u1"], ["Ethan", "Brooks", "acc_sum", "Meta Ads", "lead", "u2"],
@@ -426,7 +426,7 @@ function seed() {
     { at: at(-1, 11), text: "Northwind Coffee account created", type: "building" },
     { at: at(-2, 14), text: "Automation “Appointment reminder” ran 6 times", type: "workflow" },
   ];
-  return { __v: 2, me: "u1", accounts, team, contacts, deals, appts, tasks, conversations, notes, automations, activity, settings: { company: "Rocket Llama Labs", timeZone: "America/Denver", stages: STAGES } };
+  return { __v: 3, me: "u1", accounts, team, contacts, deals, appts, tasks, conversations, notes, automations, activity, settings: { company: "Rocket Llama Labs", timeZone: "America/Denver", stages: STAGES } };
 }
 
 const store = makeStore("llamalabs.admin.v1", seed);
