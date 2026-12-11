@@ -4,10 +4,10 @@ import Link from "next/link";
 import { V7Nav } from "@/components/v7/nav";
 import { V7Footer } from "@/components/v7/footer";
 import { IndustryStructuredData } from "@/components/v7/page-seo";
-import { type Industry, INDUSTRY_AUTHOR, INDUSTRY_BY_SLUG, INDUSTRY_UPDATED, INDUSTRY_UPDATED_LABEL } from "@/components/v7/industries-data";
+import { type Industry, INDUSTRY_BY_SLUG } from "@/components/v7/industries-data";
 
 // One industry page (/hvac, /plumbing, ...). The layout follows the page
-// template in docs/seo-playbook.md: banner, byline, summary, unique sections,
+// template in docs/seo-playbook.md: banner, summary, unique sections,
 // FAQ, related pages. All copy comes from industries-data.ts.
 export function IndustryPage({ ind }: { ind: Industry }) {
   const img = `/v7/img/${ind.image.stem}`;
@@ -42,11 +42,6 @@ export function IndustryPage({ ind }: { ind: Industry }) {
         </header>
 
         <section id="summary" className="isum"><div className="wrap">
-          <p className="byline">
-            By <Link href={`/about/${INDUSTRY_AUTHOR.id}`} rel="author">{INDUSTRY_AUTHOR.name}</Link>, {INDUSTRY_AUTHOR.role}
-            <span aria-hidden="true"> · </span>
-            Updated <time dateTime={INDUSTRY_UPDATED}>{INDUSTRY_UPDATED_LABEL}</time>
-          </p>
           <div className="box">
             <div>
               <p className="kicker">Summary</p>

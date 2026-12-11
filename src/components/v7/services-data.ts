@@ -31,7 +31,7 @@ export type ServiceDetail = {
   related: string[];
 };
 
-/** Author and dates shown in the byline and repeated in the structured data. */
+/** Author and dates used in the structured data (no visible byline). */
 export const SERVICE_PUBLISHED = "2026-11-18";
 export const SERVICE_UPDATED = "2026-11-18";
 export const SERVICE_UPDATED_LABEL = "November 18, 2026";
