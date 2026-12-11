@@ -2,12 +2,11 @@ import Link from "next/link";
 import { V7Nav } from "@/components/v7/nav";
 import { V7Footer } from "@/components/v7/footer";
 import { ServiceStructuredData } from "@/components/v7/page-seo";
-import { INDUSTRY_AUTHOR } from "@/components/v7/industries-data";
-import { type ServiceDetail, SERVICE_BY_SLUG, SERVICE_UPDATED, SERVICE_UPDATED_LABEL } from "@/components/v7/services-data";
+import { type ServiceDetail, SERVICE_BY_SLUG } from "@/components/v7/services-data";
 
 // One service page (/services/websites, /services/crm, ...). Laid out like the
 // industry pages (industry-page.tsx) under a light header instead of a photo:
-// byline, summary, problems, what's included, steps, FAQ, related services.
+// summary, problems, what's included, steps, FAQ, related services.
 // All copy comes from services-data.ts.
 export function ServicePage({ svc }: { svc: ServiceDetail }) {
   return (
@@ -26,11 +25,6 @@ export function ServicePage({ svc }: { svc: ServiceDetail }) {
         </div></header>
 
         <section id="summary" className="isum"><div className="wrap">
-          <p className="byline">
-            By <Link href={`/about/${INDUSTRY_AUTHOR.id}`} rel="author">{INDUSTRY_AUTHOR.name}</Link>, {INDUSTRY_AUTHOR.role}
-            <span aria-hidden="true"> · </span>
-            Updated <time dateTime={SERVICE_UPDATED}>{SERVICE_UPDATED_LABEL}</time>
-          </p>
           <div className="box">
             <div>
               <p className="kicker">Summary</p>
