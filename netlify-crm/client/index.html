@@ -365,14 +365,14 @@ function seed() {
     created: at(-(i * 4 + 1), 10 + (i % 6)), note: i === 3 ? "Asked about bulk pricing for a team order." : "",
   }));
   return {
-    __v: 1,
-    business: { name: "Summit Outdoor Co.", plan: "Growth plan", manager: "Alex Rivera", managerEmail: "alex@example.com", timeZone: "America/Denver" },
+    __v: 2,
+    business: { name: "Summit Outdoor Co.", plan: "Growth plan", manager: "Brian", managerEmail: "", timeZone: "America/Denver" },
     me: { name: "Taylor Morgan", email: "owner@summit-outdoor.example", role: "Owner" },
     leads,
     appts: [
-      { id: "a1", title: "Monthly results review", start: at(3, 15), mins: 45, with: "Alex Rivera", where: "Google Meet", status: "Confirmed" },
-      { id: "a2", title: "Spring campaign planning", start: at(9, 11), mins: 60, with: "Jordan Lee", where: "Zoom", status: "Confirmed" },
-      { id: "a3", title: "Kickoff call", start: at(-30, 10), mins: 60, with: "Alex Rivera", where: "Google Meet", status: "Completed" },
+      { id: "a1", title: "Monthly results review", start: at(3, 15), mins: 45, with: "Brian", where: "Google Meet", status: "Confirmed" },
+      { id: "a2", title: "Spring campaign planning", start: at(9, 11), mins: 60, with: "Madi", where: "Zoom", status: "Confirmed" },
+      { id: "a3", title: "Kickoff call", start: at(-30, 10), mins: 60, with: "Brian", where: "Google Meet", status: "Completed" },
     ],
     tasks: [
       { id: "t1", title: "Approve spring ad creatives", due: at(1, 17), owner: "you", done: false },
@@ -383,9 +383,9 @@ function seed() {
       { id: "t6", title: "Install tracking pixel", due: at(-10, 17), owner: "team", done: true },
     ],
     messages: [
-      { id: "m1", from: "team", by: "Alex Rivera", body: "Hi Taylor! Your November report is up under Reports. ROAS came in at 4.1x.", at: at(-3, 10) },
+      { id: "m1", from: "team", by: "Brian", body: "Hi Taylor! Your November report is up under Reports. ROAS came in at 4.1x.", at: at(-3, 10) },
       { id: "m2", from: "me", by: "Taylor Morgan", body: "Amazing, thank you. Can we push more budget to the jacket ads?", at: at(-3, 12) },
-      { id: "m3", from: "team", by: "Alex Rivera", body: "Yes — we'll shift 20% toward jackets starting Monday. Please approve the new creatives in Tasks.", at: at(-2, 9) },
+      { id: "m3", from: "team", by: "Brian", body: "Yes — we'll shift 20% toward jackets starting Monday. Please approve the new creatives in Tasks.", at: at(-2, 9) },
     ],
     files: [
       { id: "f1", name: "November performance report.pdf", size: "1.2 MB", by: "Rocket Llama Labs", at: at(-3, 10) },
@@ -552,7 +552,7 @@ views.account = () => {
     <div class="card"><div class="card-h"><h3>Your profile</h3></div><form class="card-b" onsubmit="saveProfile(event)">${field("name", "Name", d.me.name, { required: true })}${field("email", "Email", d.me.email, { type: "email", required: true })}${field("biz", "Business name", d.business.name, { required: true })}<button class="btn primary">Save</button></form></div>
     <div class="card"><div class="card-h"><h3>Notifications</h3></div>${sw("emailNewLead", "Email me new leads", "As soon as a lead comes in")}${sw("smsNewLead", "Text me new leads", "Standard message rates may apply")}${sw("weeklySummary", "Weekly summary", "Every Monday morning")}
       <div class="list-item"><div class="grow"><b>Dark mode</b><div class="small muted">Saved on this device</div></div><button class="switch ${document.documentElement.classList.contains("dark") ? "on" : ""}" onclick="toggleTheme(THEME_KEY);paintTheme();route()"></button></div></div>
-    <div class="card"><div class="card-h"><h3>Your account manager</h3></div><div class="card-b row"><span class="avatar">${initials(d.business.manager)}</span><div class="grow"><b>${esc(d.business.manager)}</b><div class="small muted">${esc(d.business.managerEmail)}</div></div><button class="btn" onclick="location.hash='#/messages'">${icon("msg")} Message</button></div></div>
+    <div class="card"><div class="card-h"><h3>Your account manager</h3></div><div class="card-b row"><span class="avatar">${initials(d.business.manager)}</span><div class="grow"><b>${esc(d.business.manager)}</b><div class="small muted">${esc(d.business.managerEmail || "Rocket Llama Labs")}</div></div><button class="btn" onclick="location.hash='#/messages'">${icon("msg")} Message</button></div></div>
     <div class="card"><div class="card-h"><h3>Preview data</h3></div><div class="card-b"><p class="muted small" style="margin-top:0">Restore the sample data if you want to start over.</p><button class="btn danger" onclick="if(confirm('Reset the portal to its sample data?')){store.reset();route();toast('Sample data restored')}">Reset sample data</button></div></div>
   </div>`;
 };
