@@ -839,7 +839,7 @@ function toE164(input) {
 }
 const fmtPhone = (n) => { const e = toE164(n); return e ? `(${e.slice(2, 5)}) ${e.slice(5, 8)}-${e.slice(8)}` : String(n || ""); };
 const lineOwner = (n) => D().team.find((u) => u.line === n)?.name;
-const lineLabel = (l) => fmtPhone(l.number) + (lineOwner(l.number) ? " · " + lineOwner(l.number) : "");
+const lineLabel = (l) => { const who = lineOwner(l.number) || l.label; return fmtPhone(l.number) + (who ? " · " + who : ""); };
 function myLine(kind) {
   const usable = PHONE.lines.filter((l) => (kind === "sms" ? l.sms : true));
   const mine = byId("team", D().me)?.line;

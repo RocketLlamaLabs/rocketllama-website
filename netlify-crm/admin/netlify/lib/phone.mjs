@@ -87,18 +87,47 @@ export function toE164(input) {
   return "+1" + d;
 }
 
+/*
+ * The company lines this CRM may use, as listed on the live CRM's phone page.
+ * Any other number on the Telnyx account (for example the Facebook ads line)
+ * is left alone. TELNYX_ALLOWED_NUMBERS (comma-separated, E.164) replaces
+ * the list without a code change.
+ *
+ * texting: false keeps a line call-only here even if Telnyx has messaging on
+ * it. The toll-free line has no approved texting campaign yet, so carriers
+ * would block its texts.
+ */
+const COMPANY_LINES = {
+  "+14808855102": { label: "Brian Greenberg" },
+  "+14808855702": { label: "Madi Schantz" },
+  "+14808855700": { label: "Branson Cobb" },
+  "+18558757200": { label: "Toll-Free", texting: false },
+  "+14808639689": { label: "Line test" },
+};
+function allowedLines() {
+  const fromEnv = getEnv("TELNYX_ALLOWED_NUMBERS");
+  if (!fromEnv) return COMPANY_LINES;
+  const out = {};
+  for (const n of fromEnv.split(",").map((x) => toE164(x)).filter(Boolean)) out[n] = COMPANY_LINES[n] || { label: "" };
+  return out;
+}
+
 let linesCache = { at: 0, key: "", lines: [] };
 
-/** The account's active numbers, with what each can do. Cached for 2 minutes. */
+/** The company's active numbers, with what each can do. Cached for 2 minutes. */
 export async function listLines(key) {
   if (linesCache.key === key && Date.now() - linesCache.at < 120000) return linesCache.lines;
   const out = [];
   for (let page = 1; page <= 5; page++) {
     const j = await telnyx(key, "/phone_numbers", { query: { "page[size]": 100, "page[number]": page, "filter[status]": "active" } });
+    const allowed = allowedLines();
     for (const n of j.data || []) {
+      const rule = allowed[n.phone_number];
+      if (!rule) continue;
       out.push({
         number: n.phone_number,
-        sms: Boolean(n.messaging_profile_id),
+        label: rule.label || "",
+        sms: Boolean(n.messaging_profile_id) && rule.texting !== false,
         voice: Boolean(n.connection_id),
       });
     }
