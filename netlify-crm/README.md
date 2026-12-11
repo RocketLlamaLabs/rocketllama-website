@@ -7,7 +7,7 @@ Two standalone sites. The client site is one `index.html`; the admin site is a p
 | `admin/` | Rocket Llama Labs admin workspace: dashboard, leads, contacts, conversations, calendar, tasks, pipeline, client accounts (with client-portal access), reporting, automations, compliance, team, settings | Rocket Llama Labs staff |
 | `client/` | Rocket Llama Labs client portal: overview, leads, pipeline, appointments, tasks, messages, reports, files, billing, account | One client business |
 
-Both use this project's own design: a paper-and-ink palette with violet and coral accents, Manrope and DM Sans type, a top header with pill tabs, its own filled two-tone icon set, light and dark mode, and phone layout. The llama logo is Rocket Llama Labs' own brand mark. All code here was written for this project; the only third-party code is Telnyx's MIT-licensed WebRTC library in `admin/public/vendor/`, kept with its license notice.
+Both follow the Rocket Llama Labs brand book v1.0 (see the website's `/admin/brand` page): navy, blue, mist and white only, Montserrat headings with Inter body text, one blue primary button per screen, no gradients, sentence case. Logos and favicons are the official files from the website's `public/brand/` and favicon set, used as supplied. The layout (top header with tabs), icon set and all code were made for this project. The only third-party code is Telnyx's MIT-licensed WebRTC library in `admin/public/vendor/`, kept with its license notice.
 
 ## Put them on Netlify
 
