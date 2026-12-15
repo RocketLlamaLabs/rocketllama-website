@@ -67,6 +67,19 @@ npm install
 npm run dev
 ```
 
+## Client reports
+
+A report for one client (an audit, for example) is served at
+`/client-report/<id>` behind a password. The page is
+`public/client-report/view.html`; `next.config.ts` rewrites every
+`/client-report/<id>` link to it and marks the path noindex. The report is not
+in this repository: it is stored encrypted (AES-256-GCM, key from the password
+by PBKDF2-SHA256, 600,000 rounds; file layout salt 16 bytes, IV 12 bytes, then
+the ciphertext with its tag) as `<id>.bin` in the public `client-reports`
+bucket of the website's Supabase project, and the page unlocks it in the
+browser. Without the password the stored file is unreadable, so use a long
+generated password and never commit a report or its password.
+
 ## Presentation versions
 
 The sales presentation is served at `/slides/v1`, `/slides/v2`, and so on, as a

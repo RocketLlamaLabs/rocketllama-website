@@ -16,11 +16,21 @@ const nextConfig: NextConfig = {
           "/:section(admin|v1|v3|v4|v5|v6|v8|slides|mockups|about-mockups)/:path*",
         headers: noindex,
       },
+      // Client reports are for one client each and are never listed in search.
+      { source: "/client-report/:path*", headers: noindex },
       { source: "/v2", headers: noindex },
       {
         source: "/v2/:page(about-brian|book|qualify|services)/:path*",
         headers: noindex,
       },
+    ];
+  },
+  // A client report link (/client-report/<id>) opens the password screen in
+  // public/client-report/view.html, which downloads the encrypted report for
+  // that id and unlocks it in the browser.
+  async rewrites() {
+    return [
+      { source: "/client-report/:id", destination: "/client-report/view.html" },
     ];
   },
   // Version 7 is the live site at the root; its old /v7 links still work.
