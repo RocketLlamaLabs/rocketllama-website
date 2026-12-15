@@ -78,7 +78,9 @@ by PBKDF2-SHA256, 600,000 rounds; file layout salt 16 bytes, IV 12 bytes, then
 the ciphertext with its tag) as `<id>.bin` in the public `client-reports`
 bucket of the website's Supabase project, and the page unlocks it in the
 browser. Without the password the stored file is unreadable, so use a long
-generated password and never commit a report or its password.
+generated password and never commit a report or its password. "Request the
+password" on the page opens an email to info@rocketllamalabs.com that names
+the report; the client's owner sends the password by hand.
 
 ## Presentation versions
 

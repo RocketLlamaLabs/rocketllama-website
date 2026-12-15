@@ -22,6 +22,8 @@
   button{width:100%;margin-top:14px;font:inherit;font-weight:700;padding:13px;border:0;border-radius:10px;background:#0b66ff;color:#fff;cursor:pointer}
   button[disabled]{opacity:.6;cursor:default}
   #msg{min-height:22px;margin:12px 0 0;font-size:14px;color:#b3261e}
+  .help{margin:14px 0 0;padding-top:14px;border-top:1px solid #e3e9f2;font-size:14px}
+  .help a{color:#0b66ff;font-weight:600}
 </style>
 </head>
 <body>
@@ -35,6 +37,7 @@
     <button id="go" type="submit">Open the report</button>
     <p id="msg" role="alert"></p>
   </form>
+  <p class="help">No password yet? <a id="ask" href="mailto:info@rocketllamalabs.com">Request the password</a> and we will send it to you, or call <a href="tel:+14808855700">(480) 885-5700</a>.</p>
 </main>
 <script>
 (function () {
@@ -43,6 +46,14 @@
   var id = location.pathname.replace(/\/+$/, "").split("/").pop();
   var f = document.getElementById("f"), msg = document.getElementById("msg"), go = document.getElementById("go");
   var blob = null;
+
+  // "Request the password" opens an email to us that names the report, so
+  // whoever owns the client can send the password by hand.
+  if (/^[a-z0-9-]{6,80}$/.test(id)) {
+    document.getElementById("ask").href = "mailto:info@rocketllamalabs.com?subject=" +
+      encodeURIComponent("Password request for report " + id) + "&body=" +
+      encodeURIComponent("Hello,\n\nPlease send me the password for my report:\n" + location.origin + "/client-report/" + id + "\n\nMy name:\nBest phone number:\n");
+  }
 
   function fail(text) { msg.textContent = text; go.disabled = false; go.textContent = "Open the report"; }
 
