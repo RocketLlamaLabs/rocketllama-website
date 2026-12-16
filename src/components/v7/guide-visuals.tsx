@@ -64,12 +64,18 @@ function Llama({ pose, size, className }: { pose: "desk" | "headset" | "whiteboa
   return <img className={`gllama ${className ?? ""}`} src={`/guides/llama-${pose}.webp`} alt="" width={size} height={size} loading="lazy" />;
 }
 
-/** The banner: the llama at the desk, with a homeowner's question and the assistant's answer playing over the wall. */
-export function AiHero() {
+/** The banner photo that sits behind the headline: the llama at the desk. */
+export function AiHeroBg() {
   return (
-    <div className="aihero">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="aiph" src="/v7/img/band-llama-1920.webp" srcSet="/v7/img/band-llama-800.webp 800w, /v7/img/band-llama-1280.webp 1280w, /v7/img/band-llama-1920.webp 1920w" sizes="(max-width: 1180px) 100vw, 1100px" alt="A man in sunglasses works at a laptop beside a llama in matching sunglasses, in a sunlit office" width={1920} height={1080} />
+    // eslint-disable-next-line @next/next/no-img-element
+    <img className="gherobg" src="/v7/img/band-llama-1920.webp" srcSet="/v7/img/band-llama-800.webp 800w, /v7/img/band-llama-1280.webp 1280w, /v7/img/band-llama-1920.webp 1920w" sizes="100vw" alt="A man in sunglasses works at a laptop beside a llama in matching sunglasses, in a sunlit office" width={1920} height={1080} fetchPriority="high" />
+  );
+}
+
+/** A homeowner's question and the assistant's answer, playing on a loop. */
+export function AiChat() {
+  return (
+    <div className="aihero demo">
       <div className="chat" role="img" aria-label="Example: someone asks an AI assistant for the best plumber nearby who can come today, and the assistant recommends one company, citing its reviews and its website">
         <p className="q">Who&rsquo;s the best plumber near me that can come today?<span className="typing" aria-hidden="true"><i /><i /><i /></span></p>
         <div className="ans">
@@ -82,6 +88,11 @@ export function AiHero() {
           </div>
           <p className="why">Recent reviews mention fast water heater repairs, and their website lists your city.</p>
         </div>
+      </div>
+      <div className="side">
+        <Llama pose="headset" size={96} className="bob" />
+        <h3>This is what your customer sees</h3>
+        <p>One question, one answer, one company to call. No list of ten links to compare.</p>
       </div>
     </div>
   );

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { V7Nav } from "@/components/v7/nav";
 import { V7Footer } from "@/components/v7/footer";
 import { GuideStructuredData } from "@/components/v7/page-seo";
-import { AiCharts, AiFlow, AiHero, AiTimeline, CountUp, LlamaPhotoBand } from "@/components/v7/guide-visuals";
+import { AiCharts, AiFlow, AiHeroBg, AiChat, AiTimeline, CountUp, LlamaPhotoBand } from "@/components/v7/guide-visuals";
 import { type GuideDetail, GUIDE_AUTHOR, GUIDE_UPDATED_LABEL, GUIDES } from "@/components/v7/guides-data";
 
 // One guide page (/guides/marketing-mistakes, ...). Laid out like the service
@@ -18,7 +18,7 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
       <main className={`svcpage guidepage${ai ? " ai" : ""}`}>
         <GuideStructuredData guide={guide} />
 
-        <header className="pagehead" id="top"><div className="wrap in">
+        <header className={`pagehead${ai ? " ghero" : ""}`} id="top">{ai && <AiHeroBg />}<div className="wrap in">
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Guides</span><span aria-hidden="true">/</span><span aria-current="page">{guide.name}</span>
           </nav>
@@ -26,7 +26,6 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
           <p className="lede">{guide.lede}</p>
           <p className="byline">By <Link href={`/about/${GUIDE_AUTHOR.id}`}>{GUIDE_AUTHOR.name}</Link>, {GUIDE_AUTHOR.role}. Updated {GUIDE_UPDATED_LABEL}.</p>
           <div className="ctas"><a className="btn" href="/free-audit/start">Get a free audit</a></div>
-          {ai && <AiHero />}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {!ai && guide.banner && <img className="gbanner" src={`/guides/${guide.banner.src}`} alt={guide.banner.alt} width={guide.banner.width} height={guide.banner.height} />}
         </div></header>
@@ -47,6 +46,7 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
             <p className="kicker">How it works</p>
             <h2>How an AI assistant picks who to recommend</h2>
             <p className="sub">It does not have a list of favorites. It reads what the web says about you, then names the few companies it can describe with confidence.</p>
+            <AiChat />
             <AiFlow />
           </div></section>
         )}
