@@ -22,9 +22,29 @@ export function mountBookFunnel() {
   function clearBad(){root.querySelectorAll('.bad').forEach(function(e){e.classList.remove('bad')}); err.style.display='none'}
   // The booking calendar is live: free times come from the Llama Labs CRM calendar below, and
   // "Book it" creates the appointment there. The CRM sends the confirmation and reminders and
-  // tells the calendar owner. Times are shown in Arizona time, as the page says.
+  // tells the calendar owner.
+  // Two zones are in play. TZ is the office (Arizona): call hours and the first bookable day are worked out
+  // in it. VZ is the visitor's: every day and time on the page is shown in it. VZ starts as the zone the
+  // visitor's browser reports and changes when they pick another from the list under "Pick a time".
   var CRM='https://crm.rocketllamalabs.com/book/branson-cobb', TZ='America/Phoenix';
-  var byDay={}, dayKey={}, slotIso={}, bookedAppt=null, busy=false;
+  var byDay={}, dayKey={}, slotIso={}, bookedAppt=null, busy=false, open=[];
+  var ZONES=[['America/New_York','Eastern Time'],['America/Chicago','Central Time'],['America/Denver','Mountain Time'],['America/Phoenix','Arizona Time'],['America/Los_Angeles','Pacific Time'],['America/Anchorage','Alaska Time'],['Pacific/Honolulu','Hawaii Time']];
+  function zoneOk(z){ try{ new Intl.DateTimeFormat('en-US',{timeZone:z}); return true }catch{ return false } }
+  // Minutes from UTC in a zone at one instant, to tell two zones with the same clock apart from two that differ.
+  function offsetAt(z,ms){ var p={}; new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(ms)).forEach(function(x){p[x.type]=+x.value}); return (Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute)-Math.floor(ms/60000)*60000)/60000 }
+  // The browser's zone, folded onto the list when it keeps the same clock all year (Detroit is Eastern,
+  // Boise is Mountain). A zone outside the list (another country) is added to it under its own name.
+  function detectZone(){
+    var z=''; try{ z=Intl.DateTimeFormat().resolvedOptions().timeZone||'' }catch{}
+    if(!z||!zoneOk(z)) return TZ;
+    var y=new Date().getUTCFullYear(), jan=Date.UTC(y,0,15,12), jul=Date.UTC(y,6,15,12);
+    for(var k=0;k<ZONES.length;k++){ if(ZONES[k][0]===z) return z }
+    for(var m=0;m<ZONES.length;m++){ if(offsetAt(ZONES[m][0],jan)===offsetAt(z,jan)&&offsetAt(ZONES[m][0],jul)===offsetAt(z,jul)) return ZONES[m][0] }
+    ZONES.push([z,z.split('/').pop().replace(/_/g,' ')+' time']); return z;
+  }
+  var VZ=detectZone();
+  function zoneName(){ for(var k=0;k<ZONES.length;k++){ if(ZONES[k][0]===VZ) return ZONES[k][1] } return VZ }
+  function dayIn(z,iso){ return new Intl.DateTimeFormat('en-CA',{timeZone:z,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso)) }
   // Calls are booked at least one business day ahead: the first day offered is the next weekday after today
   // (Arizona time), so a visitor on Friday, Saturday or Sunday starts on Monday. Holidays are not skipped.
   function firstBookableDay(){
@@ -35,13 +55,12 @@ export function mountBookFunnel() {
   }
   // Calls run every day from 9:00 am to 4:30 pm (last start time), Arizona time, with no calls at 10:00 or 10:30:
   // 9:00, 9:30, then 11:00 to 4:30 every half hour.
-  function callHours(days){
-    var hm=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'numeric',hourCycle:'h23'}), out={};
-    Object.keys(days).forEach(function(k){ out[k]=days[k].filter(function(iso){ var p=hm.format(new Date(iso)).split(':'), m=+p[0]*60+(+p[1]); return m>=9*60&&m<=16*60+30&&!(m>=10*60&&m<11*60) }) });
-    return out;
+  function callHours(list){
+    var hm=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'numeric',hourCycle:'h23'});
+    return list.filter(function(iso){ var p=hm.format(new Date(iso)).split(':'), m=+p[0]*60+(+p[1]); return m>=9*60&&m<=16*60+30&&!(m>=10*60&&m<11*60) });
   }
   function fmtDay(k){var p=k.split('-');return new Date(+p[0],p[1]-1,+p[2],12).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}
-  function fmtTime(iso){return new Date(iso).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:TZ}).toLowerCase()}
+  function fmtTime(iso){return new Date(iso).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:VZ}).toLowerCase()}
   function dayNote(msg){ var n=document.createElement('p'); n.className='why'; n.textContent=msg; $('q_days').innerHTML=''; $('q_days').appendChild(n) }
   // Show half of each day's open times so the calendar does not read as empty. Each time gets a
   // fixed score from its own clock value and the lower-scoring half is shown, so every visitor sees
@@ -53,12 +72,37 @@ export function mountBookFunnel() {
   function loadSlots(){
     $('g_slots').hidden=true; $('q_slots').innerHTML=''; dayNote('Loading open times...');
     return fetch(CRM+'/availability?tz='+encodeURIComponent(TZ)+'&days=14').then(function(r){ if(!r.ok) throw new Error('availability'); return r.json() }).then(function(d){
-      byDay=callHours(d.by_day||{}); dayKey={};
-      var first=firstBookableDay(), keys=Object.keys(byDay).filter(function(k){return k>=first&&byDay[k].length>0}).sort().slice(0,5);
-      if(!keys.length){ dayNote('No open times in the next two weeks. Check back soon.'); return }
-      tiles($('q_days'),'q_day',keys.map(function(k){var l=fmtDay(k); dayKey[l]=k; return l}));
+      // Open times inside call hours, from the first bookable day on, limited to the first five office days.
+      var first=firstBookableDay(), days={};
+      open=callHours(d.slots||[]).filter(function(iso){ return dayIn(TZ,iso)>=first }).sort();
+      open.forEach(function(iso){ days[dayIn(TZ,iso)]=1 });
+      var keep=Object.keys(days).sort().slice(0,5);
+      open=open.filter(function(iso){ return keep.indexOf(dayIn(TZ,iso))>-1 });
+      paintDays();
     }).catch(function(){ dayNote('The calendar did not load. Refresh the page to try again.') });
   }
+  // Group the open times by the visitor's own calendar day and draw the day tiles. `keepIso` is the time
+  // that was picked before a zone change: its day and time stay picked under their new labels.
+  function paintDays(keepIso){
+    byDay={}; dayKey={};
+    open.forEach(function(iso){ var k=dayIn(VZ,iso); (byDay[k]=byDay[k]||[]).push(iso) });
+    var keys=Object.keys(byDay).sort();
+    $('g_slots').hidden=true; $('q_slots').innerHTML='';
+    if(!keys.length){ dayNote('No open times in the next two weeks. Check back soon.'); return }
+    tiles($('q_days'),'q_day',keys.map(function(k){var l=fmtDay(k); dayKey[l]=k; return l}));
+    if(keepIso&&open.indexOf(keepIso)>-1){
+      var dl=fmtDay(dayIn(VZ,keepIso)); pick('q_day',dl); paintSlots(dl); $('g_slots').hidden=false;
+      if(shown(byDay[dayKey[dl]]).indexOf(keepIso)>-1) pick('q_slot',fmtTime(keepIso));
+    }
+  }
+  function pick(name,value){ [].forEach.call(root.querySelectorAll('input[name="'+name+'"]'),function(r){ if(r.value===value){ r.checked=true; r.closest('.opt').classList.add('sel') } }) }
+  function paintZone(){ var n=$('qztzname'); if(n) n.textContent=zoneName() }
+  (function(){
+    var sel=$('qztzsel'), chg=$('qztzchg'); paintZone(); if(!sel||!chg) return;
+    ZONES.forEach(function(z){ var o=document.createElement('option'); o.value=z[0]; o.textContent=z[1]; sel.appendChild(o) }); sel.value=VZ;
+    chg.addEventListener('click',function(e){ e.preventDefault(); chg.hidden=true; $('qztznow').hidden=true; sel.hidden=false; sel.focus() });
+    sel.addEventListener('change',function(e){ e.stopPropagation(); if(!zoneOk(sel.value)) return; var was=slotIso[val('q_slot')]; VZ=sel.value; paintZone(); paintDays(was) });
+  })();
   function fail(msg){ err.textContent=msg; err.style.display='block' }
   function toSlotStep(msg){ i=steps.indexOf(root.querySelector('.step[data-q="slot"]')); show(true); fail(msg) }
   // The visibility check on the home page (sixty-second-check.js) leaves its score and four answers in
@@ -88,7 +132,7 @@ export function mountBookFunnel() {
     var body={
       first_name:nm[0], last_name:nm.slice(1).join(' '), email:$('q_email').value.trim(), phone:$('q_mobile').value,
       comments:[co?'Company: '+co:'',url?'Website: '+url:''].filter(Boolean).join('. '),
-      slot:iso, timezone:TZ, lead_source:root.dataset.source||'Rocket Llama Labs website', sms_consent:$('q_consent').checked };
+      slot:iso, timezone:VZ, lead_source:root.dataset.source||'Rocket Llama Labs website', sms_consent:$('q_consent').checked };
     var chk=checkResult(); if(chk){ body.comments+=(body.comments?'\n\n':'')+chk.lines.join('\n'); body.quiz_answers=chk.fields }
     fetch(CRM+'/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
     }).then(function(r){ return r.json().catch(function(){return {}}).then(function(d){return {status:r.status,d:d||{}}}) }).then(function(res){
@@ -126,7 +170,8 @@ export function mountBookFunnel() {
     hide('c_other',val('q_trade')!=='other');
     hide('c_multi',val('q_radius')!=='multi');
     if(t.closest('.bad')){t.closest('.bad').classList.remove('bad'); err.style.display='none'}
-    if(t.type==='radio'&&steps[i].dataset.auto&&!steps[i].querySelector('.cond:not([hidden])')&&!isLast()){setTimeout(function(){if(valid().ok&&move(1))show(true)},280)}
+    // Only the step the tap was made on moves forward: two quick taps (a day, then a time) must not carry the visitor past the next step.
+    if(t.type==='radio'&&steps[i].dataset.auto&&!steps[i].querySelector('.cond:not([hidden])')&&!isLast()){var at=steps[i]; setTimeout(function(){if(steps[i]===at&&valid().ok&&move(1))show(true)},280)}
   });
   root.addEventListener('input',function(e){ var b=e.target.closest('.bad'); if(b){b.classList.remove('bad'); err.style.display='none'} });
   root.addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target.tagName!=='TEXTAREA'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='A'){e.preventDefault();next.click()} });
@@ -173,7 +218,7 @@ export function mountBookFunnel() {
     }
     return p?{ok:false,el:p.el,msg:p.msg}:{ok:true};
   }
-  function when(){ return val('q_day')+' at '+val('q_slot') }
+  function when(){ return val('q_day')+' at '+val('q_slot')+' '+zoneName() }
   function confirmScreen(){ var b=goal()==='book', n=live().filter(isQ).length;
     $('cf_k').textContent=b?'You are booked':'Your scan is on its way';
     $('cf_h').textContent=b?when()+'. See you then.':'It lands in your inbox within one business day.';

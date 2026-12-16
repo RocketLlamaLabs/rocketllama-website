@@ -374,6 +374,8 @@
   .v7 .qz .opts.five .opt::before{left:12px;width:18px;height:18px}
   .v7 .qz .opts.five .opt::after{left:18px;width:5px;height:9px}
   .v7 .qz .skip{font-weight:600;color:var(--muted);text-decoration:underline;cursor:pointer}
+  .v7 .qz select.tzsel{width:auto;margin-left:8px;max-width:100%;font-size:1rem;padding:8px 38px 8px 12px;border-radius:10px;background-position:right 12px center;vertical-align:middle}
+  .v7 .qz .why b{color:var(--ink);font-weight:600}
   .v7 .scanwrap{position:fixed;inset:0;z-index:90;background:rgba(4,23,58,.55);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px}
   .v7 .scanwrap[hidden]{display:none}
   .v7 .scancard{position:relative;width:min(100%,640px);background:var(--surface);border-radius:22px;padding:clamp(24px,4vw,40px);box-shadow:0 40px 80px -30px rgba(0,0,0,.5);font-family:var(--sans);animation:qzin .3s ease}
