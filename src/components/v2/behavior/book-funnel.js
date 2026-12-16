@@ -267,7 +267,7 @@ export function mountBookFunnel() {
       var note=document.getElementById('qzstart'); if(note){note.hidden=false; note.querySelector('b').textContent=(hit.value==='other'||unlisted)?pt:hit.value}}
     // A link from a follow-up email or text can carry who it is for, so the contact step arrives filled in.
     var pn=((qs.get('first_name')||'')+' '+(qs.get('last_name')||'')).trim().slice(0,120);
-    function fill(list){ list.forEach(function(f){ var el=$(f[0]), v=String(f[1]||'').trim().slice(0,160); if(el&&v&&!el.value) el.value=f[0]==='q_mobile'?fmtPhone(v):v }) }
+    function fill(list){ list.forEach(function(f){ var el=$(f[0]), v=String(f[1]||'').trim().slice(0,160); if(el&&v&&!el.value) el.value=v }) }
     fill([['q_name',pn],['q_company',qs.get('company')],['q_email',qs.get('email')],['q_mobile',qs.get('phone')]]);
     // Our own follow-up emails and texts carry a signed code for the lead instead of their details
     // (?lead=...&k=..., the CRM's {{booking_prefill}}). The CRM answers it with what the lead gave on the
@@ -279,7 +279,7 @@ export function mountBookFunnel() {
       try{ qs.delete('lead'); qs.delete('k'); var rest=qs.toString(); history.replaceState(history.state,'',location.pathname+(rest?'?'+rest:'')+location.hash) }catch{}
       fetch(CRM+'/prefill?lead='+encodeURIComponent(lead)+'&k='+encodeURIComponent(key),{referrerPolicy:'no-referrer'}).then(function(r){ return r.ok?r.json():null }).then(function(d){
         if(!d) return;
-        fill([['q_name',((d.first_name||'')+' '+(d.last_name||'')).trim()],['q_company',d.company],['q_email',d.email],['q_mobile',d.phone]]);
+        fill([['q_name',((d.first_name||'')+' '+(d.last_name||'')).trim()],['q_company',d.company],['q_email',d.email],['q_mobile',fmtPhone(d.phone||'')]]);
       }).catch(function(){});
     }
   }catch{}
