@@ -24,6 +24,8 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
           <p className="lede">{guide.lede}</p>
           <p className="byline">By <Link href={`/about/${GUIDE_AUTHOR.id}`}>{GUIDE_AUTHOR.name}</Link>, {GUIDE_AUTHOR.role}. Updated {GUIDE_UPDATED_LABEL}.</p>
           <div className="ctas"><a className="btn" href="/free-audit/start">Get a free audit</a></div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {guide.banner && <img className="gbanner" src={`/guides/${guide.banner.src}`} alt={guide.banner.alt} width={guide.banner.width} height={guide.banner.height} />}
         </div></header>
 
         <section id="summary" className="isum"><div className="wrap">
@@ -59,6 +61,16 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
             {guide.items.map(([k, h, p]) => <div className="card" key={k}><span className="k">{k}</span><h3>{h}</h3><p>{p}</p></div>)}
           </div>
         </div></section>
+
+        {guide.extra?.map((x, i) => (
+          <section id={x.id} key={x.id} className={i % 2 ? "feature" : undefined}><div className="wrap">
+            <p className="kicker">{x.kicker}</p>
+            <h2>{x.heading}</h2>
+            {x.sub && <p className="sub">{x.sub}</p>}
+            {x.cards && <div className="grid c3">{x.cards.map(([h, p]) => <div className="card" key={h}><h3>{h}</h3><p>{p}</p></div>)}</div>}
+            {x.steps && <ol className="isteps">{x.steps.map(([h, p], n) => <li key={h}><span className="n">{n + 1}</span><h3>{h}</h3><p>{p}</p></li>)}</ol>}
+          </div></section>
+        ))}
 
         <section id="faq"><div className="wrap">
           <p className="kicker">Questions</p>
