@@ -1,0 +1,138 @@
+import { type GuideDetail, GUIDES, GUIDE_PUBLISHED } from "@/components/v7/guides-data";
+
+// The blog (/blog): its categories, and what each post adds on top of its
+// copy. A post's copy lives in guides-data.ts and is laid out by
+// guide-page.tsx; this file says which category it belongs to, when it was
+// published, and which photo and number its card shows.
+//
+// To add a post: add its copy to GUIDES in guides-data.ts, then an entry here
+// under the same slug. A post without an entry still appears, under
+// "Marketing" with the default photo.
+
+export type BlogCategory = { slug: string; name: string; description: string };
+
+export const BLOG_CATEGORIES: BlogCategory[] = [
+  { slug: "ai-search", name: "AI Search", description: "How homeowners use ChatGPT, Gemini and Google's AI answers to choose who to hire, and how a local company gets named." },
+  { slug: "marketing", name: "Marketing", description: "What works, what wastes money, and what to fix first in a home service company's marketing." },
+  { slug: "operations", name: "Operations", description: "Calls, follow-up, reviews and tracking: the habits that turn marketing into booked jobs." },
+  { slug: "statistics", name: "Statistics", description: "Sourced numbers on calls, leads, reviews and search, with what each one means for a home service company." },
+];
+export const BLOG_CATEGORY_BY_SLUG: Record<string, BlogCategory> = Object.fromEntries(BLOG_CATEGORIES.map((c) => [c.slug, c]));
+
+/** A photo under /public/v7/img. `sizes` lists the widths that exist as <name>-<width>.webp. `key` picks its crop in v7.css. */
+export type BlogCover = { key: string; name: string; sizes: number[]; width: number; height: number; alt: string };
+
+const COVERS = {
+  desk: { key: "desk", name: "band-llama", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "A man in sunglasses works at a laptop beside a llama in matching sunglasses, in a sunlit office" },
+  headset: { key: "headset", name: "band-llama-call", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "A llama in sunglasses and a phone headset sits at a laptop beside a man holding a coffee mug" },
+  whiteboard: { key: "whiteboard", name: "evolve-llama", sizes: [1280], width: 1280, height: 960, alt: "A man in sunglasses draws a plan on a whiteboard while a llama in sunglasses looks on" },
+  van: { key: "van", name: "band-van", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "A technician takes a phone call in the driver's seat of a work van" },
+  neighborhood: { key: "neighborhood", name: "band-neighborhood", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "An Arizona neighborhood at sunset with mountains behind it" },
+} satisfies Record<string, BlogCover>;
+
+/** The banner photo on the blog's own pages. */
+export const BLOG_COVER: BlogCover = COVERS.headset;
+
+type PostExtra = {
+  category: string;
+  /** ISO date. Posts are listed newest first, then in the order of this list. */
+  published: string;
+  cover: BlogCover;
+  /** The number shown on the post's card, and what it measures. Taken from the post's own sourced statistics. */
+  stat: [string, string];
+};
+
+const POSTS: Record<string, PostExtra> = {
+  "rank-in-ai-search": { category: "ai-search", published: GUIDE_PUBLISHED, cover: COVERS.desk, stat: ["45%", "of consumers ask AI who to hire"] },
+  "home-service-marketing-statistics": { category: "statistics", published: GUIDE_PUBLISHED, cover: COVERS.neighborhood, stat: ["97%", "read reviews for local businesses"] },
+  "marketing-mistakes": { category: "marketing", published: GUIDE_PUBLISHED, cover: COVERS.van, stat: ["27%", "of calls are never answered"] },
+  "what-top-companies-do": { category: "operations", published: GUIDE_PUBLISHED, cover: COVERS.whiteboard, stat: ["7x", "more likely to qualify a lead within the hour"] },
+};
+const DEFAULT_EXTRA: PostExtra = { category: "marketing", published: GUIDE_PUBLISHED, cover: COVERS.headset, stat: ["", ""] };
+
+export type BlogPost = PostExtra & {
+  slug: string;
+  guide: GuideDetail;
+  categoryName: string;
+  /** "December 15, 2026" */
+  dateLabel: string;
+  /** Reading time in minutes, from the post's word count. */
+  minutes: number;
+};
+
+function words(g: GuideDetail): number {
+  const text = [
+    g.h1, g.lede, g.summary, ...g.facts,
+    ...g.stats.flatMap((s) => [s.text, s.meaning]),
+    ...g.items.flat(),
+    ...(g.extra ?? []).flatMap((x) => [x.heading, x.sub ?? "", ...(x.cards ?? []).flat(), ...(x.steps ?? []).flat()]),
+    ...g.faq.flat(),
+  ].join(" ");
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+function dateLabel(iso: string): string {
+  // A calendar date, not an instant: format it in UTC so it never shifts a day.
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+}
+
+const ORDER = Object.keys(POSTS);
+function rank(slug: string): number {
+  const i = ORDER.indexOf(slug);
+  return i < 0 ? ORDER.length : i;
+}
+
+export const BLOG_POSTS: BlogPost[] = GUIDES.map((guide) => {
+  const extra = POSTS[guide.slug] ?? DEFAULT_EXTRA;
+  return {
+    ...extra,
+    slug: guide.slug,
+    guide,
+    categoryName: BLOG_CATEGORY_BY_SLUG[extra.category]?.name ?? "Marketing",
+    dateLabel: dateLabel(extra.published),
+    minutes: Math.max(1, Math.round(words(guide) / 220)),
+  };
+}).sort((a, b) => b.published.localeCompare(a.published) || rank(a.slug) - rank(b.slug));
+
+export const BLOG_POST_BY_SLUG: Record<string, BlogPost> = Object.fromEntries(BLOG_POSTS.map((p) => [p.slug, p]));
+
+/** What a post's card needs, small enough to hand to the search box in the browser. */
+export type BlogCard = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  categoryName: string;
+  dateLabel: string;
+  minutes: number;
+  cover: BlogCover;
+  stat: [string, string];
+  /** Lower-case text the search box looks through: title, summary, headings and questions. */
+  haystack: string;
+};
+
+export function blogCard(p: BlogPost): BlogCard {
+  const g = p.guide;
+  return {
+    slug: p.slug,
+    title: g.title,
+    excerpt: g.description,
+    category: p.category,
+    categoryName: p.categoryName,
+    dateLabel: p.dateLabel,
+    minutes: p.minutes,
+    cover: p.cover,
+    stat: p.stat,
+    haystack: [g.title, g.name, g.description, g.summary, p.categoryName, ...g.facts, ...g.items.map(([, h]) => h), ...(g.extra ?? []).map((x) => x.heading), ...g.faq.map(([q]) => q)].join(" ").toLowerCase(),
+  };
+}
+
+export const BLOG_CARDS: BlogCard[] = BLOG_POSTS.map(blogCard);
+
+/** The posts to offer at the end of a post: same category first, then the newest others. */
+export function relatedPosts(slug: string, count = 3): BlogCard[] {
+  const self = BLOG_POST_BY_SLUG[slug];
+  const others = BLOG_POSTS.filter((p) => p.slug !== slug);
+  const sorted = [...others.filter((p) => p.category === self?.category), ...others.filter((p) => p.category !== self?.category)];
+  return sorted.slice(0, count).map(blogCard);
+}
