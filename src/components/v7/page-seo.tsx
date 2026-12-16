@@ -3,6 +3,7 @@ import { ORG, PEOPLE, SITE } from "@/components/v7/about-seo";
 import { type Industry, INDUSTRY_AUTHOR, INDUSTRY_PUBLISHED, INDUSTRY_UPDATED } from "@/components/v7/industries-data";
 import { SERVICES_FAQ, SERVICES_SUMMARY } from "@/components/v7/services-extra";
 import { type ServiceDetail, SERVICE_PUBLISHED, SERVICE_UPDATED } from "@/components/v7/services-data";
+import { type GuideDetail, GUIDE_AUTHOR, GUIDE_PUBLISHED, GUIDE_UPDATED } from "@/components/v7/guides-data";
 
 // Metadata and structured data for the version 7 subpages. Search engines and
 // AI assistants read this; visitors never see it. Facts here also appear in
@@ -325,6 +326,85 @@ export function ServiceStructuredData({ svc }: { svc: ServiceDetail }) {
           "@type": "FAQPage",
           "@id": `${url}#faq`,
           mainEntity: svc.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+        },
+      ]}
+    />
+  );
+}
+
+// Metadata for a guide page (/guides/marketing-mistakes, ...): its own title
+// tag, description and share picture. The picture is what Facebook and
+// LinkedIn show when the page is linked in a post.
+//
+// DRAFT: the guides are mockups awaiting approval, so they are marked noindex
+// and left out of the sitemap. On approval, drop the noindex flag here and add
+// the guides to src/app/sitemap.ts.
+export function guideMeta(guide: GuideDetail): Metadata {
+  const meta = pageMeta(`/guides/${guide.slug}`, guide.title, guide.description, { noindex: true });
+  const image = { url: `${SITE}/guides/${guide.image}`, width: 1200, height: 630, alt: guide.imageAlt };
+  return {
+    ...meta,
+    authors: [{ name: GUIDE_AUTHOR.name, url: `${SITE}/about/${GUIDE_AUTHOR.id}` }],
+    openGraph: { ...meta.openGraph, type: "article", images: [image] },
+    twitter: { ...meta.twitter, images: [image.url] },
+  };
+}
+
+// Structured data for a guide page: where it sits in the site, the article with
+// its author and dates, the list it presents and the page's questions and
+// answers. Every value is also in the visible page.
+export function GuideStructuredData({ guide }: { guide: GuideDetail }) {
+  const path = `/guides/${guide.slug}`;
+  const url = `${SITE}${path}`;
+  const authorId = `${SITE}/about#${GUIDE_AUTHOR.id}`;
+  const author = PEOPLE.find((p) => p["@id"] === authorId);
+  return (
+    <Script
+      graph={[
+        ORG,
+        ...(author ? [author] : []),
+        {
+          "@type": "BreadcrumbList",
+          "@id": `${url}#breadcrumb`,
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+            { "@type": "ListItem", position: 2, name: guide.name, item: url },
+          ],
+        },
+        webPage(path, `${guide.title} | Rocket Llama Labs`, guide.description, {
+          breadcrumb: { "@id": `${url}#breadcrumb` },
+          mainEntity: { "@id": `${url}#article` },
+          primaryImageOfPage: { "@id": `${url}#image` },
+          speakable: { "@type": "SpeakableSpecification", cssSelector: ["#summary .answer"] },
+        }),
+        {
+          "@type": "Article",
+          "@id": `${url}#article`,
+          headline: guide.title,
+          description: guide.description,
+          abstract: guide.summary,
+          url,
+          mainEntityOfPage: { "@id": `${url}#webpage` },
+          image: { "@type": "ImageObject", "@id": `${url}#image`, url: `${SITE}/guides/${guide.image}`, width: 1200, height: 630, caption: guide.imageAlt },
+          author: { "@id": authorId },
+          publisher: { "@id": `${SITE}/#organization` },
+          datePublished: GUIDE_PUBLISHED,
+          dateModified: GUIDE_UPDATED,
+          inLanguage: "en-US",
+          audience: { "@type": "BusinessAudience", audienceType: "Owners of home service companies" },
+          citation: [...new Map(guide.stats.map((s) => [s.url, s.source])).entries()].map(([u, name]) => ({ "@type": "CreativeWork", name, url: u })),
+        },
+        {
+          "@type": "ItemList",
+          "@id": `${url}#list`,
+          name: guide.itemsHeading,
+          numberOfItems: guide.items.length,
+          itemListElement: guide.items.map(([, heading, copy], i) => ({ "@type": "ListItem", position: i + 1, name: heading, description: copy })),
+        },
+        {
+          "@type": "FAQPage",
+          "@id": `${url}#faq`,
+          mainEntity: guide.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
         },
       ]}
     />

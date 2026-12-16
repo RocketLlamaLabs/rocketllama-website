@@ -1,0 +1,87 @@
+import Link from "next/link";
+import { V7Nav } from "@/components/v7/nav";
+import { V7Footer } from "@/components/v7/footer";
+import { GuideStructuredData } from "@/components/v7/page-seo";
+import { type GuideDetail, GUIDE_AUTHOR, GUIDE_UPDATED_LABEL, GUIDES } from "@/components/v7/guides-data";
+
+// One guide page (/guides/marketing-mistakes, ...). Laid out like the service
+// pages (service-page.tsx): summary, the numbers with their sources, the list,
+// FAQ, and the other guides. All copy comes from guides-data.ts.
+export function GuidePage({ guide }: { guide: GuideDetail }) {
+  const sources = [...new Map(guide.stats.map((s) => [s.url, s.source])).entries()];
+  const others = GUIDES.filter((g) => g.slug !== guide.slug);
+  return (
+    <>
+      <V7Nav />
+      <main className="svcpage guidepage">
+        <GuideStructuredData guide={guide} />
+
+        <header className="pagehead" id="top"><div className="wrap in">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Guides</span><span aria-hidden="true">/</span><span aria-current="page">{guide.name}</span>
+          </nav>
+          <h1>{guide.h1}</h1>
+          <p className="lede">{guide.lede}</p>
+          <p className="byline">By <Link href={`/about/${GUIDE_AUTHOR.id}`}>{GUIDE_AUTHOR.name}</Link>, {GUIDE_AUTHOR.role}. Updated {GUIDE_UPDATED_LABEL}.</p>
+          <div className="ctas"><a className="btn" href="/free-audit/start">Get a free audit</a></div>
+        </div></header>
+
+        <section id="summary" className="isum"><div className="wrap">
+          <div className="box">
+            <div>
+              <p className="kicker">The short answer</p>
+              <h2>{guide.name}, in short</h2>
+              <p className="answer">{guide.summary}</p>
+            </div>
+            <ul>{guide.facts.map((f) => <li key={f}>{f}</li>)}</ul>
+          </div>
+        </div></section>
+
+        <section id="numbers"><div className="wrap">
+          <p className="kicker">The numbers</p>
+          <h2>{guide.statsHeading}</h2>
+          <div className="gstats">
+            {guide.stats.map((s) => (
+              <div className="card" key={s.value + s.text}>
+                <p className="v">{s.value}</p>
+                <p className="t">{s.text}</p>
+                <p className="m">{s.meaning}</p>
+                <p className="src">Source: <a href={s.url} target="_blank" rel="noopener">{s.source}</a></p>
+              </div>
+            ))}
+          </div>
+        </div></section>
+
+        <section id="list" className="feature"><div className="wrap">
+          <p className="kicker">{guide.itemsKicker}</p>
+          <h2>{guide.itemsHeading}</h2>
+          <div className="svc">
+            {guide.items.map(([k, h, p]) => <div className="card" key={k}><span className="k">{k}</span><h3>{h}</h3><p>{p}</p></div>)}
+          </div>
+        </div></section>
+
+        <section id="faq"><div className="wrap">
+          <p className="kicker">Questions</p>
+          <h2>{guide.faqHeading}</h2>
+          <div className="faq">
+            {guide.faq.map(([q, a]) => <details key={q}><summary><h3>{q}</h3></summary><p>{a}</p></details>)}
+          </div>
+        </div></section>
+
+        <section id="sources" className="feature gsources"><div className="wrap">
+          <p className="kicker">Sources</p>
+          <h2>Where the numbers come from</h2>
+          <ul>{sources.map(([url, name]) => <li key={url}><a href={url} target="_blank" rel="noopener">{name}</a></li>)}</ul>
+        </div></section>
+
+        <section id="next" className="inext"><div className="wrap">
+          <h2>{guide.cta[0]}</h2>
+          <p className="sub">{guide.cta[1]}</p>
+          <div className="ctas"><a className="btn" href="/free-audit/start">Get a free audit</a></div>
+          <p className="rel">More guides: {others.map((g, i) => <span key={g.slug}>{i > 0 ? ", " : ""}<Link href={`/guides/${g.slug}`}>{g.name}</Link></span>)}, or see <Link href="/services">what we do</Link>.</p>
+        </div></section>
+      </main>
+      <V7Footer note={`Version 7, guide ${guide.slug}`} />
+    </>
+  );
+}
