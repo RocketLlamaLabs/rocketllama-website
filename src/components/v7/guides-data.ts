@@ -36,6 +36,8 @@ export type GuideDetail = {
   cta: [string, string];
   faqHeading: string;
   faq: [string, string][];
+  /** Extra pictures and movement from guide-visuals.tsx. "ai": the llama photos, the chat, the flow, charts and timeline. */
+  visuals?: "ai";
   /** Wide picture shown under the page heading, under /public/guides. */
   banner?: { src: string; alt: string; width: number; height: number };
   /** Further sections after the main list: cards, or numbered steps. */
@@ -207,11 +209,11 @@ export const GUIDES: GuideDetail[] = [
   {
     slug: "rank-in-ai-search",
     name: "Ranking in AI search",
-    title: "How to Rank a Home Service Company in AI Search: ChatGPT, Gemini and Google AI",
-    description: "How home service companies get recommended by ChatGPT, Gemini, Perplexity and Google's AI answers: twelve methods, the research behind them, what it is worth, and where AI search is heading.",
-    h1: "How to rank your home service company in AI search",
-    lede: "Homeowners have started asking ChatGPT, Gemini and Google's AI who to hire, and the assistant answers with two or three names. This guide covers how those names get picked, twelve things that put your company among them, and what the research says about where this is going.",
-    summary: "To be recommended by AI assistants, a home service company needs a website that states plainly what it does and where, a page for each service and city, direct answers to common questions, structured data, a steady flow of recent reviews, consistent business details across the web, and mentions on trusted local sites. AI assistants read those sources, and research shows they recommend only a small share of local businesses, so the companies that do this work early take most of the recommendations.",
+    title: "How to Rank Your Local Business in AI Search (ChatGPT, Gemini, Google AI)",
+    description: "How a local business gets recommended by ChatGPT, Gemini, Perplexity and Google's AI answers. Twelve methods for local home service businesses, the research behind them, and where AI search is heading.",
+    h1: "How to rank your local business in AI search",
+    lede: "Homeowners have started asking ChatGPT, Gemini and Google's AI who to hire, and the assistant answers with two or three names. This guide is for local business owners, written with local home service businesses in mind. It covers how those names get picked, twelve things that put your company among them, and what the research says about where this is going.",
+    summary: "To rank in AI search, a local business needs a website that states plainly what it does and where, a page for each service and city, direct answers to common questions, structured data, a steady flow of recent reviews, consistent business details across the web, and mentions on trusted local sites. AI assistants read those sources, and research shows they recommend only a small share of local businesses, so the local businesses that do this work early take most of the recommendations. The same steps apply to any local business, and they matter most for local home service businesses, where the customer needs someone today.",
     facts: [
       "45% of consumers now use AI tools for local business recommendations, up from 6% a year earlier",
       "ChatGPT recommends about 1.2% of local business locations",
@@ -221,7 +223,7 @@ export const GUIDES: GuideDetail[] = [
     statsHeading: "AI search for local businesses, in numbers",
     stats: [S.aiSearch, S.aiTrust, S.onePointTwo, S.overlap, S.websites, S.aiSummaries, S.halfClicks, S.ctr, S.geo],
     itemsKicker: "The methods",
-    itemsHeading: "Twelve ways to get recommended by AI assistants",
+    itemsHeading: "Twelve ways to rank your local business in AI search",
     items: [
       ["Method 1", "Make your website the source of truth", "In BrightLocal's test of 800 local searches, 58% of the sources ChatGPT showed were the businesses' own websites. Say on the site, in plain text, what you do, where you do it, your hours, your license and how to reach you. An assistant cannot recommend what it cannot read."],
       ["Method 2", "Give every service and every city its own page", "People ask assistants specific things: who fixes tankless water heaters in Gilbert, who does same-day AC repair in Mesa. A page that answers exactly that question gets used. One general services page does not."],
@@ -240,7 +242,7 @@ export const GUIDES: GuideDetail[] = [
       {
         id: "why",
         kicker: "Why it pays",
-        heading: "What being recommended by AI is worth",
+        heading: "What ranking in AI search is worth to a local business",
         sub: "Being named by an assistant is different from ranking on a results page.",
         cards: [
           ["A short list, not a long page", "A results page shows ten links and a map. An assistant names two or three companies. In SOCi's study ChatGPT recommended about 1.2% of local business locations, so a recommendation puts you in very small company."],
@@ -265,17 +267,19 @@ export const GUIDES: GuideDetail[] = [
       },
     ],
     cta: ["See what AI says about your company", "The free audit checks how your company shows up in Google and in AI assistants, what they can and cannot read about you, and what to fix first."],
-    faqHeading: "Questions about ranking in AI search",
+    faqHeading: "Questions about ranking a local business in AI search",
     faq: [
-      ["How do I get my home service business recommended by ChatGPT?", "Give ChatGPT clear material to read. Publish a page for each service and city you serve, answer common customer questions directly, add structured data, keep your name, address and phone identical across the web, earn recent detailed reviews, and get mentioned on trusted local sites and directories. BrightLocal found 58% of ChatGPT's local sources were business websites, so start with your own site."],
-      ["Is AI search really used to find local contractors?", "Yes. BrightLocal's Local Consumer Review Survey 2026 found 45% of consumers use AI tools such as ChatGPT for local business recommendations, up from 6% a year earlier. That makes AI the third most used source, behind Google and Facebook."],
-      ["Is ranking in AI search different from SEO?", "It builds on the same foundation but it is not the same. SOCi's 2026 study found only a 45% overlap between brands that perform well in traditional local search and those that appear in AI recommendations. AI assistants weigh clear answers, facts, reviews and mentions across the web more heavily than classic ranking signals alone."],
+      ["How do I rank my local business in AI search?", "Give the assistants clear material to read. Publish a page for each service and city you serve, answer common customer questions directly, add structured data, keep your name, address and phone identical across the web, earn recent detailed reviews, and get mentioned on trusted local sites and directories. BrightLocal found 58% of ChatGPT's local sources were business websites, so start with your own site."],
+      ["Do people really use AI search to find a local business?", "Yes. BrightLocal's Local Consumer Review Survey 2026 found 45% of consumers use AI tools such as ChatGPT for local business recommendations, up from 6% a year earlier. That makes AI the third most used source, behind Google and Facebook."],
+      ["Is ranking in AI search different from local SEO?", "It builds on the same foundation but it is not the same. SOCi's 2026 study found only a 45% overlap between brands that perform well in traditional local search and those that appear in AI recommendations. AI assistants weigh clear answers, facts, reviews and mentions across the web more heavily than classic ranking signals alone."],
       ["What is generative engine optimization?", "Generative engine optimization, often shortened to GEO, is the practice of making content easy for AI assistants to find, understand and cite. A study presented at KDD 2024 found that adding sources, statistics and quotations could raise a page's visibility in AI answers by up to 40%."],
       ["Does structured data help with AI search?", "It helps machines understand a page without guessing. Structured data labels your business details, services, service area, reviews and questions and answers. It is not a guarantee of being recommended, but it removes a common reason for being misunderstood or skipped."],
-      ["Do reviews affect what AI says about my business?", "Yes. Assistants and Google's AI summaries draw on review text. BrightLocal found 82% of consumers read AI summaries of reviews. Reviews that mention the specific job, the city and the experience give the AI more accurate things to say."],
-      ["How long does it take to show up in AI answers?", "It varies. Fixes to your website and listings can be picked up within weeks, because assistants that search the web read current pages. Reviews and mentions on other sites build over months. There is no way to pay an assistant for a recommendation."],
+      ["Do reviews affect what AI says about my local business?", "Yes. Assistants and Google's AI summaries draw on review text. BrightLocal found 82% of consumers read AI summaries of reviews. Reviews that mention the specific job, the city and the experience give the AI more accurate things to say."],
+      ["How long does it take a local business to show up in AI answers?", "It varies. Fixes to your website and listings can be picked up within weeks, because assistants that search the web read current pages. Reviews and mentions on other sites build over months. There is no way to pay an assistant for a recommendation."],
+      ["Does this work for a local home service business like plumbing, HVAC or roofing?", "Yes, and it matters most there. Home service customers often need someone the same day, so they act on the first two or three names an assistant gives. A local home service business with a page for each service and city, recent detailed reviews and consistent listings gives the assistant what it needs to name it."],
       ["How do I check whether AI recommends my company?", "Ask. Put the questions your customers would ask into ChatGPT, Gemini, Perplexity and Google, for example the best company for your service in your city, and see who is named and what is said. Repeat monthly, because answers change."],
     ],
+    visuals: "ai",
     banner: { src: "rank-in-ai-search-banner.png", alt: "A phone-style chat where someone asks an AI assistant for a plumber and the assistant recommends one company, beside a llama in a lab coat", width: 1600, height: 800 },
     image: "rank-in-ai-search.png",
     imageAlt: "A llama in a lab coat beside a chat where an AI assistant recommends a plumber, with the headline: Your next customer just asked AI for a plumber",

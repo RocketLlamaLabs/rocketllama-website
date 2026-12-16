@@ -2,6 +2,7 @@ import Link from "next/link";
 import { V7Nav } from "@/components/v7/nav";
 import { V7Footer } from "@/components/v7/footer";
 import { GuideStructuredData } from "@/components/v7/page-seo";
+import { AiCharts, AiFlow, AiHero, AiTimeline, CountUp, LlamaPhotoBand } from "@/components/v7/guide-visuals";
 import { type GuideDetail, GUIDE_AUTHOR, GUIDE_UPDATED_LABEL, GUIDES } from "@/components/v7/guides-data";
 
 // One guide page (/guides/marketing-mistakes, ...). Laid out like the service
@@ -10,10 +11,11 @@ import { type GuideDetail, GUIDE_AUTHOR, GUIDE_UPDATED_LABEL, GUIDES } from "@/c
 export function GuidePage({ guide }: { guide: GuideDetail }) {
   const sources = [...new Map(guide.stats.map((s) => [s.url, s.source])).entries()];
   const others = GUIDES.filter((g) => g.slug !== guide.slug);
+  const ai = guide.visuals === "ai";
   return (
     <>
       <V7Nav />
-      <main className="svcpage guidepage">
+      <main className={`svcpage guidepage${ai ? " ai" : ""}`}>
         <GuideStructuredData guide={guide} />
 
         <header className="pagehead" id="top"><div className="wrap in">
@@ -24,8 +26,9 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
           <p className="lede">{guide.lede}</p>
           <p className="byline">By <Link href={`/about/${GUIDE_AUTHOR.id}`}>{GUIDE_AUTHOR.name}</Link>, {GUIDE_AUTHOR.role}. Updated {GUIDE_UPDATED_LABEL}.</p>
           <div className="ctas"><a className="btn" href="/free-audit/start">Get a free audit</a></div>
+          {ai && <AiHero />}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {guide.banner && <img className="gbanner" src={`/guides/${guide.banner.src}`} alt={guide.banner.alt} width={guide.banner.width} height={guide.banner.height} />}
+          {!ai && guide.banner && <img className="gbanner" src={`/guides/${guide.banner.src}`} alt={guide.banner.alt} width={guide.banner.width} height={guide.banner.height} />}
         </div></header>
 
         <section id="summary" className="isum"><div className="wrap">
@@ -39,13 +42,23 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
           </div>
         </div></section>
 
-        <section id="numbers"><div className="wrap">
+        {ai && (
+          <section id="how-ai-picks"><div className="wrap">
+            <p className="kicker">How it works</p>
+            <h2>How an AI assistant picks who to recommend</h2>
+            <p className="sub">It does not have a list of favorites. It reads what the web says about you, then names the few companies it can describe with confidence.</p>
+            <AiFlow />
+          </div></section>
+        )}
+
+        <section id="numbers" className={ai ? "feature" : undefined}><div className="wrap">
           <p className="kicker">The numbers</p>
           <h2>{guide.statsHeading}</h2>
+          {ai && <AiCharts />}
           <div className="gstats">
             {guide.stats.map((s) => (
               <div className="card" key={s.value + s.text}>
-                <p className="v">{s.value}</p>
+                <p className="v"><CountUp value={s.value} /></p>
                 <p className="t">{s.text}</p>
                 <p className="m">{s.meaning}</p>
                 <p className="src">Source: <a href={s.url} target="_blank" rel="noopener">{s.source}</a></p>
@@ -54,7 +67,9 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
           </div>
         </div></section>
 
-        <section id="list" className="feature"><div className="wrap">
+        {ai && <LlamaPhotoBand scene="whiteboard" heading="The llama mapped it out." line="Twelve steps, in the order we would do them." />}
+
+        <section id="list" className={ai ? undefined : "feature"}><div className="wrap">
           <p className="kicker">{guide.itemsKicker}</p>
           <h2>{guide.itemsHeading}</h2>
           <div className="svc">
@@ -62,11 +77,14 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
           </div>
         </div></section>
 
+        {ai && <LlamaPhotoBand scene="headset" heading="An assistant names two or three companies." line="Be one of them, and be the one that picks up." />}
+
         {guide.extra?.map((x, i) => (
           <section id={x.id} key={x.id} className={i % 2 ? "feature" : undefined}><div className="wrap">
             <p className="kicker">{x.kicker}</p>
             <h2>{x.heading}</h2>
             {x.sub && <p className="sub">{x.sub}</p>}
+            {ai && x.id === "outlook" && <AiTimeline />}
             {x.cards && <div className="grid c3">{x.cards.map(([h, p]) => <div className="card" key={h}><h3>{h}</h3><p>{p}</p></div>)}</div>}
             {x.steps && <ol className="isteps">{x.steps.map(([h, p], n) => <li key={h}><span className="n">{n + 1}</span><h3>{h}</h3><p>{p}</p></li>)}</ol>}
           </div></section>
