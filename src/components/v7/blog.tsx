@@ -26,6 +26,9 @@ export function CoverImg({ cover, className, sizes, eager = false }: { cover: Bl
   );
 }
 
+// Closes the phone category dropdown on a tap outside it or on one of its links.
+const DROP_SCRIPT = "(function(){if(window.__bdrop)return;window.__bdrop=1;document.addEventListener('click',function(e){document.querySelectorAll('.v7 .bdrop[open]').forEach(function(d){if(!d.contains(e.target)||e.target.closest('a'))d.removeAttribute('open')})})})()";
+
 // The blog's own navigation, under the site header on every blog page: the
 // categories and the search box. Without `onQuery` the box is a plain form
 // that opens /blog?q=... (post pages). With it, the list filters as you type.
@@ -36,18 +39,30 @@ export function BlogBar({ active, query, onQuery, onSubmit }: {
   onQuery?: ChangeEventHandler<HTMLInputElement>;
   onSubmit?: FormEventHandler<HTMLFormElement>;
 }) {
+  const links: [string, string, string][] = [["all", "All posts", "/blog"], ...BLOG_CATEGORIES.map((c) => [c.slug, c.name, `/blog/category/${c.slug}`] as [string, string, string])];
+  const current = links.find(([slug]) => slug === active)?.[1] ?? "Categories";
   return (
     <div className="blogbar"><div className="wrap bbin">
+      {/* Wider screens: the categories as a row of plain tabs. */}
       <nav className="bcats" aria-label="Blog categories">
-        <Link href="/blog" className={active === "all" ? "on" : undefined} aria-current={active === "all" ? "page" : undefined}>All posts</Link>
-        {BLOG_CATEGORIES.map((c) => (
-          <Link key={c.slug} href={`/blog/category/${c.slug}`} className={active === c.slug ? "on" : undefined} aria-current={active === c.slug ? "page" : undefined}>{c.name}</Link>
+        {links.map(([slug, name, href]) => (
+          <Link key={slug} href={href} className={active === slug ? "on" : undefined} aria-current={active === slug ? "page" : undefined}>{name}</Link>
         ))}
       </nav>
+      {/* Phones: the same links in a dropdown beside the search box, so nothing scrolls sideways. */}
+      <details className="bdrop">
+        <summary>{current}</summary>
+        <nav className="bdmenu" aria-label="Blog categories">
+          {links.map(([slug, name, href]) => (
+            <Link key={slug} href={href} className={active === slug ? "on" : undefined} aria-current={active === slug ? "page" : undefined}>{name}</Link>
+          ))}
+        </nav>
+      </details>
       <form className="bsearch" role="search" action="/blog" method="get" onSubmit={onSubmit}>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2.2" /><path d="M16.5 16.5 21 21" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
         <input type="search" name="q" placeholder="Search the blog" aria-label="Search the blog" autoComplete="off" {...(onQuery ? { value: query ?? "", onChange: onQuery } : { defaultValue: query })} />
       </form>
+      <script dangerouslySetInnerHTML={{ __html: DROP_SCRIPT }} />
     </div></div>
   );
 }

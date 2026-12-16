@@ -47,12 +47,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <section className="person-bio"><div className="wrap">
           {p.bio.map((html) => (<p key={html} dangerouslySetInnerHTML={{ __html: html }} />))}
           </div></section>
-        {posts.length > 0 && (
-          <section className="bposts person-posts feature" id="posts"><div className="wrap">
-            <div className="bhead"><h2>Posts by {p.name.split(" ")[0]}</h2><Link className="bmore" href="/blog">The blog <span aria-hidden="true">&rarr;</span></Link></div>
-            <div className="bgrid">{posts.map((post) => <PostCard key={post.slug} post={blogCard(post)} />)}</div>
-          </div></section>
-        )}
         {p.book ? (
           <section className="person-book"><div className="wrap">
             <div className="book">
@@ -82,6 +76,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             </div>
           </div></section>
         ) : null}
+        {posts.length > 0 && (
+          <section className="bposts person-posts" id="posts"><div className="wrap">
+            <div className="bhead"><h2>Posts by {p.name.split(" ")[0]}</h2><Link className="bmore" href="/blog">The blog <span aria-hidden="true">&rarr;</span></Link></div>
+            <div className="bgrid">{posts.map((post) => <PostCard key={post.slug} post={blogCard(post)} />)}</div>
+          </div></section>
+        )}
       </main>
       <V7Footer note={`Version 7, ${p.name}`} />
     </>

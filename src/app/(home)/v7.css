@@ -668,33 +668,45 @@
 .v7.v7.v7 .guidepage > header.pagehead.ghero .in::before{display:none}
 
 /* Blog (/blog, /blog/category/<slug>, /blog/<slug>): the bar with categories and search, post cards, and the post page's extras. Markup in components/v7/blog.tsx, blog-list.tsx, blog-page.tsx and guide-page.tsx. */
-.v7 .blogbar{background:#fff;color:var(--ink);font-family:var(--sans);border-bottom:1px solid var(--line)}
-.v7 .blogbar .bbin{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:10px}
-.v7 .bcats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;margin-inline:-4px;padding:2px 4px}
-.v7 .bcats::-webkit-scrollbar{display:none}
-.v7 .bcats a{flex:none;font-size:.92rem;font-weight:700;color:var(--ink);text-decoration:none;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
-.v7 .bcats a:hover{border-color:var(--accent);color:var(--accent-ink)}
-.v7 .bcats a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.v7 .blogbar{position:relative;z-index:5;background:#fff;color:var(--ink);font-family:var(--sans);border-bottom:1px solid var(--line)}
+.v7 .blogbar .bbin{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;padding-block:8px}
+.v7 .bcats{display:flex;gap:clamp(18px,2.4vw,30px);min-width:0}
+.v7 .bcats a{font-size:.98rem;font-weight:700;color:var(--muted);text-decoration:none;padding:12px 0 10px;border-bottom:3px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}
+.v7 .bcats a:hover{color:var(--ink);border-bottom-color:var(--mint-line)}
+.v7 .bcats a.on{color:var(--ink);border-bottom-color:var(--accent)}
 .v7 .bsearch{flex:none;display:flex;align-items:center;gap:8px;width:min(280px,100%);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:0 14px;color:var(--muted);transition:border-color .15s,box-shadow .15s}
 .v7 .bsearch:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,110,255,.15)}
-.v7 .bsearch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:600 .92rem var(--sans);color:var(--ink);padding:9px 0}
+.v7 .bsearch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:600 .95rem var(--sans);color:var(--ink);padding:10px 0}
 .v7 .bsearch input::placeholder{color:var(--muted);opacity:1}
+.v7 .blogbar details.bdrop{display:none;position:relative;flex:none;background:none;border:0;border-radius:0;padding:0}
+.v7 .blogbar .bdrop summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;font:700 .95rem var(--sans);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:10px 14px 10px 16px;white-space:nowrap}
+.v7 .blogbar .bdrop summary::-webkit-details-marker{display:none}
+.v7 .blogbar .bdrop summary::after{content:"";width:8px;height:8px;border-right:2.2px solid var(--accent-ink);border-bottom:2.2px solid var(--accent-ink);transform:translateY(-2px) rotate(45deg);font-size:0;transition:transform .15s}
+.v7 .blogbar .bdrop[open] summary{border-color:var(--accent)}
+.v7 .blogbar .bdrop[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.v7 .blogbar .bdmenu{position:absolute;left:0;top:calc(100% + 8px);min-width:210px;display:grid;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 22px 44px -18px rgba(2,28,80,.4)}
+.v7 .blogbar .bdmenu a{font:700 1rem var(--sans);color:var(--ink);text-decoration:none;padding:12px 14px;border-radius:10px}
+.v7 .blogbar .bdmenu a.on{background:var(--accent-soft);color:var(--accent-ink)}
 @media (max-width:760px){
-  .v7 .blogbar .bbin{flex-direction:column-reverse;align-items:stretch}
-  .v7 .bsearch{width:auto}
+  .v7 .bcats{display:none}
+  .v7 .blogbar details.bdrop{display:block}
+  .v7 .blogbar .bbin{gap:10px;padding-block:10px}
+  .v7 .bsearch{flex:1;width:auto;min-width:0}
 }
 
-/* Blog banners are only as tall as their words: no full-screen minimum, no pushed-down headline, tight padding, a smaller headline. The four .v7 outrank the site-wide banner rules in components/v7/v7.css. */
-.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero{min-height:0;height:auto}
-.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero > .in{padding-block:clamp(26px,3vw,40px)}
+/* Blog banners: a set height the words sit in the middle of, so the photo has room without a gap above the headline. The four .v7 outrank the site-wide banner rules in components/v7/v7.css. */
+.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero{min-height:clamp(380px,34vw,480px);height:auto;align-items:center}
+.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero > .in{padding-block:clamp(36px,4vw,56px);justify-content:center}
 .v7.v7.v7.v7 main.guidepage > header.pagehead.ghero > .in::after{content:none}
-.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero h1{margin:0;font-size:clamp(1.9rem,3.5vw,2.9rem);line-height:1.06}
-.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero .lede{margin-top:12px;font-size:clamp(1rem,1.35vw,1.12rem);line-height:1.5}
-.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero .ctas{margin-top:20px}
-.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero .bchip{margin:0 0 12px}
+.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero h1{margin:0;font-size:clamp(2.2rem,4.3vw,3.6rem);line-height:1.04}
+.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero .lede{margin-top:16px;font-size:clamp(1.02rem,1.45vw,1.2rem);line-height:1.5}
+.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero .ctas{margin-top:24px}
+.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero .bchip{margin:0 0 16px}
 @media (max-width:760px){
-  .v7.v7.v7.v7 main.guidepage > header.pagehead.ghero > .in{padding-top:20px;padding-bottom:calc(60vw + 12px)}
-  .v7.v7.v7.v7 main.guidepage > header.pagehead.ghero .ctas{margin-top:16px}
+  .v7.v7.v7.v7 main.guidepage > header.pagehead.ghero{min-height:0;align-items:stretch}
+  .v7.v7.v7.v7 main.guidepage > header.pagehead.ghero > .in{padding-top:26px;padding-bottom:calc(64vw + 16px)}
+  .v7.v7.v7.v7 main.guidepage > header.pagehead.ghero h1{font-size:clamp(2rem,8.4vw,2.4rem)}
+  .v7.v7.v7.v7 main.guidepage > header.pagehead.ghero .ctas{margin-top:18px}
 }
 
 .v7 .pagehead.ghero .bchip{margin:0 0 16px;font-family:var(--sans);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
