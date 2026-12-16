@@ -6,12 +6,13 @@ import { mountBookFunnel } from "./behavior/book-funnel";
 
 // BookFunnel: markup from the mockup's _book.html, behaviour mounted on the client.
 // The website question comes first after the booking, because the audit starts from it.
+// `tz` is the zone name shown until the script has read the visitor's own zone from the browser; the visitor can change it.
 // `short` keeps only four optional questions after the booking (website, trade, where you work, pain points) and drops the optional website field from the contact step.
 // `source` is the lead source the CRM records for the booking; pages reached from an ad set their own.
 // `known` is for pages reached from an ad's own lead form: the visitor already gave their name and company there,
 // so the contact step asks only for email and mobile and the CRM matches the booking to that lead by email.
 // `more` adds six audit questions back to the short set: crew size, average job, where jobs come from, Google reviews, marketing spend and role.
-export function BookFunnel({ tz = "Phoenix time", short = false, source, known = false, more = false }: { tz?: string; short?: boolean; source?: string; known?: boolean; more?: boolean }) {
+export function BookFunnel({ tz = "Arizona Time", short = false, source, known = false, more = false }: { tz?: string; short?: boolean; source?: string; known?: boolean; more?: boolean }) {
   const lean = short && !more;
   useEffect(mountBookFunnel, []);
   return (
@@ -25,7 +26,7 @@ export function BookFunnel({ tz = "Phoenix time", short = false, source, known =
 
     <div className="step on" data-q="slot" data-auto="1">
       <h3>Pick a time.</h3>
-      <p className="why">{tz}. The Google Meet link will be sent via text and email.</p>
+      <p className="why">Times are shown in <span id="qztznow"><b id="qztzname">{tz}</b>. </span><a className="skip" id="qztzchg" href="#">Change time zone</a><select id="qztzsel" className="tzsel" aria-label="Time zone" hidden></select><br />The Google Meet link will be sent via text and email.</p>
       <span className="f">Day</span>
       <div className="opts five" data-single="q_day" id="q_days" style={{marginTop:"10px"} as CSSProperties}></div>
       <div className="grp" id="g_slots" hidden><span className="f">Time</span><div className="opts five" data-single="q_slot" id="q_slots" style={{marginTop:"10px"} as CSSProperties}></div></div>
