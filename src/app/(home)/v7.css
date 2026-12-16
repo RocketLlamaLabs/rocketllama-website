@@ -658,3 +658,11 @@
   .v7.v7.v7 .guidepage > header.pagehead.ghero .lede{display:none}
   .v7 .pagehead.ghero .ctas{margin-top:22px}
 }
+.v7 .guidepage .gbyline .wrap{display:flex;flex-direction:column;gap:6px;padding-block:14px}
+.v7 .guidepage .gbyline .byline{padding:0}
+.v7 .guidepage .gbyline .crumbs{margin:0;padding:0;font-size:11px;letter-spacing:.1em}
+.v7 .guidepage .gbyline .crumbs::before{display:none}
+.v7 .pagehead.ghero .wrap.in{padding-top:clamp(40px,6vw,84px)}
+.v7 .guidepage .gbyline .crumbs{color:var(--muted);text-transform:uppercase;font-weight:700}
+.v7 .guidepage .gbyline .crumbs a{color:var(--accent-ink)}
+.v7.v7.v7 .guidepage > header.pagehead.ghero .in::before{display:none}

@@ -19,9 +19,13 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
         <GuideStructuredData guide={guide} />
 
         <header className={`pagehead${ai ? " ghero" : ""}`} id="top">{ai && <AiHeroBg />}<div className="wrap in">
+          {!ai && (
+            <>
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Guides</span><span aria-hidden="true">/</span><span aria-current="page">{guide.name}</span>
           </nav>
+            </>
+          )}
           <h1>{guide.h1}</h1>
           <p className="lede">{guide.lede}</p>
           {!ai && (
@@ -34,6 +38,9 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
         {ai && (
           <div className="gbyline"><div className="wrap">
             <p className="byline">By <Link href={`/about/${GUIDE_AUTHOR.id}`}>{GUIDE_AUTHOR.name}</Link>, {GUIDE_AUTHOR.role}. Updated {GUIDE_UPDATED_LABEL}.</p>
+            <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Guides</span><span aria-hidden="true">/</span><span aria-current="page">{guide.name}</span>
+            </nav>
           </div></div>
         )}
 
