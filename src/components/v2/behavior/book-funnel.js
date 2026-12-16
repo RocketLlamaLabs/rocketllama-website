@@ -267,8 +267,21 @@ export function mountBookFunnel() {
       var note=document.getElementById('qzstart'); if(note){note.hidden=false; note.querySelector('b').textContent=(hit.value==='other'||unlisted)?pt:hit.value}}
     // A link from a follow-up email or text can carry who it is for, so the contact step arrives filled in.
     var pn=((qs.get('first_name')||'')+' '+(qs.get('last_name')||'')).trim().slice(0,120);
-    [['q_name',pn],['q_company',qs.get('company')],['q_email',qs.get('email')],['q_mobile',qs.get('phone')]].forEach(function(f){
-      var el=$(f[0]), v=(f[1]||'').trim().slice(0,160); if(el&&v&&!el.value) el.value=v });
+    function fill(list){ list.forEach(function(f){ var el=$(f[0]), v=String(f[1]||'').trim().slice(0,160); if(el&&v&&!el.value) el.value=v }) }
+    fill([['q_name',pn],['q_company',qs.get('company')],['q_email',qs.get('email')],['q_mobile',qs.get('phone')]]);
+    // Our own follow-up emails and texts carry a signed code for the lead instead of their details
+    // (?lead=...&k=..., the CRM's {{booking_prefill}}). The CRM answers it with what the lead gave on the
+    // ad form, and the contact step arrives filled in. The code is taken out of the address bar straight
+    // away so it is not copied, shared or bookmarked along with the page. A code that does not check out
+    // changes nothing: the visitor types their details as before. Anything typed first is kept.
+    var lead=qs.get('lead'), key=qs.get('k');
+    if(lead&&key&&lead.length<=80&&key.length<=64){
+      try{ qs.delete('lead'); qs.delete('k'); var rest=qs.toString(); history.replaceState(history.state,'',location.pathname+(rest?'?'+rest:'')+location.hash) }catch{}
+      fetch(CRM+'/prefill?lead='+encodeURIComponent(lead)+'&k='+encodeURIComponent(key),{referrerPolicy:'no-referrer'}).then(function(r){ return r.ok?r.json():null }).then(function(d){
+        if(!d) return;
+        fill([['q_name',((d.first_name||'')+' '+(d.last_name||'')).trim()],['q_company',d.company],['q_email',d.email],['q_mobile',fmtPhone(d.phone||'')]]);
+      }).catch(function(){});
+    }
   }catch{}
   // The free scan: exit intent (pointer leaves the top of the page, or the first screen idles for 45 s), or the quiet link. Once per visit, never after a booking.
   var wrap=$('scanwrap'), scanShown=false, seen=false; try{ seen=sessionStorage.getItem('rll_scan_seen')==='1' }catch{}
