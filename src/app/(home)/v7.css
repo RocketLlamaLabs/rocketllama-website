@@ -733,6 +733,10 @@
 .v7 .btoc a:hover{border-color:var(--accent);background:var(--accent);color:#fff}
 .v7 .guidepage section[id]{scroll-margin-top:90px}
 
+/* Even spacing on the blog list: the same gap above the first label, between the featured post and the grid, and below the grid. */
+.v7 .blogpage .bposts{padding-block:clamp(32px,4vw,48px)}
+.v7 .blogpage .bposts > .wrap > .kicker{margin:0 0 16px}
+.v7 .blogpage .bposts .feat + .bhead{margin-top:clamp(32px,4vw,48px)}
 .v7 .bposts .bhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:0 0 24px}
 .v7 .bposts .bhead h2{margin:0}
 .v7 .bposts .feat + .bhead{margin-top:clamp(40px,6vw,64px)}

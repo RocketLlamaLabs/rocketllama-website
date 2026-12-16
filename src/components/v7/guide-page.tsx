@@ -34,14 +34,13 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
       <main className={`svcpage guidepage${ai ? " ai" : ""}`}>
         <GuideStructuredData guide={guide} />
 
-        <BlogBar active="" />
-
         <header className="pagehead ghero" id="top">{ai || !post ? <AiHeroBg /> : <CoverImg cover={post.cover} className="gherobg" sizes="100vw" eager />}<div className="wrap in">
           {post && <p className="bchip"><Link href={`/blog/category/${post.category}`}>{post.categoryName}</Link></p>}
           <h1>{guide.h1}</h1>
           <p className="lede">{guide.lede}</p>
           <div className="ctas"><a className="btn" href="/free-audit/start">Get a free audit</a></div>
         </div></header>
+        <BlogBar active="" />
         <div className="gbyline"><div className="wrap">
           <p className="byline">By <Link href={`/about/${GUIDE_AUTHOR.id}`}>{GUIDE_AUTHOR.name}</Link>, {GUIDE_AUTHOR.role}. Updated {GUIDE_UPDATED_LABEL}.{post && <span className="bread"> {post.minutes} min read.</span>}</p>
           <nav className="crumbs" aria-label="Breadcrumb">

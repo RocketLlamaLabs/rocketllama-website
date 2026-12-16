@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { V7Nav } from "@/components/v7/nav";
 import { V7Footer } from "@/components/v7/footer";
 import { CoverImg } from "@/components/v7/blog";
@@ -7,7 +6,7 @@ import { type BlogCategory, BLOG_CARDS, BLOG_COVER } from "@/components/v7/blog-
 import { BlogStructuredData } from "@/components/v7/blog-seo";
 
 // The blog's front page (/blog) and its category pages (/blog/category/<slug>):
-// a photo banner, the blog bar with categories and search, then the posts.
+// a photo banner, then the blog bar with categories and search, then the posts.
 export function BlogIndexPage({ category }: { category?: BlogCategory }) {
   const posts = category ? BLOG_CARDS.filter((p) => p.category === category.slug) : BLOG_CARDS;
   return (
@@ -24,14 +23,6 @@ export function BlogIndexPage({ category }: { category?: BlogCategory }) {
               <p className="lede">{category ? category.description : "How to get found, get the call and win the customer. Every number comes with its source."}</p>
             </div>
           </header>
-          <div className="gbyline"><div className="wrap">
-            <nav className="crumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link><span aria-hidden="true">/</span>
-              {category
-                ? <><Link href="/blog">Blog</Link><span aria-hidden="true">/</span><span aria-current="page">{category.name}</span></>
-                : <span aria-current="page">Blog</span>}
-            </nav>
-          </div></div>
         </BlogList>
 
         <section id="next" className="inext"><div className="wrap">

@@ -10,7 +10,7 @@ import type { BlogCard } from "@/components/v7/blog-data";
 // scripts; typing in the box narrows the list in the browser. A search opened
 // from a post page arrives as /blog?q=... and is picked up on load.
 export function BlogList({ posts, active, title, children }: {
-  /** The banner, shown between the blog bar and the posts. */
+  /** The banner, shown above the blog bar. */
   children?: ReactNode;
   posts: BlogCard[];
   /** "all" or a category slug. */
@@ -34,6 +34,7 @@ export function BlogList({ posts, active, title, children }: {
 
   return (
     <>
+      {children}
       <BlogBar
         active={active}
         query={query}
@@ -46,8 +47,6 @@ export function BlogList({ posts, active, title, children }: {
         }}
         onSubmit={(e) => e.preventDefault()}
       />
-      {/* While searching, the banner steps aside so the results sit right under the box. */}
-      {!searching && children}
       <section className="bposts" id="posts"><div className="wrap">
         {showFeature && (
           <>
