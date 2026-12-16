@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import Link from "next/link";
 import { BlogBar, PostCard } from "@/components/v7/blog";
 import type { BlogCard } from "@/components/v7/blog-data";
@@ -9,7 +9,9 @@ import type { BlogCard } from "@/components/v7/blog-data";
 // Every post is in the server render, so the page reads the same without
 // scripts; typing in the box narrows the list in the browser. A search opened
 // from a post page arrives as /blog?q=... and is picked up on load.
-export function BlogList({ posts, active, title }: {
+export function BlogList({ posts, active, title, children }: {
+  /** The banner, shown between the blog bar and the posts. */
+  children?: ReactNode;
   posts: BlogCard[];
   /** "all" or a category slug. */
   active: string;
@@ -44,6 +46,8 @@ export function BlogList({ posts, active, title }: {
         }}
         onSubmit={(e) => e.preventDefault()}
       />
+      {/* While searching, the banner steps aside so the results sit right under the box. */}
+      {!searching && children}
       <section className="bposts" id="posts"><div className="wrap">
         {showFeature && (
           <>

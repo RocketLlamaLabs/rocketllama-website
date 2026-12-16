@@ -13,24 +13,26 @@ export function BlogIndexPage({ category }: { category?: BlogCategory }) {
   return (
     <>
       <V7Nav />
-      <main className="svcpage blogpage">
+      <main className="svcpage guidepage blogpage">
         <BlogStructuredData category={category} />
-        <header className="pagehead ghero bloghero" id="top">
-          <CoverImg cover={BLOG_COVER} className="gherobg" sizes="100vw" eager />
-          <div className="wrap in">
+        <BlogList posts={posts} active={category?.slug ?? "all"} title={category ? `${category.name} posts` : "Latest posts"}>
+          <header className="pagehead ghero bloghero" id="top">
+            <CoverImg cover={BLOG_COVER} className="gherobg" sizes="100vw" eager />
+            <div className="wrap in">
+              <p className="bchip"><span>{category ? "Blog category" : "The Rocket Llama Labs blog"}</span></p>
+              <h1>{category ? category.name : "Straight answers for home service owners"}</h1>
+              <p className="lede">{category ? category.description : "How to get found, get the call and get the job. Every number comes with its source, and every post ends with something you can do this week."}</p>
+            </div>
+          </header>
+          <div className="gbyline"><div className="wrap">
             <nav className="crumbs" aria-label="Breadcrumb">
               <Link href="/">Home</Link><span aria-hidden="true">/</span>
               {category
                 ? <><Link href="/blog">Blog</Link><span aria-hidden="true">/</span><span aria-current="page">{category.name}</span></>
                 : <span aria-current="page">Blog</span>}
             </nav>
-            <p className="kicker">{category ? "Blog category" : "The Rocket Llama Labs blog"}</p>
-            <h1>{category ? category.name : "Straight answers for home service owners"}</h1>
-            <p className="lede">{category ? category.description : "How to get found, get the call and get the job. Every number comes with its source, and every post ends with something you can do this week."}</p>
-          </div>
-        </header>
-
-        <BlogList posts={posts} active={category?.slug ?? "all"} title={category ? `${category.name} posts` : "Latest posts"} />
+          </div></div>
+        </BlogList>
 
         <section id="next" className="inext"><div className="wrap">
           <h2>See how your own company measures up</h2>

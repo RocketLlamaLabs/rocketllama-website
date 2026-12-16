@@ -3,7 +3,8 @@ import { ORG, PEOPLE, SITE } from "@/components/v7/about-seo";
 import { type Industry, INDUSTRY_AUTHOR, INDUSTRY_PUBLISHED, INDUSTRY_UPDATED } from "@/components/v7/industries-data";
 import { SERVICES_FAQ, SERVICES_SUMMARY } from "@/components/v7/services-extra";
 import { type ServiceDetail, SERVICE_PUBLISHED, SERVICE_UPDATED } from "@/components/v7/services-data";
-import { type GuideDetail, GUIDE_AUTHOR, GUIDE_PUBLISHED, GUIDE_UPDATED } from "@/components/v7/guides-data";
+import { type GuideDetail, GUIDE_AUTHOR, GUIDE_UPDATED } from "@/components/v7/guides-data";
+import { BLOG_POST_BY_SLUG } from "@/components/v7/blog-data";
 
 // Metadata and structured data for the version 7 subpages. Search engines and
 // AI assistants read this; visitors never see it. Facts here also appear in
@@ -36,7 +37,7 @@ function breadcrumbs(path: string, name: string) {
   };
 }
 
-function webPage(path: string, name: string, description: string, extra: Record<string, unknown> = {}) {
+export function webPage(path: string, name: string, description: string, extra: Record<string, unknown> = {}) {
   return {
     "@type": "WebPage",
     "@id": `${SITE}${path}#webpage`,
@@ -50,7 +51,7 @@ function webPage(path: string, name: string, description: string, extra: Record<
   };
 }
 
-function Script({ graph }: { graph: unknown[] }) {
+export function JsonLd({ graph }: { graph: unknown[] }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }) }} />;
 }
 
@@ -69,7 +70,7 @@ export const SERVICE_ITEMS: [string, string][] = [
 export function ServicesStructuredData() {
   const path = "/services";
   return (
-    <Script
+    <JsonLd
       graph={[
         breadcrumbs(path, "Services"),
         webPage(path, "Home Service Marketing Services | Rocket Llama Labs", SERVICES_SUMMARY, {
@@ -162,7 +163,7 @@ export const TRADE_SLUGS: Record<string, string> = Object.fromEntries(TRADE_COPY
 export function IndustriesStructuredData() {
   const path = "/industries";
   return (
-    <Script
+    <JsonLd
       graph={[
         breadcrumbs(path, "Industries"),
         webPage(path, "Home Service Industries We Market For | Rocket Llama Labs", INDUSTRIES_DESCRIPTION),
@@ -187,7 +188,7 @@ export function IndustriesStructuredData() {
 }
 
 export function PageStructuredData({ path, name, description }: { path: string; name: string; description: string }) {
-  return <Script graph={[breadcrumbs(path, name), webPage(path, `${name} | Rocket Llama Labs`, description)]} />;
+  return <JsonLd graph={[breadcrumbs(path, name), webPage(path, `${name} | Rocket Llama Labs`, description)]} />;
 }
 
 // Metadata for an industry page (/hvac, /plumbing, ...): its own title tag,
@@ -212,7 +213,7 @@ export function IndustryStructuredData({ ind }: { ind: Industry }) {
   const authorId = `${SITE}/about#${INDUSTRY_AUTHOR.id}`;
   const author = PEOPLE.find((p) => p["@id"] === authorId);
   return (
-    <Script
+    <JsonLd
       graph={[
         ORG,
         ...(author ? [author] : []),
@@ -281,7 +282,7 @@ export function ServiceStructuredData({ svc }: { svc: ServiceDetail }) {
   const authorId = `${SITE}/about#${INDUSTRY_AUTHOR.id}`;
   const author = PEOPLE.find((p) => p["@id"] === authorId);
   return (
-    <Script
+    <JsonLd
       graph={[
         ORG,
         ...(author ? [author] : []),
@@ -332,15 +333,15 @@ export function ServiceStructuredData({ svc }: { svc: ServiceDetail }) {
   );
 }
 
-// Metadata for a guide page (/guides/marketing-mistakes, ...): its own title
+// Metadata for a blog post (/blog/marketing-mistakes, ...): its own title
 // tag, description and share picture. The picture is what Facebook and
 // LinkedIn show when the page is linked in a post.
 //
-// DRAFT: the guides are mockups awaiting approval, so they are marked noindex
-// and left out of the sitemap. On approval, drop the noindex flag here and add
-// the guides to src/app/sitemap.ts.
+// DRAFT: the posts are mockups awaiting approval, so they are marked noindex
+// and left out of the sitemap. On approval, drop the noindex flag here and in
+// blog-seo.tsx, and add the blog and its posts to src/app/sitemap.ts.
 export function guideMeta(guide: GuideDetail): Metadata {
-  const meta = pageMeta(`/guides/${guide.slug}`, guide.title, guide.description, { noindex: true });
+  const meta = pageMeta(`/blog/${guide.slug}`, guide.title, guide.description, { noindex: true });
   const image = { url: `${SITE}/guides/${guide.image}`, width: 1200, height: 630, alt: guide.imageAlt };
   return {
     ...meta,
@@ -350,16 +351,17 @@ export function guideMeta(guide: GuideDetail): Metadata {
   };
 }
 
-// Structured data for a guide page: where it sits in the site, the article with
+// Structured data for a blog post: where it sits in the site, the article with
 // its author and dates, the list it presents and the page's questions and
 // answers. Every value is also in the visible page.
 export function GuideStructuredData({ guide }: { guide: GuideDetail }) {
-  const path = `/guides/${guide.slug}`;
+  const path = `/blog/${guide.slug}`;
   const url = `${SITE}${path}`;
+  const post = BLOG_POST_BY_SLUG[guide.slug];
   const authorId = `${SITE}/about#${GUIDE_AUTHOR.id}`;
   const author = PEOPLE.find((p) => p["@id"] === authorId);
   return (
-    <Script
+    <JsonLd
       graph={[
         ORG,
         ...(author ? [author] : []),
@@ -368,7 +370,9 @@ export function GuideStructuredData({ guide }: { guide: GuideDetail }) {
           "@id": `${url}#breadcrumb`,
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
-            { "@type": "ListItem", position: 2, name: guide.name, item: url },
+            { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE}/blog` },
+            ...(post ? [{ "@type": "ListItem", position: 3, name: post.categoryName, item: `${SITE}/blog/category/${post.category}` }] : []),
+            { "@type": "ListItem", position: post ? 4 : 3, name: guide.name, item: url },
           ],
         },
         webPage(path, `${guide.title} | Rocket Llama Labs`, guide.description, {
@@ -378,8 +382,10 @@ export function GuideStructuredData({ guide }: { guide: GuideDetail }) {
           speakable: { "@type": "SpeakableSpecification", cssSelector: ["#summary .answer"] },
         }),
         {
-          "@type": "Article",
+          "@type": "BlogPosting",
           "@id": `${url}#article`,
+          isPartOf: { "@id": `${SITE}/blog#blog` },
+          ...(post ? { articleSection: post.categoryName, timeRequired: `PT${post.minutes}M` } : {}),
           headline: guide.title,
           description: guide.description,
           abstract: guide.summary,
@@ -388,7 +394,7 @@ export function GuideStructuredData({ guide }: { guide: GuideDetail }) {
           image: { "@type": "ImageObject", "@id": `${url}#image`, url: `${SITE}/guides/${guide.image}`, width: 1200, height: 630, caption: guide.imageAlt },
           author: { "@id": authorId },
           publisher: { "@id": `${SITE}/#organization` },
-          datePublished: GUIDE_PUBLISHED,
+          datePublished: post?.published ?? GUIDE_UPDATED,
           dateModified: GUIDE_UPDATED,
           inLanguage: "en-US",
           audience: { "@type": "BusinessAudience", audienceType: "Owners of home service companies" },

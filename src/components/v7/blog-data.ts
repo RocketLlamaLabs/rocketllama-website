@@ -71,9 +71,9 @@ function words(g: GuideDetail): number {
   return text.split(/\s+/).filter(Boolean).length;
 }
 
-function dateLabel(iso: string): string {
+function dateLabel(iso: string, month: "long" | "short" = "long"): string {
   // A calendar date, not an instant: format it in UTC so it never shifts a day.
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month, day: "numeric", timeZone: "UTC" });
 }
 
 const ORDER = Object.keys(POSTS);
@@ -103,6 +103,7 @@ export type BlogCard = {
   excerpt: string;
   category: string;
   categoryName: string;
+  /** "Dec 15, 2026" */
   dateLabel: string;
   minutes: number;
   cover: BlogCover;
@@ -119,7 +120,7 @@ export function blogCard(p: BlogPost): BlogCard {
     excerpt: g.description,
     category: p.category,
     categoryName: p.categoryName,
-    dateLabel: p.dateLabel,
+    dateLabel: dateLabel(p.published, "short"),
     minutes: p.minutes,
     cover: p.cover,
     stat: p.stat,

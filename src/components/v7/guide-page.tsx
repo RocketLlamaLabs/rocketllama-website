@@ -3,46 +3,53 @@ import { V7Nav } from "@/components/v7/nav";
 import { V7Footer } from "@/components/v7/footer";
 import { GuideStructuredData } from "@/components/v7/page-seo";
 import { AiCharts, AiFlow, AiHeroBg, AiChat, AiTimeline, CountUp, LlamaPhotoBand } from "@/components/v7/guide-visuals";
-import { type GuideDetail, GUIDE_AUTHOR, GUIDE_UPDATED_LABEL, GUIDES } from "@/components/v7/guides-data";
+import { type GuideDetail, GUIDE_AUTHOR, GUIDE_UPDATED_LABEL } from "@/components/v7/guides-data";
+import { BlogBar, CoverImg, PostCard } from "@/components/v7/blog";
+import { BLOG_POST_BY_SLUG, relatedPosts } from "@/components/v7/blog-data";
 
-// One guide page (/guides/marketing-mistakes, ...). Laid out like the service
-// pages (service-page.tsx): summary, the numbers with their sources, the list,
-// FAQ, and the other guides. All copy comes from guides-data.ts.
+// One blog post (/blog/marketing-mistakes, ...). Laid out like the service
+// pages (service-page.tsx): the blog bar, a photo banner, the author line and
+// breadcrumb under it, then summary, the numbers with their sources, the list,
+// FAQ, and more posts. Copy comes from guides-data.ts; category, date and
+// banner photo from blog-data.ts.
 export function GuidePage({ guide }: { guide: GuideDetail }) {
   const sources = [...new Map(guide.stats.map((s) => [s.url, s.source])).entries()];
-  const others = GUIDES.filter((g) => g.slug !== guide.slug);
   const ai = guide.visuals === "ai";
+  const post = BLOG_POST_BY_SLUG[guide.slug];
+  const related = relatedPosts(guide.slug);
+  const toc: [string, string][] = [
+    ["summary", "The short answer"],
+    ...(ai ? [["how-ai-picks", "How it works"] as [string, string]] : []),
+    ["numbers", "The numbers"],
+    ["list", guide.itemsKicker],
+    ...(guide.extra ?? []).map((x) => [x.id, x.kicker] as [string, string]),
+    ["faq", "Questions"],
+    ["sources", "Sources"],
+  ];
   return (
     <>
       <V7Nav />
       <main className={`svcpage guidepage${ai ? " ai" : ""}`}>
         <GuideStructuredData guide={guide} />
 
-        <header className={`pagehead${ai ? " ghero" : ""}`} id="top">{ai && <AiHeroBg />}<div className="wrap in">
-          {!ai && (
-            <>
-          <nav className="crumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Guides</span><span aria-hidden="true">/</span><span aria-current="page">{guide.name}</span>
-          </nav>
-            </>
-          )}
+        <BlogBar active="" />
+
+        <header className="pagehead ghero" id="top">{ai || !post ? <AiHeroBg /> : <CoverImg cover={post.cover} className="gherobg" sizes="100vw" eager />}<div className="wrap in">
+          {post && <p className="bchip"><Link href={`/blog/category/${post.category}`}>{post.categoryName}</Link></p>}
           <h1>{guide.h1}</h1>
           <p className="lede">{guide.lede}</p>
-          {!ai && (
-            <p className="byline">By <Link href={`/about/${GUIDE_AUTHOR.id}`}>{GUIDE_AUTHOR.name}</Link>, {GUIDE_AUTHOR.role}. Updated {GUIDE_UPDATED_LABEL}.</p>
-          )}
           <div className="ctas"><a className="btn" href="/free-audit/start">Get a free audit</a></div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {!ai && guide.banner && <img className="gbanner" src={`/guides/${guide.banner.src}`} alt={guide.banner.alt} width={guide.banner.width} height={guide.banner.height} />}
         </div></header>
-        {ai && (
-          <div className="gbyline"><div className="wrap">
-            <p className="byline">By <Link href={`/about/${GUIDE_AUTHOR.id}`}>{GUIDE_AUTHOR.name}</Link>, {GUIDE_AUTHOR.role}. Updated {GUIDE_UPDATED_LABEL}.</p>
-            <nav className="crumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link><span aria-hidden="true">/</span><span>Guides</span><span aria-hidden="true">/</span><span aria-current="page">{guide.name}</span>
-            </nav>
-          </div></div>
-        )}
+        <div className="gbyline"><div className="wrap">
+          <p className="byline">By <Link href={`/about/${GUIDE_AUTHOR.id}`}>{GUIDE_AUTHOR.name}</Link>, {GUIDE_AUTHOR.role}. Updated {GUIDE_UPDATED_LABEL}.{post && <span className="bread"> {post.minutes} min read.</span>}</p>
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/blog">Blog</Link><span aria-hidden="true">/</span>{post && <><Link href={`/blog/category/${post.category}`}>{post.categoryName}</Link><span aria-hidden="true">/</span></>}<span aria-current="page">{guide.name}</span>
+          </nav>
+        </div></div>
+        <nav className="btoc" aria-label="On this page"><div className="wrap">
+          <span>On this page</span>
+          {toc.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+        </div></nav>
 
         <section id="summary" className="isum"><div className="wrap">
           <div className="box">
@@ -122,10 +129,14 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
           <h2>{guide.cta[0]}</h2>
           <p className="sub">{guide.cta[1]}</p>
           <div className="ctas"><a className="btn" href="/free-audit/start">Get a free audit</a></div>
-          <p className="rel">More guides: {others.map((g, i) => <span key={g.slug}>{i > 0 ? ", " : ""}<Link href={`/guides/${g.slug}`}>{g.name}</Link></span>)}, or see <Link href="/services">what we do</Link>.</p>
+        </div></section>
+
+        <section id="more" className="bposts brel"><div className="wrap">
+          <div className="bhead"><h2>Keep reading</h2><Link className="bmore" href="/blog">All posts <span aria-hidden="true">&rarr;</span></Link></div>
+          <div className="bgrid">{related.map((p) => <PostCard key={p.slug} post={p} />)}</div>
         </div></section>
       </main>
-      <V7Footer note={`Version 7, guide ${guide.slug}`} />
+      <V7Footer note={`Version 7, blog post ${guide.slug}`} />
     </>
   );
 }

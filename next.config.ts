@@ -53,6 +53,8 @@ const nextConfig: NextConfig = {
       // The qualify quiz was retired on 10 December 2026: nobody has to qualify. Old links go to the free audit page.
       { source: "/qualify", destination: "/free-audit/start", permanent: false },
       { source: "/about-brian", destination: "/about", permanent: false },
+      // The guide pages were drafted under /guides and became blog posts before going live.
+      { source: "/guides/:slug", destination: "/blog/:slug", permanent: false },
       // The earlier design versions (v1 to v6, v8) and the mockups were removed on 25 November 2026;
       // old links go to the home page. Version 2 is matched page by page because the live site still
       // uses images under /public/v2.
