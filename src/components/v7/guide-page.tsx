@@ -24,11 +24,18 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
           </nav>
           <h1>{guide.h1}</h1>
           <p className="lede">{guide.lede}</p>
-          <p className="byline">By <Link href={`/about/${GUIDE_AUTHOR.id}`}>{GUIDE_AUTHOR.name}</Link>, {GUIDE_AUTHOR.role}. Updated {GUIDE_UPDATED_LABEL}.</p>
+          {!ai && (
+            <p className="byline">By <Link href={`/about/${GUIDE_AUTHOR.id}`}>{GUIDE_AUTHOR.name}</Link>, {GUIDE_AUTHOR.role}. Updated {GUIDE_UPDATED_LABEL}.</p>
+          )}
           <div className="ctas"><a className="btn" href="/free-audit/start">Get a free audit</a></div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {!ai && guide.banner && <img className="gbanner" src={`/guides/${guide.banner.src}`} alt={guide.banner.alt} width={guide.banner.width} height={guide.banner.height} />}
         </div></header>
+        {ai && (
+          <div className="gbyline"><div className="wrap">
+            <p className="byline">By <Link href={`/about/${GUIDE_AUTHOR.id}`}>{GUIDE_AUTHOR.name}</Link>, {GUIDE_AUTHOR.role}. Updated {GUIDE_UPDATED_LABEL}.</p>
+          </div></div>
+        )}
 
         <section id="summary" className="isum"><div className="wrap">
           <div className="box">

@@ -652,3 +652,9 @@
 .v7 .aihero.demo .side h3{color:#fff;margin:0 0 8px;font-size:clamp(1.3rem,2.4vw,1.9rem)}
 .v7 .aihero.demo .side p{margin:0;color:#dbe8ff}
 @media (min-width:860px){.v7 .aihero.demo{grid-template-columns:1.1fr 1fr}}
+.v7 .guidepage .gbyline{border-bottom:1px solid var(--line);background:var(--surface)}
+.v7 .guidepage .gbyline .byline{margin:0;padding:16px 0}
+@media (max-width:760px){
+  .v7.v7.v7 .guidepage > header.pagehead.ghero .lede{display:none}
+  .v7 .pagehead.ghero .ctas{margin-top:22px}
+}
