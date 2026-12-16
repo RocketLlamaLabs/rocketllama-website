@@ -668,22 +668,33 @@
 .v7.v7.v7 .guidepage > header.pagehead.ghero .in::before{display:none}
 
 /* Blog (/blog, /blog/category/<slug>, /blog/<slug>): the bar with categories and search, post cards, and the post page's extras. Markup in components/v7/blog.tsx, blog-list.tsx, blog-page.tsx and guide-page.tsx. */
-.v7 .blogbar{background:var(--deep);color:#fff;font-family:var(--sans)}
+.v7 .blogbar{background:#fff;color:var(--ink);font-family:var(--sans);border-bottom:1px solid var(--line)}
 .v7 .blogbar .bbin{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:10px}
 .v7 .bcats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;margin-inline:-4px;padding:2px 4px}
 .v7 .bcats::-webkit-scrollbar{display:none}
-.v7 .bcats a{flex:none;font-size:.9rem;font-weight:700;color:#cfdcf2;text-decoration:none;padding:7px 14px;border-radius:999px;border:1.5px solid transparent;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
-.v7 .bcats a:hover{color:#fff;border-color:rgba(255,255,255,.35)}
-.v7 .bcats a.on{background:var(--accent);color:#fff}
-.v7 .bsearch{flex:none;display:flex;align-items:center;gap:8px;width:min(280px,100%);background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.22);border-radius:999px;padding:0 14px;color:#cfdcf2;transition:background .15s,border-color .15s}
-.v7 .bsearch:focus-within{background:#fff;border-color:#2be1ff;color:var(--muted)}
-.v7 .bsearch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:600 .92rem var(--sans);color:#fff;padding:9px 0}
-.v7 .bsearch input::placeholder{color:#b9cdf0;opacity:1}
-.v7 .bsearch:focus-within input{color:var(--ink)}
-.v7 .bsearch:focus-within input::placeholder{color:var(--faint)}
+.v7 .bcats a{flex:none;font-size:.92rem;font-weight:700;color:var(--ink);text-decoration:none;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.v7 .bcats a:hover{border-color:var(--accent);color:var(--accent-ink)}
+.v7 .bcats a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.v7 .bsearch{flex:none;display:flex;align-items:center;gap:8px;width:min(280px,100%);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:0 14px;color:var(--muted);transition:border-color .15s,box-shadow .15s}
+.v7 .bsearch:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,110,255,.15)}
+.v7 .bsearch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:600 .92rem var(--sans);color:var(--ink);padding:9px 0}
+.v7 .bsearch input::placeholder{color:var(--muted);opacity:1}
 @media (max-width:760px){
   .v7 .blogbar .bbin{flex-direction:column-reverse;align-items:stretch}
   .v7 .bsearch{width:auto}
+}
+
+/* Blog banners are only as tall as their words: no full-screen minimum, no pushed-down headline, tight padding, a smaller headline. The four .v7 outrank the site-wide banner rules in components/v7/v7.css. */
+.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero{min-height:0;height:auto}
+.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero > .in{padding-block:clamp(26px,3vw,40px)}
+.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero > .in::after{content:none}
+.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero h1{margin:0;font-size:clamp(1.9rem,3.5vw,2.9rem);line-height:1.06}
+.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero .lede{margin-top:12px;font-size:clamp(1rem,1.35vw,1.12rem);line-height:1.5}
+.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero .ctas{margin-top:20px}
+.v7.v7.v7.v7 main.guidepage > header.pagehead.ghero .bchip{margin:0 0 12px}
+@media (max-width:760px){
+  .v7.v7.v7.v7 main.guidepage > header.pagehead.ghero > .in{padding-top:20px;padding-bottom:calc(60vw + 12px)}
+  .v7.v7.v7.v7 main.guidepage > header.pagehead.ghero .ctas{margin-top:16px}
 }
 
 .v7 .pagehead.ghero .bchip{margin:0 0 16px;font-family:var(--sans);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
@@ -695,7 +706,6 @@
 .v7 .pagehead.ghero .gherobg.c-whiteboard{object-position:30% 18%;transform:scaleX(-1)}
 .v7 .pagehead.ghero .gherobg.c-van{object-position:40% 30%;transform:scaleX(-1)}
 .v7 .pagehead.ghero .gherobg.c-neighborhood{object-position:60% 70%}
-@media (min-width:761px){.v7 .pagehead.bloghero .wrap.in{padding-bottom:clamp(44px,6vw,84px)}}
 @media (max-width:760px){
   .v7 .pagehead.ghero .gherobg.c-headset{object-position:88% 20%}
   .v7 .pagehead.ghero .gherobg.c-whiteboard{object-position:20% 15%;transform:none}
@@ -761,3 +771,19 @@
   .v7 .bgrid .bcard:nth-child(2) .bstat{animation-delay:-1.6s}.v7 .bgrid .bcard:nth-child(3) .bstat{animation-delay:-3.2s}
   @keyframes bpop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 }
+
+/* Author box at the foot of a post, and the author's posts on the person page (/about/<slug>#posts). */
+.v7 .bauthor{padding-block:clamp(36px,5vw,60px)}
+.v7 .bauthorbox{display:grid;gap:20px;align-items:center;background:var(--accent-soft);border:1px solid var(--mint-line);border-radius:22px;padding:clamp(22px,3.4vw,36px)}
+@media (min-width:700px){.v7 .bauthorbox{grid-template-columns:120px minmax(0,1fr);gap:32px}}
+.v7 .bauthorbox img{width:120px;height:120px;border-radius:50%;object-fit:cover;background:#fff;border:3px solid #fff;box-shadow:0 10px 26px rgba(2,28,80,.18)}
+.v7 .bauthorbox .kicker{margin:0 0 8px}
+.v7 .bauthorbox h2{margin:0;font-size:clamp(1.5rem,2.6vw,2rem);max-width:none}
+.v7 .bauthorbox h2 a{color:var(--ink);text-decoration:none}
+.v7 .bauthorbox h2 a:hover{color:var(--accent-ink)}
+.v7 .bauthorbox .brole{margin:6px 0 0;font-family:var(--sans);font-weight:700;color:var(--accent-ink)}
+.v7 .bauthorbox .bbio{margin:10px 0 0;color:var(--muted);max-width:70ch}
+.v7 .bauthorbox .blinks{display:flex;flex-wrap:wrap;gap:8px 24px;margin:16px 0 0;font-family:var(--sans);font-weight:800;font-size:.95rem}
+.v7 .bauthorbox .blinks a{color:var(--accent-ink);text-decoration:none}
+.v7 .bauthorbox .blinks a:hover{text-decoration:underline}
+.v7 .person .person-posts{scroll-margin-top:90px}

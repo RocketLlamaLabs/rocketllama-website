@@ -9,12 +9,12 @@ import { JsonLd, pageMeta, webPage } from "@/components/v7/page-seo";
 // DRAFT: the blog is awaiting approval, so these pages are marked noindex and
 // left out of the sitemap, like the posts. On approval, drop the flag here and
 // in guideMeta, and add /blog, the categories and the posts to src/app/sitemap.ts.
-const BLOG_TITLE = "Blog: Marketing Answers for Home Service Companies";
-const BLOG_DESCRIPTION = "Sourced, practical posts for owners of home service companies: AI search, missed calls, lead response, reviews and what the busiest companies do differently.";
+const BLOG_TITLE = "Blog: Straight Answers on Marketing, Search and AI";
+const BLOG_DESCRIPTION = "Sourced, practical posts for business owners: AI search, missed calls, lead response, reviews and what the busiest companies do differently.";
 
 export function blogMeta(category?: BlogCategory): Metadata {
   return category
-    ? pageMeta(`/blog/category/${category.slug}`, `${category.name}: Blog for Home Service Companies`, category.description, { noindex: true })
+    ? pageMeta(`/blog/category/${category.slug}`, `${category.name}: Rocket Llama Labs Blog`, category.description, { noindex: true })
     : pageMeta("/blog", BLOG_TITLE, BLOG_DESCRIPTION, { noindex: true });
 }
 

@@ -1,4 +1,4 @@
-import { type GuideDetail, GUIDES, GUIDE_PUBLISHED } from "@/components/v7/guides-data";
+import { type GuideDetail, GUIDES, GUIDE_AUTHOR, GUIDE_PUBLISHED } from "@/components/v7/guides-data";
 
 // The blog (/blog): its categories, and what each post adds on top of its
 // copy. A post's copy lives in guides-data.ts and is laid out by
@@ -12,10 +12,10 @@ import { type GuideDetail, GUIDES, GUIDE_PUBLISHED } from "@/components/v7/guide
 export type BlogCategory = { slug: string; name: string; description: string };
 
 export const BLOG_CATEGORIES: BlogCategory[] = [
-  { slug: "ai-search", name: "AI Search", description: "How homeowners use ChatGPT, Gemini and Google's AI answers to choose who to hire, and how a local company gets named." },
-  { slug: "marketing", name: "Marketing", description: "What works, what wastes money, and what to fix first in a home service company's marketing." },
+  { slug: "ai-search", name: "AI Search", description: "How people use ChatGPT, Gemini and Google's AI answers to choose who to hire, and how a business gets named." },
+  { slug: "marketing", name: "Marketing", description: "What works, what wastes money, and what to fix first in your marketing." },
   { slug: "operations", name: "Operations", description: "Calls, follow-up, reviews and tracking: the habits that turn marketing into booked jobs." },
-  { slug: "statistics", name: "Statistics", description: "Sourced numbers on calls, leads, reviews and search, with what each one means for a home service company." },
+  { slug: "statistics", name: "Statistics", description: "Sourced numbers on calls, leads, reviews and search, with what each one means for your business." },
 ];
 export const BLOG_CATEGORY_BY_SLUG: Record<string, BlogCategory> = Object.fromEntries(BLOG_CATEGORIES.map((c) => [c.slug, c]));
 
@@ -136,4 +136,9 @@ export function relatedPosts(slug: string, count = 3): BlogCard[] {
   const others = BLOG_POSTS.filter((p) => p.slug !== slug);
   const sorted = [...others.filter((p) => p.category === self?.category), ...others.filter((p) => p.category !== self?.category)];
   return sorted.slice(0, count).map(blogCard);
+}
+
+/** The posts a person wrote, newest first. `author` is the person's slug under /about. Every post so far carries the one byline in guides-data.ts. */
+export function postsByAuthor(author: string): BlogPost[] {
+  return author === GUIDE_AUTHOR.id ? BLOG_POSTS : [];
 }

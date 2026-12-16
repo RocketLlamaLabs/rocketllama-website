@@ -5,6 +5,8 @@
 // left out rather than guessed. The street address and ZIP stay off the site on
 // purpose. Phone and Facebook match the Meta business profile.
 
+import { postsByAuthor } from "@/components/v7/blog-data";
+
 export const SITE = "https://rocketllamalabs.com";
 
 export const ORG = {
@@ -124,16 +126,29 @@ export function AboutStructuredData() {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
 
-// Structured data for one person's page: the Person record plus breadcrumbs.
+// Structured data for one person's page: the Person record, breadcrumbs, and
+// the blog posts the person wrote (the same posts the page lists).
 export function PersonStructuredData({ slug }: { slug: string }) {
   const person = PEOPLE.find((p) => p["@id"].endsWith("#" + slug));
   if (!person) return null;
+  const posts = postsByAuthor(slug);
   const data = {
     "@context": "https://schema.org",
     "@graph": [
       ORG,
       person,
-      { "@type": "ProfilePage", "@id": `${SITE}/about/${slug}#webpage`, url: `${SITE}/about/${slug}`, mainEntity: { "@id": person["@id"] }, isPartOf: { "@type": "WebSite", url: SITE, name: "Rocket Llama Labs" } },
+      { "@type": "ProfilePage", "@id": `${SITE}/about/${slug}#webpage`, url: `${SITE}/about/${slug}`, mainEntity: { "@id": person["@id"] }, ...(posts.length ? { hasPart: { "@id": `${SITE}/about/${slug}#posts` } } : {}), isPartOf: { "@type": "WebSite", url: SITE, name: "Rocket Llama Labs" } },
+      ...(posts.length ? [{
+        "@type": "ItemList",
+        "@id": `${SITE}/about/${slug}#posts`,
+        name: `Blog posts by ${person.name}`,
+        numberOfItems: posts.length,
+        itemListElement: posts.map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: { "@type": "BlogPosting", "@id": `${SITE}/blog/${p.slug}#article`, headline: p.guide.title, url: `${SITE}/blog/${p.slug}`, datePublished: p.published, author: { "@id": person["@id"] } },
+        })),
+      }] : []),
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE },
         { "@type": "ListItem", position: 2, name: "About", item: `${SITE}/about` },

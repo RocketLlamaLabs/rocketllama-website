@@ -6,6 +6,7 @@ import { AiCharts, AiFlow, AiHeroBg, AiChat, AiTimeline, CountUp, LlamaPhotoBand
 import { type GuideDetail, GUIDE_AUTHOR, GUIDE_UPDATED_LABEL } from "@/components/v7/guides-data";
 import { BlogBar, CoverImg, PostCard } from "@/components/v7/blog";
 import { BLOG_POST_BY_SLUG, relatedPosts } from "@/components/v7/blog-data";
+import { TEAM } from "@/components/v7/team-data";
 
 // One blog post (/blog/marketing-mistakes, ...). Laid out like the service
 // pages (service-page.tsx): the blog bar, a photo banner, the author line and
@@ -17,6 +18,7 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
   const ai = guide.visuals === "ai";
   const post = BLOG_POST_BY_SLUG[guide.slug];
   const related = relatedPosts(guide.slug);
+  const author = TEAM.find((t) => t.slug === GUIDE_AUTHOR.id);
   const toc: [string, string][] = [
     ["summary", "The short answer"],
     ...(ai ? [["how-ai-picks", "How it works"] as [string, string]] : []),
@@ -124,6 +126,22 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
           <h2>Where the numbers come from</h2>
           <ul>{sources.map(([url, name]) => <li key={url}><a href={url} target="_blank" rel="noopener">{name}</a></li>)}</ul>
         </div></section>
+
+        {author && (
+          <section id="author" className="bauthor"><div className="wrap">
+            <div className="bauthorbox">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={author.photo} alt={author.alt} width={120} height={120} loading="lazy" />
+              <div>
+                <p className="kicker">Written by</p>
+                <h2><Link href={`/about/${author.slug}`}>{author.name}</Link></h2>
+                <p className="brole">{author.role}, Rocket Llama Labs</p>
+                <p className="bbio">{author.description}</p>
+                <p className="blinks"><Link href={`/about/${author.slug}`}>About {author.name.split(" ")[0]} <span aria-hidden="true">&rarr;</span></Link><Link href={`/about/${author.slug}#posts`}>All posts by {author.name.split(" ")[0]} <span aria-hidden="true">&rarr;</span></Link></p>
+              </div>
+            </div>
+          </div></section>
+        )}
 
         <section id="next" className="inext"><div className="wrap">
           <h2>{guide.cta[0]}</h2>

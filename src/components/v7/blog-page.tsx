@@ -20,8 +20,8 @@ export function BlogIndexPage({ category }: { category?: BlogCategory }) {
             <CoverImg cover={BLOG_COVER} className="gherobg" sizes="100vw" eager />
             <div className="wrap in">
               <p className="bchip"><span>{category ? "Blog category" : "The Rocket Llama Labs blog"}</span></p>
-              <h1>{category ? category.name : "Straight answers for home service owners"}</h1>
-              <p className="lede">{category ? category.description : "How to get found, get the call and get the job. Every number comes with its source, and every post ends with something you can do this week."}</p>
+              <h1>{category ? category.name : "Straight answers on marketing, search and AI"}</h1>
+              <p className="lede">{category ? category.description : "How to get found, get the call and win the customer. Every number comes with its source."}</p>
             </div>
           </header>
           <div className="gbyline"><div className="wrap">
@@ -35,7 +35,7 @@ export function BlogIndexPage({ category }: { category?: BlogCategory }) {
         </BlogList>
 
         <section id="next" className="inext"><div className="wrap">
-          <h2>See how your own company measures up</h2>
+          <h2>See how your own business measures up</h2>
           <p className="sub">The free audit checks your website, Google profile, reviews and how fast your leads get answered, and shows you what to fix first.</p>
           <div className="ctas"><a className="btn" href="/free-audit/start">Get a free audit</a></div>
         </div></section>
