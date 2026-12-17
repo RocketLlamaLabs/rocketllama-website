@@ -1038,3 +1038,9 @@
   .v7 .guidepage .phead .wrap{padding-block:20px 0;gap:14px}
   .v7 .phead-toc,.v7 .phead .crumbs .here,.v7 .phead-by .role{display:none}
 }
+
+/* Blog posts keep "The short answer" on phones (the site-wide phone layout hides #summary on Home and Services). */
+@media (max-width:700px){
+  .v7.v7.v7 main.guidepage > #summary{display:block;padding-top:20px;padding-bottom:28px}
+  .v7.v7.v7 main.guidepage > #summary .box{background:var(--accent-soft);border:1px solid var(--mint-line);border-radius:16px;padding:20px;gap:18px}
+}
