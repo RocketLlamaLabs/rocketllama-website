@@ -5,6 +5,7 @@ import { GuideStructuredData } from "@/components/v7/page-seo";
 import { AiCharts, AiFlow, AiHeroBg, AiChat, AiTimeline, CountUp, LlamaPhotoBand } from "@/components/v7/guide-visuals";
 import { type GuideDetail, GUIDE_AUTHOR, GUIDE_UPDATED_LABEL } from "@/components/v7/guides-data";
 import { BlogBar, CoverImg, PostCard } from "@/components/v7/blog";
+import { PostGraphics, StatPicture } from "@/components/v7/post-visuals";
 import { BLOG_POST_BY_SLUG, relatedPosts } from "@/components/v7/blog-data";
 import { TEAM } from "@/components/v7/team-data";
 
@@ -77,10 +78,12 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
           <p className="kicker">The numbers</p>
           <h2>{guide.statsHeading}</h2>
           {ai && <AiCharts />}
+          {!ai && <PostGraphics slug={guide.slug} />}
           <div className="gstats">
             {guide.stats.map((s) => (
               <div className="card" key={s.value + s.text}>
                 <p className="v"><CountUp value={s.value} /></p>
+                {!ai && <StatPicture stat={s} />}
                 <p className="t">{s.text}</p>
                 <p className="m">{s.meaning}</p>
                 <p className="src">Source: <a href={s.url} target="_blank" rel="noopener">{s.source}</a></p>

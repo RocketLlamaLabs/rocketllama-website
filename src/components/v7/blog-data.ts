@@ -34,7 +34,30 @@ const COVERS = {
 /** The banner photo on the blog's own pages. */
 export const BLOG_COVER: BlogCover = COVERS.headset;
 
+/** A subject a post covers, for its structured data. `main` marks what the post is about; the rest are mentions. */
+export type PostTopic = { name: string; sameAs?: string; main?: boolean };
+const W = "https://en.wikipedia.org/wiki/";
+const T = {
+  chatgpt: { name: "ChatGPT", sameAs: `${W}ChatGPT` },
+  gemini: { name: "Google Gemini", sameAs: `${W}Gemini_(chatbot)` },
+  perplexity: { name: "Perplexity AI", sameAs: `${W}Perplexity_AI` },
+  bing: { name: "Microsoft Bing", sameAs: `${W}Microsoft_Bing` },
+  geo: { name: "Generative engine optimization", sameAs: `${W}Generative_engine_optimization` },
+  localSeo: { name: "Local SEO", sameAs: `${W}Local_search_engine_optimisation` },
+  gbp: { name: "Google Business Profile", sameAs: `${W}Google_Business_Profile` },
+  schema: { name: "Structured data (Schema.org)", sameAs: `${W}Schema.org` },
+  reviews: { name: "Online reviews", sameAs: `${W}Review_site` },
+  leads: { name: "Lead generation", sameAs: `${W}Lead_generation` },
+  callTracking: { name: "Call tracking", sameAs: `${W}Call_tracking_software` },
+  crm: { name: "Customer relationship management", sameAs: `${W}Customer_relationship_management` },
+  localMarketing: { name: "Local business marketing" },
+  leadResponse: { name: "Lead response time" },
+} satisfies Record<string, PostTopic>;
+const main = (t: PostTopic): PostTopic => ({ ...t, main: true });
+
 type PostExtra = {
+  /** Subjects for the structured data: what the post is about, then what it mentions. */
+  topics: PostTopic[];
   category: string;
   /** ISO date. Posts are listed newest first, then in the order of this list. */
   published: string;
@@ -44,12 +67,12 @@ type PostExtra = {
 };
 
 const POSTS: Record<string, PostExtra> = {
-  "rank-in-ai-search": { category: "ai-search", published: GUIDE_PUBLISHED, cover: COVERS.aisearch, stat: ["45%", "of consumers ask AI who to hire"] },
-  "home-service-marketing-statistics": { category: "statistics", published: GUIDE_PUBLISHED, cover: COVERS.neighborhood, stat: ["97%", "read reviews for local businesses"] },
-  "marketing-mistakes": { category: "marketing", published: GUIDE_PUBLISHED, cover: COVERS.van, stat: ["27%", "of calls are never answered"] },
-  "what-top-companies-do": { category: "operations", published: GUIDE_PUBLISHED, cover: COVERS.whiteboard, stat: ["7x", "more likely to qualify a lead within the hour"] },
+  "rank-in-ai-search": { category: "ai-search", published: GUIDE_PUBLISHED, topics: [main(T.geo), main(T.localSeo), T.chatgpt, T.gemini, T.perplexity, T.bing, T.gbp, T.schema, T.reviews], cover: COVERS.aisearch, stat: ["45%", "of consumers ask AI who to hire"] },
+  "home-service-marketing-statistics": { category: "statistics", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), main(T.reviews), T.leadResponse, T.leads, T.chatgpt, T.gemini], cover: COVERS.neighborhood, stat: ["97%", "read reviews for local businesses"] },
+  "marketing-mistakes": { category: "marketing", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), main(T.leads), T.leadResponse, T.reviews, T.callTracking, T.gbp], cover: COVERS.van, stat: ["27%", "of calls are never answered"] },
+  "what-top-companies-do": { category: "operations", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), T.leadResponse, T.reviews, T.gbp, T.geo, T.callTracking, T.crm], cover: COVERS.whiteboard, stat: ["7x", "more likely to qualify a lead within the hour"] },
 };
-const DEFAULT_EXTRA: PostExtra = { category: "marketing", published: GUIDE_PUBLISHED, cover: COVERS.headset, stat: ["", ""] };
+const DEFAULT_EXTRA: PostExtra = { topics: [main(T.localMarketing)], category: "marketing", published: GUIDE_PUBLISHED, cover: COVERS.headset, stat: ["", ""] };
 
 export type BlogPost = PostExtra & {
   slug: string;
@@ -59,6 +82,7 @@ export type BlogPost = PostExtra & {
   dateLabel: string;
   /** Reading time in minutes, from the post's word count. */
   minutes: number;
+  words: number;
 };
 
 function words(g: GuideDetail): number {
@@ -92,6 +116,7 @@ export const BLOG_POSTS: BlogPost[] = GUIDES.map((guide) => {
     categoryName: BLOG_CATEGORY_BY_SLUG[extra.category]?.name ?? "Marketing",
     dateLabel: dateLabel(extra.published),
     minutes: Math.max(1, Math.round(words(guide) / 220)),
+    words: words(guide),
   };
 }).sort((a, b) => b.published.localeCompare(a.published) || rank(a.slug) - rank(b.slug));
 

@@ -4,7 +4,9 @@ import { type Industry, INDUSTRY_AUTHOR, INDUSTRY_PUBLISHED, INDUSTRY_UPDATED } 
 import { SERVICES_FAQ, SERVICES_SUMMARY } from "@/components/v7/services-extra";
 import { type ServiceDetail, SERVICE_PUBLISHED, SERVICE_UPDATED } from "@/components/v7/services-data";
 import { type GuideDetail, GUIDE_AUTHOR, GUIDE_UPDATED } from "@/components/v7/guides-data";
-import { BLOG_POST_BY_SLUG } from "@/components/v7/blog-data";
+import { BLOG_POST_BY_SLUG, type PostTopic } from "@/components/v7/blog-data";
+
+const topicThing = (t: PostTopic) => ({ "@type": "Thing", name: t.name, ...(t.sameAs ? { sameAs: t.sameAs } : {}) });
 
 // Metadata and structured data for the version 7 subpages. Search engines and
 // AI assistants read this; visitors never see it. Facts here also appear in
@@ -397,7 +399,14 @@ export function GuideStructuredData({ guide }: { guide: GuideDetail }) {
           datePublished: post?.published ?? GUIDE_UPDATED,
           dateModified: GUIDE_UPDATED,
           inLanguage: "en-US",
-          audience: { "@type": "BusinessAudience", audienceType: "Owners of home service companies" },
+          audience: { "@type": "BusinessAudience", audienceType: "Owners of local businesses" },
+          ...(post ? {
+            wordCount: post.words,
+            keywords: post.topics.map((t) => t.name).join(", "),
+            about: post.topics.filter((t) => t.main).map(topicThing),
+            mentions: post.topics.filter((t) => !t.main).map(topicThing),
+            thumbnailUrl: `${SITE}/v7/img/${post.cover.name}-1280.webp`,
+          } : {}),
           citation: [...new Map(guide.stats.map((s) => [s.url, s.source])).entries()].map(([u, name]) => ({ "@type": "CreativeWork", name, url: u })),
         },
         {
