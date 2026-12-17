@@ -805,3 +805,21 @@
 .v7 .bauthorbox .blinks a{color:var(--accent-ink);text-decoration:none}
 .v7 .bauthorbox .blinks a:hover{text-decoration:underline}
 .v7 .person .person-posts{scroll-margin-top:90px}
+
+/* Blog posts: room around the author line and breadcrumbs, and one even gap
+   on each side of the short answer box instead of two stacked section gaps. */
+.v7.v7 .guidepage .gbyline .wrap{gap:10px;padding-block:22px}
+.v7.v7.v7 main.guidepage > #summary{padding-block:clamp(32px,4vw,48px)}
+.v7.v7.v7 main.guidepage > #summary + section:not(.feature){padding-top:0}
+
+/* Blog posts: the llama photo bands sit in the page column as a card, so the
+   photo keeps one shape on every screen instead of cropping tighter as the
+   window widens. No slow zoom. */
+.v7 .guidepage .gband img{animation:none}
+@media (min-width:761px){
+  .v7 main.guidepage > .gband{width:min(1100px,calc(100% - 2 * clamp(16px,5vw,40px)));margin:clamp(32px,4vw,48px) auto 0;border-radius:20px}
+  .v7 main.guidepage > .gband .wrap{min-height:clamp(300px,36vw,420px);padding-inline:clamp(24px,4vw,56px)}
+  .v7.v7.v7 main.guidepage > section:has(+ .gband){padding-bottom:clamp(32px,4vw,48px)}
+  .v7.v7.v7 main.guidepage > section:not(.feature):has(+ .gband){padding-bottom:0}
+  .v7.v7.v7 main.guidepage > .gband + section{padding-top:clamp(32px,4vw,48px)}
+}
