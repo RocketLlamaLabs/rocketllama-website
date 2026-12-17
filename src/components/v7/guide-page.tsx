@@ -54,14 +54,16 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
         <BlogBar active="" />
         <div className="gbyline"><div className="wrap">
           <p className="byline">By <Link href={`/about/${GUIDE_AUTHOR.id}`}>{GUIDE_AUTHOR.name}</Link>, {GUIDE_AUTHOR.role}. Updated {GUIDE_UPDATED_LABEL}.{post && <span className="bread"> {post.minutes} min read.</span>}</p>
-          <nav className="crumbs" aria-label="Breadcrumb">
-            <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/blog">Blog</Link><span aria-hidden="true">/</span>{post && <><Link href={`/blog/category/${post.category}`}>{post.categoryName}</Link><span aria-hidden="true">/</span></>}<span aria-current="page">{guide.name}</span>
-          </nav>
         </div></div>
         <nav className="btoc" aria-label="On this page"><div className="wrap">
           <span>On this page</span>
           {toc.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
         </div></nav>
+        <div className="gcrumbs"><div className="wrap">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/blog">Blog</Link><span aria-hidden="true">/</span>{post && <><Link href={`/blog/category/${post.category}`}>{post.categoryName}</Link><span aria-hidden="true">/</span></>}<span aria-current="page">{guide.name}</span>
+          </nav>
+        </div></div>
 
         <section id="summary" className="isum"><div className="wrap">
           <div className="box">

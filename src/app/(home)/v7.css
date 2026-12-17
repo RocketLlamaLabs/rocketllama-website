@@ -984,3 +984,12 @@
   .v7 .pa-prose .wrap{display:grid;grid-template-columns:minmax(0,740px) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
   .v7 .pa-pull{display:block;margin:0;padding-left:24px;border-left:4px solid var(--accent);font-family:var(--sans);font-weight:900;font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.2;letter-spacing:-.03em;color:#022c6a}
 }
+
+/* Blog posts: the breadcrumb sits under the "On this page" bar, above the
+   short answer, away from the author line. */
+.v7 .guidepage .gcrumbs .wrap{padding-block:20px 0}
+.v7 .guidepage .gcrumbs .crumbs{margin:0;padding:0;font-family:var(--sans);font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:700;display:flex;flex-wrap:wrap;gap:4px 10px}
+.v7 .guidepage .gcrumbs .crumbs::before{display:none}
+.v7 .guidepage .gcrumbs .crumbs a{color:var(--accent-ink);text-decoration:none}
+.v7 .guidepage .gcrumbs .crumbs a:hover{text-decoration:underline}
+.v7.v7.v7 main.guidepage > .gcrumbs + #summary{padding-top:20px}
