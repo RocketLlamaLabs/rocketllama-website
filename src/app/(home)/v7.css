@@ -1010,3 +1010,31 @@
 .v7 .pa-next strong{font-weight:900;font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.2;letter-spacing:-.02em}
 .v7 .pa-next > span:not(.k):not(.go){font-family:var(--serif,inherit);color:var(--muted);line-height:1.5}
 .v7 .pa-next .go{font-weight:700;color:var(--accent-ink)}
+
+/* Blog posts: one header block under the blog bar. Author (with photo) on the
+   left, breadcrumb on the right, the page links beneath. No bands or rules. */
+.v7 .guidepage .phead .wrap{padding-block:28px 0;font-family:var(--sans)}
+.v7 .phead-top{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.v7 .phead-by{display:flex;align-items:center;gap:12px;min-width:0}
+.v7 .phead-by img{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover}
+.v7 .phead-by p{margin:0;display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.v7 .phead-by .who{font-size:.95rem;color:var(--ink);font-weight:600}
+.v7 .phead-by .who a{color:var(--accent-ink);font-weight:800;text-decoration:none}
+.v7 .phead-by .who a:hover{text-decoration:underline}
+.v7 .phead-by .when{font-size:.85rem;color:var(--muted)}
+.v7 .guidepage .phead .crumbs{margin:0;padding:0;font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:700;display:flex;flex-wrap:wrap;gap:4px 10px}
+.v7 .guidepage .phead .crumbs::before{display:none}
+.v7 .guidepage .phead .crumbs a{color:var(--accent-ink);text-decoration:none}
+.v7 .guidepage .phead .crumbs a:hover{text-decoration:underline}
+.v7 .phead-toc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.v7 .phead-toc span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-right:6px}
+.v7 .phead-toc a{font-size:.86rem;font-weight:700;color:var(--accent-ink);text-decoration:none;background:var(--accent-soft);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.v7 .phead-toc a:hover{background:var(--accent);color:#fff}
+.v7.v7.v7 main.guidepage > .phead + #summary{padding-top:28px}
+@media (max-width:700px){
+  .v7 .guidepage .phead .wrap{padding-block:20px 0}
+  .v7 .phead-toc span{flex-basis:100%;margin:0}
+  .v7 .phead-toc a{font-size:.8rem;padding:5px 11px}
+}
+.v7.v7.v7 .phead-by .who a{display:inline;min-width:0;min-height:0;padding:0;margin:0}
+.v7 .phead-by .who{display:block}
