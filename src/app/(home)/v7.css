@@ -993,3 +993,6 @@
 .v7 .guidepage .gcrumbs .crumbs a{color:var(--accent-ink);text-decoration:none}
 .v7 .guidepage .gcrumbs .crumbs a:hover{text-decoration:underline}
 .v7.v7.v7 main.guidepage > .gcrumbs + #summary{padding-top:20px}
+
+/* Two posts fill the row as two columns instead of leaving a third empty. */
+@media (min-width:1020px){.v7 .bgrid:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}}

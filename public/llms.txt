@@ -60,8 +60,6 @@ Longer guides with sourced statistics, a short answer at the top, and questions 
 - [Blog](https://rocketllamalabs.com/blog)
 - [How to Rank Your Local Business in AI Search](https://rocketllamalabs.com/blog/rank-in-ai-search): how ChatGPT, Gemini and Google's AI pick who to recommend, and twelve methods
 - [Marketing Mistakes to Avoid](https://rocketllamalabs.com/blog/marketing-mistakes): nine common mistakes and the fix for each
-- [What the Best-Run Companies Do Differently](https://rocketllamalabs.com/blog/what-top-companies-do): eight habits
-- [Marketing Statistics](https://rocketllamalabs.com/blog/home-service-marketing-statistics): eleven sourced numbers on calls, lead response, reviews and AI search
 
 ## Contact
 

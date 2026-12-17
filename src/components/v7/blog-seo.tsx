@@ -6,16 +6,15 @@ import { JsonLd, pageMeta, webPage } from "@/components/v7/page-seo";
 // Metadata and structured data for the blog's front page and category pages.
 // A post's own metadata is guideMeta and GuideStructuredData in page-seo.tsx.
 //
-// DRAFT: the blog is awaiting approval, so these pages are marked noindex and
-// left out of the sitemap, like the posts. On approval, drop the flag here and
-// in guideMeta, and add /blog, the categories and the posts to src/app/sitemap.ts.
+// A category with no live post yet is marked noindex and left out of the
+// sitemap; which posts are live is set in blog-data.ts.
 const BLOG_TITLE = "Blog: Straight Answers on Marketing, Search and AI";
 const BLOG_DESCRIPTION = "Sourced, practical posts for business owners: AI search, missed calls, lead response, reviews and what the busiest companies do differently.";
 
 export function blogMeta(category?: BlogCategory): Metadata {
   return category
-    ? pageMeta(`/blog/category/${category.slug}`, `${category.name}: Rocket Llama Labs Blog`, category.description, { noindex: true })
-    : pageMeta("/blog", BLOG_TITLE, BLOG_DESCRIPTION, { noindex: true });
+    ? pageMeta(`/blog/category/${category.slug}`, `${category.name}: Rocket Llama Labs Blog`, category.description, { noindex: !BLOG_POSTS.some((p) => p.category === category.slug) })
+    : pageMeta("/blog", BLOG_TITLE, BLOG_DESCRIPTION);
 }
 
 export function BlogStructuredData({ category }: { category?: BlogCategory }) {

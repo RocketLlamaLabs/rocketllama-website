@@ -6,8 +6,8 @@ import { type GuideDetail, GUIDES, GUIDE_AUTHOR, GUIDE_PUBLISHED } from "@/compo
 // published, and which photo and number its card shows.
 //
 // To add a post: add its copy to GUIDES in guides-data.ts, then an entry here
-// under the same slug. A post without an entry still appears, under
-// "Marketing" with the default photo.
+// under the same slug with `live: true` once it is approved. A post without
+// an entry, or with `live: false`, is hidden from every list and not indexed.
 
 export type BlogCategory = { slug: string; name: string; description: string };
 
@@ -56,6 +56,9 @@ const T = {
 const main = (t: PostTopic): PostTopic => ({ ...t, main: true });
 
 type PostExtra = {
+  /** Approved to be public. A post that is not live is left out of the blog's lists, the author page, the sitemap and
+   *  llms.txt, and its own page (still reachable by its address, for review) tells search engines not to index it. */
+  live: boolean;
   /** Subjects for the structured data: what the post is about, then what it mentions. */
   topics: PostTopic[];
   category: string;
@@ -67,12 +70,12 @@ type PostExtra = {
 };
 
 const POSTS: Record<string, PostExtra> = {
-  "rank-in-ai-search": { category: "ai-search", published: GUIDE_PUBLISHED, topics: [main(T.geo), main(T.localSeo), T.chatgpt, T.gemini, T.perplexity, T.bing, T.gbp, T.schema, T.reviews], cover: COVERS.aisearch, stat: ["45%", "of consumers ask AI who to hire"] },
-  "home-service-marketing-statistics": { category: "statistics", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), main(T.reviews), T.leadResponse, T.leads, T.chatgpt, T.gemini], cover: COVERS.neighborhood, stat: ["97%", "read reviews for local businesses"] },
-  "marketing-mistakes": { category: "marketing", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), main(T.leads), T.leadResponse, T.reviews, T.callTracking, T.gbp], cover: COVERS.van, stat: ["27%", "of calls are never answered"] },
-  "what-top-companies-do": { category: "operations", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), T.leadResponse, T.reviews, T.gbp, T.geo, T.callTracking, T.crm], cover: COVERS.whiteboard, stat: ["7x", "more likely to qualify a lead within the hour"] },
+  "rank-in-ai-search": { live: true, category: "ai-search", published: GUIDE_PUBLISHED, topics: [main(T.geo), main(T.localSeo), T.chatgpt, T.gemini, T.perplexity, T.bing, T.gbp, T.schema, T.reviews], cover: COVERS.aisearch, stat: ["45%", "of consumers ask AI who to hire"] },
+  "home-service-marketing-statistics": { live: false, category: "statistics", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), main(T.reviews), T.leadResponse, T.leads, T.chatgpt, T.gemini], cover: COVERS.neighborhood, stat: ["97%", "read reviews for local businesses"] },
+  "marketing-mistakes": { live: true, category: "marketing", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), main(T.leads), T.leadResponse, T.reviews, T.callTracking, T.gbp], cover: COVERS.van, stat: ["27%", "of calls are never answered"] },
+  "what-top-companies-do": { live: false, category: "operations", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), T.leadResponse, T.reviews, T.gbp, T.geo, T.callTracking, T.crm], cover: COVERS.whiteboard, stat: ["7x", "more likely to qualify a lead within the hour"] },
 };
-const DEFAULT_EXTRA: PostExtra = { topics: [main(T.localMarketing)], category: "marketing", published: GUIDE_PUBLISHED, cover: COVERS.headset, stat: ["", ""] };
+const DEFAULT_EXTRA: PostExtra = { live: false, topics: [main(T.localMarketing)], category: "marketing", published: GUIDE_PUBLISHED, cover: COVERS.headset, stat: ["", ""] };
 
 export type BlogPost = PostExtra & {
   slug: string;
@@ -107,7 +110,8 @@ function rank(slug: string): number {
   return i < 0 ? ORDER.length : i;
 }
 
-export const BLOG_POSTS: BlogPost[] = GUIDES.map((guide) => {
+/** Every post, live or not. Use BLOG_POSTS for anything a visitor or a search engine sees as a list. */
+export const ALL_BLOG_POSTS: BlogPost[] = GUIDES.map((guide) => {
   const extra = POSTS[guide.slug] ?? DEFAULT_EXTRA;
   return {
     ...extra,
@@ -120,7 +124,14 @@ export const BLOG_POSTS: BlogPost[] = GUIDES.map((guide) => {
   };
 }).sort((a, b) => b.published.localeCompare(a.published) || rank(a.slug) - rank(b.slug));
 
-export const BLOG_POST_BY_SLUG: Record<string, BlogPost> = Object.fromEntries(BLOG_POSTS.map((p) => [p.slug, p]));
+/** The posts that are public. */
+export const BLOG_POSTS: BlogPost[] = ALL_BLOG_POSTS.filter((p) => p.live);
+
+/** Looks up any post, live or not, so a post awaiting approval can still be opened by its address. */
+export const BLOG_POST_BY_SLUG: Record<string, BlogPost> = Object.fromEntries(ALL_BLOG_POSTS.map((p) => [p.slug, p]));
+
+/** The categories that have at least one live post: the ones the blog's navigation and the sitemap show. */
+export const LIVE_CATEGORIES: BlogCategory[] = BLOG_CATEGORIES.filter((c) => BLOG_POSTS.some((p) => p.category === c.slug));
 
 /** What a post's card needs, small enough to hand to the search box in the browser. */
 export type BlogCard = {

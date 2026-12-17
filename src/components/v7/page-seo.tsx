@@ -339,11 +339,10 @@ export function ServiceStructuredData({ svc }: { svc: ServiceDetail }) {
 // tag, description and share picture. The picture is what Facebook and
 // LinkedIn show when the page is linked in a post.
 //
-// DRAFT: the posts are mockups awaiting approval, so they are marked noindex
-// and left out of the sitemap. On approval, drop the noindex flag here and in
-// blog-seo.tsx, and add the blog and its posts to src/app/sitemap.ts.
+// A post that is not yet approved (`live` in blog-data.ts) is marked noindex
+// and left out of the sitemap.
 export function guideMeta(guide: GuideDetail): Metadata {
-  const meta = pageMeta(`/blog/${guide.slug}`, guide.title, guide.description, { noindex: true });
+  const meta = pageMeta(`/blog/${guide.slug}`, guide.title, guide.description, { noindex: !BLOG_POST_BY_SLUG[guide.slug]?.live });
   const image = { url: `${SITE}/guides/${guide.image}`, width: 1200, height: 630, alt: guide.imageAlt };
   return {
     ...meta,

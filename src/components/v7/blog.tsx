@@ -1,6 +1,6 @@
 import type { ChangeEventHandler, FormEventHandler } from "react";
 import Link from "next/link";
-import { type BlogCard, type BlogCover, BLOG_CATEGORIES } from "@/components/v7/blog-data";
+import { type BlogCard, type BlogCover, LIVE_CATEGORIES } from "@/components/v7/blog-data";
 
 // The pieces the blog pages share: the photo, the bar with the categories and
 // the search box, and a post's card. No state here, so the same pieces render
@@ -39,7 +39,7 @@ export function BlogBar({ active, query, onQuery, onSubmit }: {
   onQuery?: ChangeEventHandler<HTMLInputElement>;
   onSubmit?: FormEventHandler<HTMLFormElement>;
 }) {
-  const links: [string, string, string][] = [["all", "All posts", "/blog"], ...BLOG_CATEGORIES.map((c) => [c.slug, c.name, `/blog/category/${c.slug}`] as [string, string, string])];
+  const links: [string, string, string][] = [["all", "All posts", "/blog"], ...LIVE_CATEGORIES.map((c) => [c.slug, c.name, `/blog/category/${c.slug}`] as [string, string, string])];
   const current = links.find(([slug]) => slug === active)?.[1] ?? "Categories";
   return (
     <div className="blogbar"><div className="wrap bbin">
@@ -83,4 +83,10 @@ export function PostCard({ post, featured = false, heading = "h3" }: { post: Blo
       </div>
     </article>
   );
+}
+
+/** A grid of post cards. A single post is shown as one wide card, so it never sits alone beside empty columns. */
+export function PostGrid({ posts }: { posts: BlogCard[] }) {
+  if (posts.length === 1) return <PostCard post={posts[0]} featured />;
+  return <div className="bgrid">{posts.map((p) => <PostCard key={p.slug} post={p} />)}</div>;
 }

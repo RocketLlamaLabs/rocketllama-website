@@ -2,7 +2,7 @@
 
 import { type ReactNode, useEffect, useState } from "react";
 import Link from "next/link";
-import { BlogBar, PostCard } from "@/components/v7/blog";
+import { BlogBar, PostCard, PostGrid } from "@/components/v7/blog";
 import type { BlogCard } from "@/components/v7/blog-data";
 
 // The list of posts on /blog and on a category page, with the search box.
@@ -68,9 +68,7 @@ export function BlogList({ posts, active, title, children }: {
             {active !== "all" && <p><Link href={`/blog?q=${encodeURIComponent(query.trim())}`}>Search every category</Link></p>}
           </div>
         ) : (
-          <div className="bgrid">
-            {(showFeature ? rest : shown).map((p) => <PostCard key={p.slug} post={p} />)}
-          </div>
+          <PostGrid posts={showFeature ? rest : shown} />
         )}
       </div></section>
     </>

@@ -4,7 +4,7 @@ import { V7Footer } from "@/components/v7/footer";
 import { GuideStructuredData } from "@/components/v7/page-seo";
 import { AiCharts, AiFlow, AiHeroBg, AiChat, AiTimeline, CountUp, LlamaPhotoBand } from "@/components/v7/guide-visuals";
 import { type GuideDetail, GUIDE_AUTHOR, GUIDE_UPDATED_LABEL } from "@/components/v7/guides-data";
-import { BlogBar, CoverImg, PostCard } from "@/components/v7/blog";
+import { BlogBar, CoverImg, PostGrid } from "@/components/v7/blog";
 import { PostGraphics, StatPicture } from "@/components/v7/post-visuals";
 import { POST_ITEM_EXTRAS, POST_PROSE, type PostProse, splitFix } from "@/components/v7/post-extras";
 import { MissedCallCalculator, SelfCheck } from "@/components/v7/post-tools";
@@ -201,7 +201,7 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
 
         <section id="more" className="bposts brel"><div className="wrap">
           <div className="bhead"><h2>Keep reading</h2><Link className="bmore" href="/blog">All posts <span aria-hidden="true">&rarr;</span></Link></div>
-          <div className="bgrid">{related.map((p) => <PostCard key={p.slug} post={p} />)}</div>
+          <PostGrid posts={related} />
         </div></section>
       </main>
       <V7Footer note={`Version 7, blog post ${guide.slug}`} />
