@@ -29,6 +29,9 @@ const COVERS = {
   van: { key: "van", name: "band-van", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "A technician takes a phone call in the driver's seat of a work van" },
   neighborhood: { key: "neighborhood", name: "band-neighborhood", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "An Arizona neighborhood at sunset with mountains behind it" },
   aisearch: { key: "aisearch", name: "blog-ai-search", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "A llama in sunglasses sits at a laptop with one hoof on the keyboard and a magnifying glass beside it, while a man in sunglasses leans in with a coffee mug" },
+  mistakes: { key: "mistakes", name: "blog-mistakes", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "A man in sunglasses lunges across a desk for a ringing phone while a llama in sunglasses sits calmly beside it, sticky notes scattered on the desk" },
+  habits: { key: "habits", name: "blog-habits", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "A llama in sunglasses holds a clipboard with five ticked boxes in its mouth while a man in sunglasses gives a thumbs up" },
+  stats: { key: "stats", name: "blog-stats", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "A llama in sunglasses points a stick at a rising bar chart on a wall screen while a man in sunglasses looks on with a coffee mug" },
 } satisfies Record<string, BlogCover>;
 
 /** The banner photo on the blog's own pages. */
@@ -71,9 +74,9 @@ type PostExtra = {
 
 const POSTS: Record<string, PostExtra> = {
   "rank-in-ai-search": { live: true, category: "ai-search", published: GUIDE_PUBLISHED, topics: [main(T.geo), main(T.localSeo), T.chatgpt, T.gemini, T.perplexity, T.bing, T.gbp, T.schema, T.reviews], cover: COVERS.aisearch, stat: ["45%", "of consumers ask AI who to hire"] },
-  "home-service-marketing-statistics": { live: true, category: "statistics", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), main(T.reviews), T.leadResponse, T.leads, T.chatgpt, T.gemini], cover: COVERS.neighborhood, stat: ["97%", "read reviews for local businesses"] },
-  "marketing-mistakes": { live: true, category: "marketing", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), main(T.leads), T.leadResponse, T.reviews, T.callTracking, T.gbp], cover: COVERS.van, stat: ["27%", "of calls are never answered"] },
-  "what-top-companies-do": { live: true, category: "operations", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), T.leadResponse, T.reviews, T.gbp, T.geo, T.callTracking, T.crm], cover: COVERS.whiteboard, stat: ["7x", "more likely to qualify a lead within the hour"] },
+  "home-service-marketing-statistics": { live: true, category: "statistics", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), main(T.reviews), T.leadResponse, T.leads, T.chatgpt, T.gemini], cover: COVERS.stats, stat: ["97%", "read reviews for local businesses"] },
+  "marketing-mistakes": { live: true, category: "marketing", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), main(T.leads), T.leadResponse, T.reviews, T.callTracking, T.gbp], cover: COVERS.mistakes, stat: ["27%", "of calls are never answered"] },
+  "what-top-companies-do": { live: true, category: "operations", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), T.leadResponse, T.reviews, T.gbp, T.geo, T.callTracking, T.crm], cover: COVERS.habits, stat: ["7x", "more likely to qualify a lead within the hour"] },
 };
 const DEFAULT_EXTRA: PostExtra = { live: false, topics: [main(T.localMarketing)], category: "marketing", published: GUIDE_PUBLISHED, cover: COVERS.headset, stat: ["", ""] };
 
