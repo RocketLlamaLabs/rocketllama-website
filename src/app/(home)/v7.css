@@ -810,7 +810,7 @@
    on each side of the short answer box instead of two stacked section gaps. */
 .v7.v7 .guidepage .gbyline .wrap{gap:10px;padding-block:22px}
 .v7.v7.v7 main.guidepage > #summary{padding-block:clamp(32px,4vw,48px)}
-.v7.v7.v7 main.guidepage > #summary + section:not(.feature){padding-top:0}
+@media (min-width:701px){.v7.v7.v7 main.guidepage > #summary + section:not(.feature){padding-top:0}}
 
 /* Blog posts: the llama photo bands sit in the page column as a card, so the
    photo keeps one shape on every screen instead of cropping tighter as the
@@ -971,3 +971,16 @@
 .v7 .pt-check input{flex:none;width:20px;height:20px;accent-color:var(--accent)}
 .v7 .pt-score .v{color:#dbe8ff;font-size:1rem;line-height:1.45}
 .v7 .pt-score .btn{align-self:flex-start;margin-top:6px}
+
+/* Prose passages in blog posts: one comfortable reading column. */
+.v7 .pa-prose .pa-col{max-width:740px}
+.v7 .pa-prose .pa-col > p:not(.kicker){font-size:clamp(1.08rem,1.5vw,1.2rem);line-height:1.7;color:var(--ink);margin:0 0 1.1em}
+.v7 .pa-prose .pa-col > p:last-child{margin-bottom:0}
+.v7 .pa-prose h2{margin-bottom:.7em}
+@media (min-width:701px){.v7.v7.v7 main.guidepage > #summary + .pa-prose{padding-top:0}}
+.v7.v7.v7 main.guidepage > .pa-prose + section:not(.feature):not(.pa-prose){padding-top:0}
+.v7 .pa-pull{display:none}
+@media (min-width:1020px){
+  .v7 .pa-prose .wrap{display:grid;grid-template-columns:minmax(0,740px) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+  .v7 .pa-pull{display:block;margin:0;padding-left:24px;border-left:4px solid var(--accent);font-family:var(--sans);font-weight:900;font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.2;letter-spacing:-.03em;color:#022c6a}
+}

@@ -6,7 +6,7 @@ import { AiCharts, AiFlow, AiHeroBg, AiChat, AiTimeline, CountUp, LlamaPhotoBand
 import { type GuideDetail, GUIDE_AUTHOR, GUIDE_UPDATED_LABEL } from "@/components/v7/guides-data";
 import { BlogBar, CoverImg, PostCard } from "@/components/v7/blog";
 import { PostGraphics, StatPicture } from "@/components/v7/post-visuals";
-import { POST_ITEM_EXTRAS, splitFix } from "@/components/v7/post-extras";
+import { POST_ITEM_EXTRAS, POST_PROSE, type PostProse, splitFix } from "@/components/v7/post-extras";
 import { MissedCallCalculator, SelfCheck } from "@/components/v7/post-tools";
 import { BLOG_POST_BY_SLUG, relatedPosts } from "@/components/v7/blog-data";
 import { TEAM } from "@/components/v7/team-data";
@@ -27,8 +27,10 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
   // the graphic and the text already carry those numbers.
   const extras = POST_ITEM_EXTRAS[guide.slug];
   const article = !ai && !!extras && guide.items.every(([, , copy]) => splitFix(copy));
+  const prose = ai ? undefined : POST_PROSE[guide.slug];
   const toc: [string, string][] = [
     ["summary", "The short answer"],
+    ...(prose ? [["why", prose.opening.kicker] as [string, string]] : []),
     ...(ai ? [["how-ai-picks", "How it works"] as [string, string]] : []),
     ["numbers", "The numbers"],
     ["list", guide.itemsKicker],
@@ -71,6 +73,8 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
             <ul>{guide.facts.map((f) => <li key={f}>{f}</li>)}</ul>
           </div>
         </div></section>
+
+        {prose && <Prose id="why" prose={prose.opening} />}
 
         {ai && (
           <section id="how-ai-picks"><div className="wrap">
@@ -130,6 +134,8 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
             </div>
           )}
         </div></section>
+
+        {prose && <Prose id="start" prose={prose.closing} />}
 
         {article && (
           <section id="tools"><div className="wrap">
@@ -198,5 +204,18 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
       </main>
       <V7Footer note={`Version 7, blog post ${guide.slug}`} />
     </>
+  );
+}
+
+function Prose({ id, prose }: { id: string; prose: PostProse }) {
+  return (
+    <section id={id} className="pa-prose"><div className="wrap">
+      <div className="pa-col">
+        <p className="kicker">{prose.kicker}</p>
+        <h2>{prose.heading}</h2>
+        {prose.paragraphs.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
+      </div>
+      <p className="pa-pull" aria-hidden="true">{prose.pull}</p>
+    </div></section>
   );
 }
