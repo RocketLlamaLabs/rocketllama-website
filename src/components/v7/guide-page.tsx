@@ -38,7 +38,7 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
       <p className="src">Source: <a href={s.url} target="_blank" rel="noopener">{s.source}</a></p>
     </div>
   );
-  const prose = ai ? undefined : POST_PROSE[guide.slug];
+  const prose = POST_PROSE[guide.slug];
   const toc: [string, string][] = [
     ["summary", "The short answer"],
     ...(prose ? [["why", prose.opening.kicker] as [string, string]] : []),
