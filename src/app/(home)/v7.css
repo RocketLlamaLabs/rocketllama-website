@@ -996,3 +996,41 @@
 
 /* Two posts fill the row as two columns instead of leaving a third empty. */
 @media (min-width:1020px){.v7 .bgrid:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}}
+
+/* Article posts: number cards grouped under sub-headings (statistics post). */
+.v7 .pa-group{margin-top:clamp(32px,4vw,48px)}
+.v7 .pa-group h3{font-family:var(--sans);font-weight:900;font-size:clamp(1.35rem,2.4vw,1.7rem);letter-spacing:-.02em;color:var(--ink);margin:0 0 8px}
+.v7 .pa-group .pa-intro{max-width:740px;color:var(--muted);margin:0}
+.v7 .pa-group .pv-fig{margin-top:22px}
+.v7 .pa-group .gstats{margin-top:16px}
+@media (min-width:1020px){.v7 .pa-group .gstats.n4{grid-template-columns:repeat(4,1fr)}.v7 .pa-group .gstats.n1{grid-template-columns:1fr 2fr}}
+.v7 .pa-next{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(22px,3vw,34px);border-radius:20px;background:var(--accent-soft);border:1px solid var(--mint-line);text-decoration:none;color:var(--ink);font-family:var(--sans);transition:border-color .2s}
+.v7 .pa-next:hover{border-color:var(--accent)}
+.v7 .pa-next .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--accent-ink)}
+.v7 .pa-next strong{font-weight:900;font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.2;letter-spacing:-.02em}
+.v7 .pa-next > span:not(.k):not(.go){font-family:var(--serif,inherit);color:var(--muted);line-height:1.5}
+.v7 .pa-next .go{font-weight:700;color:var(--accent-ink)}
+
+/* Blog posts: one header block under the blog bar, everything on the left
+   edge: breadcrumb, author (photo with name and date), then the page links.
+   No bands or rules. Phones: no page links, short breadcrumb, no role. */
+.v7 .guidepage .phead .wrap{padding-block:28px 0;font-family:var(--sans);display:grid;gap:18px}
+.v7 .guidepage .phead .crumbs{margin:0;padding:0;font-size:11px;line-height:1.4;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:700;display:flex;flex-wrap:wrap;gap:4px 10px}
+.v7 .guidepage .phead .crumbs::before{display:none}
+.v7.v7.v7 .guidepage .phead .crumbs a{color:var(--accent-ink);text-decoration:none;display:inline;min-width:0;min-height:0;padding:0}
+.v7 .guidepage .phead .crumbs a:hover{text-decoration:underline}
+.v7 .phead-by{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;column-gap:14px}
+.v7 .phead-by img{display:block;width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 30%;border:1px solid var(--line);background:#fff}
+.v7 .phead-by p{margin:0;display:grid;gap:3px}
+.v7.v7.v7 .phead-by .who{display:block;min-width:0;min-height:0;padding:0;margin:0;font-size:1rem;line-height:1.2;font-weight:800;color:var(--ink);text-decoration:none}
+.v7.v7.v7 .phead-by .who:hover{color:var(--accent-ink)}
+.v7 .phead-by .when{font-size:.86rem;line-height:1.3;color:var(--muted)}
+.v7 .phead-toc{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.v7 .phead-toc span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-right:6px}
+.v7.v7.v7 .phead-toc a{font-size:.86rem;line-height:1.2;font-weight:700;color:var(--accent-ink);text-decoration:none;background:var(--accent-soft);border-radius:999px;padding:7px 14px;white-space:nowrap;min-height:0}
+.v7.v7.v7 .phead-toc a:hover{background:var(--accent);color:#fff}
+.v7.v7.v7 main.guidepage > .phead + #summary{padding-top:28px}
+@media (max-width:700px){
+  .v7 .guidepage .phead .wrap{padding-block:20px 0;gap:14px}
+  .v7 .phead-toc,.v7 .phead .crumbs .here,.v7 .phead-by .role{display:none}
+}
