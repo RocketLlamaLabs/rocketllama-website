@@ -64,18 +64,16 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
         </div></header>
         <BlogBar active="" />
         <div className="phead"><div className="wrap">
-          <div className="phead-top">
-            <div className="phead-by">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              {author && <img src={author.photo} alt="" width={44} height={44} />}
-              <p>
-                <span className="who"><Link href={`/about/${GUIDE_AUTHOR.id}`}>{GUIDE_AUTHOR.name}</Link>, {GUIDE_AUTHOR.role}</span>
-                <span className="when">Updated {GUIDE_UPDATED_LABEL}{post && <> · {post.minutes} min read</>}</span>
-              </p>
-            </div>
-            <nav className="crumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/blog">Blog</Link><span aria-hidden="true">/</span>{post && <><Link href={`/blog/category/${post.category}`}>{post.categoryName}</Link><span aria-hidden="true">/</span></>}<span aria-current="page">{guide.name}</span>
-            </nav>
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/blog">Blog</Link>{post && <><span aria-hidden="true">/</span><Link href={`/blog/category/${post.category}`}>{post.categoryName}</Link></>}<span className="here" aria-hidden="true">/</span><span className="here" aria-current="page">{guide.name}</span>
+          </nav>
+          <div className="phead-by">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {author && <img src={author.photo} alt="" width={48} height={48} />}
+            <p>
+              <Link className="who" href={`/about/${GUIDE_AUTHOR.id}`}>{GUIDE_AUTHOR.name}</Link>
+              <span className="when"><span className="role">{GUIDE_AUTHOR.role} · </span>Updated {GUIDE_UPDATED_LABEL}{post && <> · {post.minutes} min read</>}</span>
+            </p>
           </div>
           <nav className="phead-toc" aria-label="On this page">
             <span>On this page</span>
