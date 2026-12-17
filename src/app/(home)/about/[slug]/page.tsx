@@ -7,6 +7,9 @@ import { Nav } from "@/components/v7/about-mockups";
 import { TEAM } from "@/components/v7/team-data";
 import { pageMeta } from "@/components/v7/page-seo";
 import { PersonStructuredData } from "@/components/v7/about-seo";
+import Link from "next/link";
+import { PostCard } from "@/components/v7/blog";
+import { blogCard, postsByAuthor } from "@/components/v7/blog-data";
 
 // One page per person on the team, written by scripts/make-v3.py.
 export function generateStaticParams() {
@@ -24,6 +27,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const p = TEAM.find((t) => t.slug === slug);
   if (!p) notFound();
+  const posts = postsByAuthor(p.slug);
   return (
     <>
       <Nav />
@@ -72,6 +76,12 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             </div>
           </div></section>
         ) : null}
+        {posts.length > 0 && (
+          <section className="bposts person-posts" id="posts"><div className="wrap">
+            <div className="bhead"><h2>Posts by {p.name.split(" ")[0]}</h2><Link className="bmore" href="/blog">The blog <span aria-hidden="true">&rarr;</span></Link></div>
+            <div className="bgrid">{posts.map((post) => <PostCard key={post.slug} post={blogCard(post)} />)}</div>
+          </div></section>
+        )}
       </main>
       <V7Footer note={`Version 7, ${p.name}`} />
     </>

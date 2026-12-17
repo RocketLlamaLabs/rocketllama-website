@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BLOG_POSTS, LIVE_CATEGORIES } from "@/components/v7/blog-data";
 import { INDUSTRIES } from "@/components/v7/industries-data";
 import { SERVICE_PAGES } from "@/components/v7/services-data";
 
@@ -16,6 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site}/about/brian-greenberg`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${site}/about/branson-cobb`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${site}/about/madison-schantz`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${site}/blog`, changeFrequency: "weekly", priority: 0.7 },
+    ...LIVE_CATEGORIES.map((c) => ({ url: `${site}/blog/category/${c.slug}`, changeFrequency: "weekly" as const, priority: 0.5 })),
+    ...BLOG_POSTS.map((p) => ({ url: `${site}/blog/${p.slug}`, lastModified: p.published, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${site}/book`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${site}/report`, changeFrequency: "monthly", priority: 0.4 },
     { url: `${site}/privacy`, changeFrequency: "yearly", priority: 0.2 },
