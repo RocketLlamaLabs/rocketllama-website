@@ -34,7 +34,7 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
       <main className={`svcpage guidepage${ai ? " ai" : ""}`}>
         <GuideStructuredData guide={guide} />
 
-        <header className="pagehead ghero" id="top">{ai || !post ? <AiHeroBg /> : <CoverImg cover={post.cover} className="gherobg" sizes="100vw" eager />}<div className="wrap in">
+        <header className="pagehead ghero" id="top">{!post ? <AiHeroBg /> : <CoverImg cover={post.cover} className="gherobg" sizes="100vw" eager />}<div className="wrap in">
           {post && <p className="bchip"><Link href={`/blog/category/${post.category}`}>{post.categoryName}</Link></p>}
           <h1>{guide.h1}</h1>
           <p className="lede">{guide.lede}</p>

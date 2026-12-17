@@ -28,6 +28,7 @@ const COVERS = {
   whiteboard: { key: "whiteboard", name: "evolve-llama", sizes: [1280], width: 1280, height: 960, alt: "A man in sunglasses draws a plan on a whiteboard while a llama in sunglasses looks on" },
   van: { key: "van", name: "band-van", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "A technician takes a phone call in the driver's seat of a work van" },
   neighborhood: { key: "neighborhood", name: "band-neighborhood", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "An Arizona neighborhood at sunset with mountains behind it" },
+  aisearch: { key: "aisearch", name: "blog-ai-search", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "A llama in sunglasses sits at a laptop with one hoof on the keyboard and a magnifying glass beside it, while a man in sunglasses leans in with a coffee mug" },
 } satisfies Record<string, BlogCover>;
 
 /** The banner photo on the blog's own pages. */
@@ -43,7 +44,7 @@ type PostExtra = {
 };
 
 const POSTS: Record<string, PostExtra> = {
-  "rank-in-ai-search": { category: "ai-search", published: GUIDE_PUBLISHED, cover: COVERS.desk, stat: ["45%", "of consumers ask AI who to hire"] },
+  "rank-in-ai-search": { category: "ai-search", published: GUIDE_PUBLISHED, cover: COVERS.aisearch, stat: ["45%", "of consumers ask AI who to hire"] },
   "home-service-marketing-statistics": { category: "statistics", published: GUIDE_PUBLISHED, cover: COVERS.neighborhood, stat: ["97%", "read reviews for local businesses"] },
   "marketing-mistakes": { category: "marketing", published: GUIDE_PUBLISHED, cover: COVERS.van, stat: ["27%", "of calls are never answered"] },
   "what-top-companies-do": { category: "operations", published: GUIDE_PUBLISHED, cover: COVERS.whiteboard, stat: ["7x", "more likely to qualify a lead within the hour"] },
