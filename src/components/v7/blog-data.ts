@@ -71,9 +71,9 @@ type PostExtra = {
 
 const POSTS: Record<string, PostExtra> = {
   "rank-in-ai-search": { live: true, category: "ai-search", published: GUIDE_PUBLISHED, topics: [main(T.geo), main(T.localSeo), T.chatgpt, T.gemini, T.perplexity, T.bing, T.gbp, T.schema, T.reviews], cover: COVERS.aisearch, stat: ["45%", "of consumers ask AI who to hire"] },
-  "home-service-marketing-statistics": { live: false, category: "statistics", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), main(T.reviews), T.leadResponse, T.leads, T.chatgpt, T.gemini], cover: COVERS.neighborhood, stat: ["97%", "read reviews for local businesses"] },
+  "home-service-marketing-statistics": { live: true, category: "statistics", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), main(T.reviews), T.leadResponse, T.leads, T.chatgpt, T.gemini], cover: COVERS.neighborhood, stat: ["97%", "read reviews for local businesses"] },
   "marketing-mistakes": { live: true, category: "marketing", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), main(T.leads), T.leadResponse, T.reviews, T.callTracking, T.gbp], cover: COVERS.van, stat: ["27%", "of calls are never answered"] },
-  "what-top-companies-do": { live: false, category: "operations", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), T.leadResponse, T.reviews, T.gbp, T.geo, T.callTracking, T.crm], cover: COVERS.whiteboard, stat: ["7x", "more likely to qualify a lead within the hour"] },
+  "what-top-companies-do": { live: true, category: "operations", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), T.leadResponse, T.reviews, T.gbp, T.geo, T.callTracking, T.crm], cover: COVERS.whiteboard, stat: ["7x", "more likely to qualify a lead within the hour"] },
 };
 const DEFAULT_EXTRA: PostExtra = { live: false, topics: [main(T.localMarketing)], category: "marketing", published: GUIDE_PUBLISHED, cover: COVERS.headset, stat: ["", ""] };
 
