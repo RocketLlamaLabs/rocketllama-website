@@ -97,6 +97,28 @@ export function splitFix(copy: string): [problem: string, fix: string] | null {
 export type PostProse = { kicker: string; heading: string; paragraphs: string[]; pull: string };
 
 export const POST_PROSE: Record<string, { opening: PostProse; closing: PostProse }> = {
+  "rank-in-ai-search": {
+    opening: {
+      kicker: "Why it matters",
+      heading: "The list of ten became a list of three",
+      pull: "Everyone else was simply not mentioned.",
+      paragraphs: [
+        "For twenty years, getting found meant getting onto the first page of Google. A customer typed what they needed, saw ten links and a map, and picked from the list. Being fifth was not ideal, but fifth still got calls.",
+        "An AI assistant does not hand over a list. Ask ChatGPT or Gemini who to call about a leaking water heater and it names two or three companies, says a sentence about each, and stops. In one study of more than 350,000 business locations, ChatGPT recommended about 1.2% of them. Everyone else was simply not mentioned.",
+        "This is no longer a niche habit. 45% of consumers now use AI tools for local business recommendations, up from 6% a year earlier. Those customers arrive having already been told who to call.",
+        "The encouraging part is what the assistant reads to make its choice. Most of it is material you control: your own website, your Google profile and your reviews. The twelve methods below are about making that material clear enough to be quoted.",
+      ],
+    },
+    closing: {
+      kicker: "Where to start",
+      heading: "Start with what the assistant reads first",
+      pull: "If you are not named, look at who is.",
+      paragraphs: [
+        "Twelve methods is a long list. If you do only one thing this month, make your website say plainly what you do and where you do it, with a page for each service and each city. In tests of local searches, most of the sources ChatGPT showed were the businesses' own websites, so that is where clarity pays first.",
+        "Then ask an assistant the question your customers ask, and read the answer the way a customer would. If you are not named, look at who is. What the assistant says about them is usually a fair summary of what your own pages and reviews are missing.",
+      ],
+    },
+  },
   "marketing-mistakes": {
     opening: {
       kicker: "Why it matters",
