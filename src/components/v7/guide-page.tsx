@@ -6,6 +6,8 @@ import { AiCharts, AiFlow, AiHeroBg, AiChat, AiTimeline, CountUp, LlamaPhotoBand
 import { type GuideDetail, GUIDE_AUTHOR, GUIDE_UPDATED_LABEL } from "@/components/v7/guides-data";
 import { BlogBar, CoverImg, PostCard } from "@/components/v7/blog";
 import { PostGraphics, StatPicture } from "@/components/v7/post-visuals";
+import { POST_ITEM_EXTRAS, splitFix } from "@/components/v7/post-extras";
+import { MissedCallCalculator, SelfCheck } from "@/components/v7/post-tools";
 import { BLOG_POST_BY_SLUG, relatedPosts } from "@/components/v7/blog-data";
 import { TEAM } from "@/components/v7/team-data";
 
@@ -20,12 +22,18 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
   const post = BLOG_POST_BY_SLUG[guide.slug];
   const related = relatedPosts(guide.slug);
   const author = TEAM.find((t) => t.slug === GUIDE_AUTHOR.id);
+  // Posts with "check yours" notes read as an article: one column, the fix
+  // in its own box, then the tools. Their number cards are left out because
+  // the graphic and the text already carry those numbers.
+  const extras = POST_ITEM_EXTRAS[guide.slug];
+  const article = !ai && !!extras && guide.items.every(([, , copy]) => splitFix(copy));
   const toc: [string, string][] = [
     ["summary", "The short answer"],
     ...(ai ? [["how-ai-picks", "How it works"] as [string, string]] : []),
     ["numbers", "The numbers"],
     ["list", guide.itemsKicker],
     ...(guide.extra ?? []).map((x) => [x.id, x.kicker] as [string, string]),
+    ...(article ? [["tools", "Work it out"] as [string, string]] : []),
     ["faq", "Questions"],
     ["sources", "Sources"],
   ];
@@ -79,7 +87,7 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
           <h2>{guide.statsHeading}</h2>
           {ai && <AiCharts />}
           {!ai && <PostGraphics slug={guide.slug} />}
-          <div className="gstats">
+          {!article && <div className="gstats">
             {guide.stats.map((s) => (
               <div className="card" key={s.value + s.text}>
                 <p className="v"><CountUp value={s.value} /></p>
@@ -89,7 +97,7 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
                 <p className="src">Source: <a href={s.url} target="_blank" rel="noopener">{s.source}</a></p>
               </div>
             ))}
-          </div>
+          </div>}
         </div></section>
 
         {ai && <LlamaPhotoBand scene="whiteboard" heading="The llama mapped it out." line="Twelve steps, in the order we would do them." />}
@@ -97,10 +105,42 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
         <section id="list" className={ai ? undefined : "feature"}><div className="wrap">
           <p className="kicker">{guide.itemsKicker}</p>
           <h2>{guide.itemsHeading}</h2>
-          <div className="svc">
-            {guide.items.map(([k, h, p]) => <div className="card" key={k}><span className="k">{k}</span><h3>{h}</h3><p>{p}</p></div>)}
-          </div>
+          {article ? (
+            <ol className="pa-list">
+              {guide.items.map(([k, h, p], i) => {
+                const [problem, fix] = splitFix(p) ?? [p, ""];
+                const x = extras[i];
+                return (
+                  <li className="pa-item" key={k} id={`item-${i + 1}`}>
+                    <span className="pa-n" aria-hidden="true">{i + 1}</span>
+                    <div>
+                      <h3>{h}</h3>
+                      <p>{problem}</p>
+                      <div className="pa-fix"><strong>The fix</strong><p>{fix}</p></div>
+                      {x && <p className="pa-check"><strong>Check yours in two minutes.</strong> {x.check}</p>}
+                      {x && <p className="pa-more"><Link href={x.href}>{x.link} <span aria-hidden="true">→</span></Link></p>}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          ) : (
+            <div className="svc">
+              {guide.items.map(([k, h, p]) => <div className="card" key={k}><span className="k">{k}</span><h3>{h}</h3><p>{p}</p></div>)}
+            </div>
+          )}
         </div></section>
+
+        {article && (
+          <section id="tools"><div className="wrap">
+            <p className="kicker">Work it out</p>
+            <h2>What are missed calls costing you?</h2>
+            <p className="sub">Put in your own numbers. The first mistake is usually the most expensive one.</p>
+            <MissedCallCalculator />
+            <h2 className="pt-h2">How many of the {guide.items.length} are you making?</h2>
+            <SelfCheck items={guide.items.map(([, h]) => h)} />
+          </div></section>
+        )}
 
         {ai && <LlamaPhotoBand scene="headset" heading="An assistant names two or three companies." line="Be one of them, and be the one that picks up." />}
 

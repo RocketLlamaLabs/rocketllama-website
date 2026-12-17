@@ -925,3 +925,49 @@
   .v7 .pv-body .pv-line i{transform:scaleX(0);transition:transform 1.4s ease}
   .v7 .pv-body.on .pv-line i{transform:none}
 }
+
+/* ---- Blog posts as articles: one readable column per item (pa-), the
+   calculator and self-check (pt-), and modest, even section gaps. ---- */
+.v7.v7.v7 main.guidepage > section{padding-block:clamp(40px,5vw,64px)}
+.v7 .pa-list{list-style:none;margin:38px 0 0;padding:0;display:grid;gap:16px}
+@media (min-width:1000px){.v7 .pa-list{grid-template-columns:1fr 1fr}.v7 .pa-item > div{display:flex;flex-direction:column}.v7 .pa-item .pa-more{margin-top:auto;padding-top:12px}}
+.v7 .pa-item{display:grid;grid-template-columns:48px 1fr;gap:18px;padding:clamp(18px,2.6vw,28px);background:#fff;border:1px solid var(--line);border-radius:18px;scroll-margin-top:140px}
+.v7 .pa-n{width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--sans);font-weight:900;font-size:1.3rem}
+.v7 .pa-item h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;margin:8px 0 10px;font-size:clamp(1.25rem,2.2vw,1.55rem);line-height:1.2}
+.v7 .pa-item p{margin:0;color:var(--muted)}
+.v7 .pa-fix{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--accent-soft);border-left:4px solid var(--accent)}
+.v7 .pa-fix strong{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:4px}
+.v7 .pa-fix p{color:var(--ink);font-weight:600}
+.v7 .pa-item .pa-check{margin-top:14px;font-size:.96rem}
+.v7 .pa-check strong{color:var(--ink)}
+.v7 .pa-item .pa-more{margin-top:12px;font-family:var(--sans);font-size:.9rem;font-weight:700}
+.v7 .pa-more a{color:var(--accent-ink);text-decoration:none}
+.v7 .pa-more a:hover{text-decoration:underline}
+@media (max-width:560px){.v7 .pa-item{grid-template-columns:1fr;gap:6px}.v7 .pa-n{width:38px;height:38px;font-size:1.05rem}}
+
+.v7 .pt-calc,.v7 .pt-check{margin-top:32px;display:grid;gap:16px;font-family:var(--sans)}
+@media (min-width:860px){.v7 .pt-calc,.v7 .pt-check{grid-template-columns:1.25fr 1fr;align-items:stretch}}
+.v7 .pt-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:clamp(18px,2.6vw,28px);border:1px solid var(--line);border-radius:18px;background:#fff}
+@media (max-width:480px){.v7 .pt-fields{grid-template-columns:1fr}}
+.v7 .pt-field{display:grid;gap:6px;align-content:start}
+.v7 .pt-field .l{font-weight:800;color:var(--ink);font-size:.95rem}
+.v7 .pt-field .in{display:flex;align-items:center;gap:6px;border:1px solid #c9d6ea;border-radius:10px;padding:0 12px;background:#fff}
+.v7 .pt-field .in:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,110,255,.18)}
+.v7 .pt-field input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-weight:800;font-size:1.15rem;color:var(--ink);padding:10px 0}
+.v7 .pt-field .in i{font-style:normal;font-weight:800;color:var(--muted)}
+.v7 .pt-field .h{font-size:.78rem;color:var(--faint)}
+.v7 .pt-out,.v7 .pt-score{padding:clamp(18px,2.6vw,28px);border-radius:18px;background:linear-gradient(135deg,#022c6a,#0a4fc0);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.v7 .pt-out p,.v7 .pt-score p{margin:0}
+.v7 .pt-out .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#2be1ff}
+.v7 .pt-out .big,.v7 .pt-score .big{font-weight:900;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1;letter-spacing:-.04em;color:#fff}
+.v7 .pt-out .big span,.v7 .pt-score .big span{font-size:1.1rem;letter-spacing:0;font-weight:700;color:#b9cdf0}
+.v7 .pt-out ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;font-size:.95rem;color:#dbe8ff}
+.v7 .pt-out b{color:#fff}
+.v7 .pt-out .n,.v7 .pt-score .n{font-size:.8rem;color:#b9cdf0}
+.v7 .pt-h2{margin-top:clamp(40px,5vw,64px)}
+.v7 .pt-check ul{list-style:none;margin:0;padding:clamp(10px,1.6vw,16px);border:1px solid var(--line);border-radius:18px;background:#fff;display:grid}
+.v7 .pt-check label{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;cursor:pointer;font-weight:700;color:var(--ink)}
+.v7 .pt-check label:hover{background:var(--accent-soft)}
+.v7 .pt-check input{flex:none;width:20px;height:20px;accent-color:var(--accent)}
+.v7 .pt-score .v{color:#dbe8ff;font-size:1rem;line-height:1.45}
+.v7 .pt-score .btn{align-self:flex-start;margin-top:6px}
