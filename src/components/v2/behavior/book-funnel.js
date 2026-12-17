@@ -133,6 +133,8 @@ export function mountBookFunnel() {
       first_name:nm[0], last_name:nm.slice(1).join(' '), email:$('q_email').value.trim(), phone:$('q_mobile').value,
       comments:[co?'Company: '+co:'',url?'Website: '+url:''].filter(Boolean).join('. '),
       slot:iso, timezone:VZ, lead_source:root.dataset.source||'Rocket Llama Labs website', sms_consent:$('q_consent').checked };
+    // The campaign link this visitor arrived through, if any (src/components/v7/campaign-tags.tsx), so the CRM can trace the booking to it.
+    try{ var cg=JSON.parse(localStorage.getItem('rll_campaign')); if(cg&&cg.tags&&Date.now()-cg.at<cg.keep) body.utm=cg.tags }catch{}
     var chk=checkResult(); if(chk){ body.comments+=(body.comments?'\n\n':'')+chk.lines.join('\n'); body.quiz_answers=chk.fields }
     fetch(CRM+'/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
     }).then(function(r){ return r.json().catch(function(){return {}}).then(function(d){return {status:r.status,d:d||{}}}) }).then(function(res){
