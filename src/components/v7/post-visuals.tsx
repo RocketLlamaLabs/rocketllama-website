@@ -136,7 +136,7 @@ const CLOCK: [string, string, string, number][] = [
 ];
 
 /** Statistics: how long a web lead waits, on one line. */
-function ResponseClock() {
+export function ResponseClock() {
   return (
     <Figure kicker="Speed" title="How long a new lead waits for an answer" source="Source: Harvard Business Review, The Short Life of Online Sales Leads, 2011. A test of 2,241 US companies.">
       <div className="pv-clock">
@@ -159,7 +159,7 @@ const CHECKS: [string, string][] = [
 ];
 
 /** Statistics: a sample listing with the four things a buyer checks on it. */
-function ProfileCheck() {
+export function ProfileCheck() {
   return (
     <Figure kicker="Reviews" title="What a buyer checks before calling" source="Source: BrightLocal, Local Consumer Review Survey 2026. The listing is an example, not a real company.">
       <div className="pv-profile">
@@ -183,6 +183,5 @@ function ProfileCheck() {
 export function PostGraphics({ slug }: { slug: string }) {
   if (slug === "marketing-mistakes") return <LeakGraphic />;
   if (slug === "what-top-companies-do") return <Scorecard />;
-  if (slug === "home-service-marketing-statistics") return <div className="pv-pair"><ResponseClock /><ProfileCheck /></div>;
   return null;
 }

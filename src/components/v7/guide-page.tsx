@@ -5,8 +5,8 @@ import { GuideStructuredData } from "@/components/v7/page-seo";
 import { AiCharts, AiFlow, AiHeroBg, AiChat, AiTimeline, CountUp, LlamaPhotoBand } from "@/components/v7/guide-visuals";
 import { type GuideDetail, GUIDE_AUTHOR, GUIDE_UPDATED_LABEL } from "@/components/v7/guides-data";
 import { BlogBar, CoverImg, PostGrid } from "@/components/v7/blog";
-import { PostGraphics, StatPicture } from "@/components/v7/post-visuals";
-import { POST_ITEM_EXTRAS, POST_PROSE, type PostProse, splitFix } from "@/components/v7/post-extras";
+import { PostGraphics, ProfileCheck, ResponseClock, StatPicture } from "@/components/v7/post-visuals";
+import { POST_ITEM_EXTRAS, POST_LAYOUT, POST_PROSE, type PostProse, splitFix } from "@/components/v7/post-extras";
 import { MissedCallCalculator, SelfCheck } from "@/components/v7/post-tools";
 import { BLOG_POST_BY_SLUG, relatedPosts } from "@/components/v7/blog-data";
 import { TEAM } from "@/components/v7/team-data";
@@ -26,7 +26,18 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
   // in its own box, then the tools. Their number cards are left out because
   // the graphic and the text already carry those numbers.
   const extras = POST_ITEM_EXTRAS[guide.slug];
-  const article = !ai && !!extras && guide.items.every(([, , copy]) => splitFix(copy));
+  const layout = POST_LAYOUT[guide.slug];
+  const article = !ai && !!extras && !!layout && guide.items.every(([, , copy], i) => splitFix(copy) || extras[i]?.how);
+  const tools = article && (layout.calculator || layout.selfCheck);
+  const statCard = (s: (typeof guide.stats)[number]) => (
+    <div className="card" key={s.value + s.text}>
+      <p className="v"><CountUp value={s.value} /></p>
+      {!ai && <StatPicture stat={s} />}
+      <p className="t">{s.text}</p>
+      <p className="m">{s.meaning}</p>
+      <p className="src">Source: <a href={s.url} target="_blank" rel="noopener">{s.source}</a></p>
+    </div>
+  );
   const prose = ai ? undefined : POST_PROSE[guide.slug];
   const toc: [string, string][] = [
     ["summary", "The short answer"],
@@ -35,7 +46,7 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
     ["numbers", "The numbers"],
     ["list", guide.itemsKicker],
     ...(guide.extra ?? []).map((x) => [x.id, x.kicker] as [string, string]),
-    ...(article ? [["tools", "Work it out"] as [string, string]] : []),
+    ...(tools ? [["tools", layout.calculator ? "Work it out" : "Check yourself"] as [string, string]] : []),
     ["faq", "Questions"],
     ["sources", "Sources"],
   ];
@@ -93,17 +104,22 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
           <h2>{guide.statsHeading}</h2>
           {ai && <AiCharts />}
           {!ai && <PostGraphics slug={guide.slug} />}
-          {!article && <div className="gstats">
-            {guide.stats.map((s) => (
-              <div className="card" key={s.value + s.text}>
-                <p className="v"><CountUp value={s.value} /></p>
-                {!ai && <StatPicture stat={s} />}
-                <p className="t">{s.text}</p>
-                <p className="m">{s.meaning}</p>
-                <p className="src">Source: <a href={s.url} target="_blank" rel="noopener">{s.source}</a></p>
+          {!article && <div className="gstats">{guide.stats.map(statCard)}</div>}
+          {article && layout.groups?.map((g) => {
+            const cards = guide.stats.filter((s) => g.values.includes(s.value));
+            return (
+              <div className="pa-group" key={g.heading}>
+                <h3>{g.heading}</h3>
+                <p className="pa-intro">{g.intro}</p>
+                {g.graphic === "clock" && <ResponseClock />}
+                {g.graphic === "listing" && <ProfileCheck />}
+                <div className={`gstats n${cards.length}`}>
+                  {cards.map(statCard)}
+                  {g.next && <Link className="pa-next" href={g.next.href}><span className="k">Read next</span><strong>{g.next.title}</strong><span>{g.next.text}</span><span className="go">Read the post <span aria-hidden="true">→</span></span></Link>}
+                </div>
               </div>
-            ))}
-          </div>}
+            );
+          })}
         </div></section>
 
         {ai && <LlamaPhotoBand scene="whiteboard" heading="The llama mapped it out." line="Twelve steps, in the order we would do them." />}
@@ -114,15 +130,15 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
           {article ? (
             <ol className="pa-list">
               {guide.items.map(([k, h, p], i) => {
-                const [problem, fix] = splitFix(p) ?? [p, ""];
                 const x = extras[i];
+                const [problem, fix] = splitFix(p) ?? [p, x?.how ?? ""];
                 return (
                   <li className="pa-item" key={k} id={`item-${i + 1}`}>
                     <span className="pa-n" aria-hidden="true">{i + 1}</span>
                     <div>
                       <h3>{h}</h3>
                       <p>{problem}</p>
-                      <div className="pa-fix"><strong>The fix</strong><p>{fix}</p></div>
+                      <div className="pa-fix"><strong>{layout.box}</strong><p>{fix}</p></div>
                       {x && <p className="pa-check"><strong>Check yours in two minutes.</strong> {x.check}</p>}
                       {x && <p className="pa-more"><Link href={x.href}>{x.link} <span aria-hidden="true">→</span></Link></p>}
                     </div>
@@ -139,14 +155,22 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
 
         {prose && <Prose id="start" prose={prose.closing} />}
 
-        {article && (
+        {tools && (
           <section id="tools"><div className="wrap">
-            <p className="kicker">Work it out</p>
-            <h2>What are missed calls costing you?</h2>
-            <p className="sub">Put in your own numbers. The first mistake is usually the most expensive one.</p>
-            <MissedCallCalculator />
-            <h2 className="pt-h2">How many of the {guide.items.length} are you making?</h2>
-            <SelfCheck items={guide.items.map(([, h]) => h)} />
+            <p className="kicker">{layout.calculator ? "Work it out" : "Check yourself"}</p>
+            {layout.calculator && (
+              <>
+                <h2>What are missed calls costing you?</h2>
+                <p className="sub">Put in your own numbers. The first mistake is usually the most expensive one.</p>
+                <MissedCallCalculator />
+              </>
+            )}
+            {layout.selfCheck && (
+              <>
+                <h2 className={layout.calculator ? "pt-h2" : undefined}>{layout.selfCheck.heading}</h2>
+                <SelfCheck items={guide.items.map(([, h]) => h)} verdicts={layout.selfCheck.verdicts} />
+              </>
+            )}
           </div></section>
         )}
 

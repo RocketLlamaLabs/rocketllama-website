@@ -53,18 +53,11 @@ export function MissedCallCalculator() {
   );
 }
 
-const VERDICTS: [max: number, text: string][] = [
-  [0, "Tick any that sound like your company. Nobody sees this but you."],
-  [2, "You are ahead of most companies. Fix these and there is little left leaking."],
-  [5, "Typical, and fixable. Start with the phone and the reply time. They pay back fastest."],
-  [99, "Most of your marketing budget is leaking before anyone quotes a job. The good news is that these are the cheapest fixes there are."],
-];
-
-/** Tick the mistakes you make, get a count and where to start. */
-export function SelfCheck({ items }: { items: string[] }) {
+/** Tick the items that apply, get a count and a line of advice. `verdicts` are [highest count, advice], lowest first. */
+export function SelfCheck({ items, verdicts }: { items: string[]; verdicts: [number, string][] }) {
   const [on, setOn] = useState<boolean[]>(() => items.map(() => false));
   const count = on.filter(Boolean).length;
-  const verdict = VERDICTS.find(([max]) => count <= max)?.[1] ?? "";
+  const verdict = verdicts.find(([max]) => count <= max)?.[1] ?? "";
   return (
     <div className="pt-check">
       <ul>
