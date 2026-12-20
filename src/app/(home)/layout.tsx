@@ -5,6 +5,7 @@ import "@/components/v7/v7.css";
 import { Analytics } from "@vercel/analytics/next";
 import { Motion } from "@/components/v7/motion";
 import { MetaPixel } from "@/components/v7/meta-pixel";
+import { GoogleTag } from "@/components/v7/google-tag";
 import { CampaignTags } from "@/components/v7/campaign-tags";
 
 // The version 7 sample keeps the mockup's two typefaces: Libre Franklin for
@@ -36,6 +37,7 @@ export default function V7Layout({ children }: LayoutProps<"/">) {
     >
       <Motion />
       <MetaPixel />
+      <GoogleTag />
       <CampaignTags />
       {/* Vercel Web Analytics: cookieless visitor, page and referrer counts for
           the public site. It only reports from the production deployment. */}
