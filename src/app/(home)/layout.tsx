@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Libre_Franklin, Source_Serif_4 } from "next/font/google";
 import "./v7.css";
 import "@/components/v7/v7.css";
+import { Analytics } from "@vercel/analytics/next";
 import { Motion } from "@/components/v7/motion";
 import { MetaPixel } from "@/components/v7/meta-pixel";
 import { CampaignTags } from "@/components/v7/campaign-tags";
@@ -36,6 +37,9 @@ export default function V7Layout({ children }: LayoutProps<"/">) {
       <Motion />
       <MetaPixel />
       <CampaignTags />
+      {/* Vercel Web Analytics: cookieless visitor, page and referrer counts for
+          the public site. It only reports from the production deployment. */}
+      <Analytics />
       {children}
     </div>
   );
