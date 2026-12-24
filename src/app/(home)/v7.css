@@ -1044,3 +1044,21 @@
   .v7.v7.v7 main.guidepage > #summary{display:block;padding-top:20px;padding-bottom:28px}
   .v7.v7.v7 main.guidepage > #summary .box{background:var(--accent-soft);border:1px solid var(--mint-line);border-radius:16px;padding:20px;gap:18px}
 }
+
+/* Cost-per-lead bars (Local Services Ads post). */
+.v7 .pv-costs{display:grid;gap:10px}
+.v7 .pv-cost{display:grid;grid-template-columns:minmax(120px,170px) 1fr 64px;align-items:center;gap:12px;font-size:.92rem}
+.v7 .pv-cost .l{font-weight:700;color:#fff}
+.v7 .pv-cost .trk{display:block;height:14px;border-radius:7px;background:rgba(255,255,255,.14);overflow:hidden}
+.v7 .pv-cost .trk i{display:block;height:100%;border-radius:7px;background:#2be1ff}
+.v7 .pv-cost .d{font-weight:800;color:#fff;text-align:right;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:no-preference){
+  .v7 .pv-body .pv-cost .trk i{transform:scaleX(0);transform-origin:left;transition:transform .8s ease}
+  .v7 .pv-body.on .pv-cost .trk i{transform:none}
+}
+@media (max-width:560px){
+  .v7 .pv-cost{grid-template-columns:1fr 64px;gap:4px 10px}
+  .v7 .pv-cost .trk{grid-column:1 / -1;grid-row:2}
+}
+.v7 .pagehead.ghero .gherobg.c-lsa,.v7 .pagehead.ghero .gherobg.c-budget,.v7 .pagehead.ghero .gherobg.c-leads{object-position:100% 22%}
+.v7 .bcard .bph img.c-lsa,.v7 .bcard .bph img.c-budget,.v7 .bcard .bph img.c-leads{object-position:85% 25%}

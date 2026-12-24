@@ -180,7 +180,31 @@ export function ProfileCheck() {
 }
 
 /** The larger graphics for a post, shown above its number cards. */
+const LSA_COSTS: [trade: string, dollars: number][] = [
+  ["Landscaping", 25.2], ["Pressure washing", 26.33], ["Painting", 30.46], ["Electrical", 35.7], ["General contracting", 50.17],
+  ["Plumbing", 56.9], ["Roofing", 65.8], ["HVAC", 76.45], ["Damage restoration", 194],
+];
+
+/** Local Services Ads: what a lead cost by trade in one lead company's campaigns. */
+function LeadCostGraphic() {
+  const top = Math.max(...LSA_COSTS.map(([, d]) => d));
+  return (
+    <Figure kicker="The picture" title="What a Local Services Ads lead cost, by trade" source="Source: 99 Calls, its own campaigns for US contractors, January to March 2026. Averages, not Google's prices.">
+      <div className="pv-costs">
+        {LSA_COSTS.map(([trade, dollars], n) => (
+          <div className="pv-cost" key={trade}>
+            <span className="l">{trade}</span>
+            <span className="trk" aria-hidden="true"><i style={{ width: `${Math.max(3, (dollars / top) * 100)}%`, transitionDelay: `${n * 60}ms` }} /></span>
+            <span className="d">${dollars.toFixed(2)}</span>
+          </div>
+        ))}
+      </div>
+    </Figure>
+  );
+}
+
 export function PostGraphics({ slug }: { slug: string }) {
+  if (slug === "local-services-ads-cost") return <LeadCostGraphic />;
   if (slug === "marketing-mistakes") return <LeakGraphic />;
   if (slug === "what-top-companies-do") return <Scorecard />;
   return null;
