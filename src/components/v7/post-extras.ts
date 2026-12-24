@@ -5,6 +5,8 @@
 // has no such half, the item's `how` text here. A post without an entry keeps
 // the plain card grid.
 
+import { JAN_2027_ITEM_EXTRAS, JAN_2027_LAYOUT, JAN_2027_PROSE } from "@/components/v7/posts-2027-01";
+
 export type ItemExtra = { check: string; href: string; link: string; how?: string };
 
 /** How an article post is laid out. Only the mistakes post has the calculator. */
@@ -19,6 +21,7 @@ export type PostLayout = {
 };
 
 export const POST_LAYOUT: Record<string, PostLayout> = {
+  ...JAN_2027_LAYOUT,
   "marketing-mistakes": {
     box: "The fix",
     calculator: true,
@@ -55,6 +58,7 @@ export const POST_LAYOUT: Record<string, PostLayout> = {
 };
 
 export const POST_ITEM_EXTRAS: Record<string, ItemExtra[]> = {
+  ...JAN_2027_ITEM_EXTRAS,
   "marketing-mistakes": [
     { check: "Call your own number at 7 PM tonight and again on Saturday morning. Count the rings before anything answers.", href: "/services/ai-receptionist", link: "AI receptionist and call tracking" },
     { check: "Fill in your own website form from a personal email address. Time how long the first reply takes.", href: "/services/crm", link: "CRM with automatic follow-up" },
@@ -97,6 +101,7 @@ export function splitFix(copy: string): [problem: string, fix: string] | null {
 export type PostProse = { kicker: string; heading: string; paragraphs: string[]; pull: string };
 
 export const POST_PROSE: Record<string, { opening: PostProse; closing: PostProse }> = {
+  ...JAN_2027_PROSE,
   "rank-in-ai-search": {
     opening: {
       kicker: "Why it matters",

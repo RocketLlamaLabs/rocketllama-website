@@ -3,7 +3,7 @@ import { V7Nav } from "@/components/v7/nav";
 import { V7Footer } from "@/components/v7/footer";
 import { GuideStructuredData } from "@/components/v7/page-seo";
 import { AiCharts, AiFlow, AiHeroBg, AiChat, AiTimeline, CountUp, LlamaPhotoBand } from "@/components/v7/guide-visuals";
-import { type GuideDetail, GUIDE_AUTHOR, GUIDE_UPDATED_LABEL } from "@/components/v7/guides-data";
+import { type GuideDetail, GUIDE_AUTHOR, GUIDE_UPDATED, GUIDE_UPDATED_LABEL } from "@/components/v7/guides-data";
 import { BlogBar, CoverImg, PostGrid } from "@/components/v7/blog";
 import { PostGraphics, ProfileCheck, ResponseClock, StatPicture } from "@/components/v7/post-visuals";
 import { POST_ITEM_EXTRAS, POST_LAYOUT, POST_PROSE, type PostProse, splitFix } from "@/components/v7/post-extras";
@@ -72,7 +72,7 @@ export function GuidePage({ guide }: { guide: GuideDetail }) {
             {author && <img src={author.photo} alt="" width={48} height={48} />}
             <p>
               <Link className="who" href={`/about/${GUIDE_AUTHOR.id}`}>{GUIDE_AUTHOR.name}</Link>
-              <span className="when"><span className="role">{GUIDE_AUTHOR.role} · </span>Updated {GUIDE_UPDATED_LABEL}{post && <> · {post.minutes} min read</>}</span>
+              <span className="when"><span className="role">{GUIDE_AUTHOR.role} · </span>{post && post.published > GUIDE_UPDATED ? post.dateLabel : `Updated ${GUIDE_UPDATED_LABEL}`}{post && <> · {post.minutes} min read</>}</span>
             </p>
           </div>
           <nav className="phead-toc" aria-label="On this page">

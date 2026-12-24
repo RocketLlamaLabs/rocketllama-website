@@ -396,7 +396,7 @@ export function GuideStructuredData({ guide }: { guide: GuideDetail }) {
           author: { "@id": authorId },
           publisher: { "@id": `${SITE}/#organization` },
           datePublished: post?.published ?? GUIDE_UPDATED,
-          dateModified: GUIDE_UPDATED,
+          dateModified: post && post.published > GUIDE_UPDATED ? post.published : GUIDE_UPDATED,
           inLanguage: "en-US",
           audience: { "@type": "BusinessAudience", audienceType: "Owners of local businesses" },
           ...(post ? {

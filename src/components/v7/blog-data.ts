@@ -32,6 +32,9 @@ const COVERS = {
   mistakes: { key: "mistakes", name: "blog-mistakes", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "A man in sunglasses lunges across a desk for a ringing phone while a llama in sunglasses sits calmly beside it, sticky notes scattered on the desk" },
   habits: { key: "habits", name: "blog-habits", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "A llama in sunglasses holds a clipboard with five ticked boxes in its mouth while a man in sunglasses gives a thumbs up" },
   stats: { key: "stats", name: "blog-stats", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "A llama in sunglasses points a stick at a rising bar chart on a wall screen while a man in sunglasses looks on with a coffee mug" },
+  lsa: { key: "lsa", name: "blog-lsa", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "A llama in sunglasses holds a blank price tag in its mouth while a man in sunglasses takes a phone call" },
+  budget: { key: "budget", name: "blog-budget", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "A llama in sunglasses sits beside a glass jar of coins and a calculator while a man in sunglasses writes in a notebook" },
+  leads: { key: "leads", name: "blog-leads", sizes: [800, 1280, 1920], width: 1920, height: 1080, alt: "A llama in sunglasses sits beside a tall stack of paper slips while a man in sunglasses holds one up and reads it" },
 } satisfies Record<string, BlogCover>;
 
 /** The banner photo on the blog's own pages. */
@@ -54,6 +57,11 @@ const T = {
   callTracking: { name: "Call tracking", sameAs: `${W}Call_tracking_software` },
   crm: { name: "Customer relationship management", sameAs: `${W}Customer_relationship_management` },
   localMarketing: { name: "Local business marketing" },
+  lsa: { name: "Google Local Services Ads" },
+  googleAds: { name: "Google Ads", sameAs: `${W}Google_Ads` },
+  budget: { name: "Marketing budget" },
+  angi: { name: "Angi", sameAs: `${W}Angi_(company)` },
+  thumbtack: { name: "Thumbtack", sameAs: `${W}Thumbtack_(website)` },
   leadResponse: { name: "Lead response time" },
 } satisfies Record<string, PostTopic>;
 const main = (t: PostTopic): PostTopic => ({ ...t, main: true });
@@ -77,7 +85,12 @@ const POSTS: Record<string, PostExtra> = {
   "home-service-marketing-statistics": { live: true, category: "statistics", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), main(T.reviews), T.leadResponse, T.leads, T.chatgpt, T.gemini], cover: COVERS.stats, stat: ["97%", "read reviews for local businesses"] },
   "marketing-mistakes": { live: true, category: "marketing", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), main(T.leads), T.leadResponse, T.reviews, T.callTracking, T.gbp], cover: COVERS.mistakes, stat: ["27%", "of calls are never answered"] },
   "what-top-companies-do": { live: true, category: "operations", published: GUIDE_PUBLISHED, topics: [main(T.localMarketing), T.leadResponse, T.reviews, T.gbp, T.geo, T.callTracking, T.crm], cover: COVERS.habits, stat: ["7x", "more likely to qualify a lead within the hour"] },
+  // January 2027, first week. Hidden until each one is approved.
+  "local-services-ads-cost": { live: false, category: "marketing", published: "2027-01-04", topics: [main(T.lsa), T.googleAds, T.leads, T.reviews, T.leadResponse, T.gbp], cover: COVERS.lsa, stat: ["$57", "average plumbing lead from Local Services Ads in one 2026 data set"] },
+  "marketing-budget": { live: false, category: "marketing", published: "2027-01-06", topics: [main(T.budget), main(T.localMarketing), T.leads, T.callTracking, T.crm], cover: COVERS.budget, stat: ["7.7%", "of revenue goes to marketing at large companies"] },
+  "angi-thumbtack-leads": { live: false, category: "marketing", published: "2027-01-08", topics: [main(T.leads), T.angi, T.thumbtack, T.leadResponse, T.crm, T.gbp], cover: COVERS.leads, stat: ["7x", "more likely to qualify a lead you answer within the hour"] },
 };
+
 const DEFAULT_EXTRA: PostExtra = { live: false, topics: [main(T.localMarketing)], category: "marketing", published: GUIDE_PUBLISHED, cover: COVERS.headset, stat: ["", ""] };
 
 export type BlogPost = PostExtra & {

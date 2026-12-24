@@ -5,6 +5,8 @@
 // is what the visitor sees. Every statistic names its source and year and
 // links to it; a number we cannot trace to a source is left out.
 
+import { JAN_2027_GUIDES } from "@/components/v7/posts-2027-01";
+
 export type GuideStat = {
   value: string;
   /** What the number measures, as a full sentence fragment after the value. */
@@ -284,6 +286,7 @@ export const GUIDES: GuideDetail[] = [
     image: "rank-in-ai-search.png",
     imageAlt: "A llama in a lab coat beside a chat where an AI assistant recommends a plumber, with the headline: Your next customer just asked AI for a plumber",
   },
+  ...JAN_2027_GUIDES,
 ];
 
 export const GUIDE_BY_SLUG: Record<string, GuideDetail> = Object.fromEntries(GUIDES.map((g) => [g.slug, g]));
